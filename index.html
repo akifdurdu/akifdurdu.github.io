@@ -323,7 +323,7 @@ const PROF=[
  ['RACLAB Instagram','https://www.instagram.com/rac_lab/',''],
  ['RACLAB YouTube','https://www.youtube.com/@RacLab','']
 ];
-$('profiles').innerHTML=PROF.slice(0,6).map(p=>`<a href="${p[1]}" target="_blank" rel="noopener"><span>${p[0].replace(' (Akif Durdu)','')}</span><span>${p[2]?'h '+p[2]:'↗'}</span></a>`).join('');
+$('profiles').innerHTML=PROF.slice(0,5).map(p=>`<a href="${p[1]}" target="_blank" rel="noopener"><span>${p[0].replace(' (Akif Durdu)','')}</span><span>${p[2]?'h '+p[2]:'↗'}</span></a>`).join('');
 
 /* ---------- partners & embedded video showcase ---------- */
 const PARTNERS=[
