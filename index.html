@@ -150,7 +150,8 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:20px 0 40px;font
 .deck-bar div{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 .icon-btn{background:none;border:0;padding:8px 0;cursor:pointer}.icon-btn:hover{text-decoration:underline}
 .deck-progress{height:3px;background:var(--line)}.deck-progress i{display:block;height:100%;background:var(--red)}
-.deck-stage{flex:1;overflow-y:auto;padding:44px 28px}
+.deck-stage{flex:1;overflow-y:auto;padding:24px 28px;background:url(assets/cizimler/robotik.svg) 0 0/1240px repeat}
+.slide .soc.named{margin:0 0 8px}
 .slide{max-width:1140px;margin:0 auto;font-size:18px}
 .slide h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:26px;max-width:26ch}
 .slide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px}
@@ -318,12 +319,13 @@ const PROF=[
  ['Scopus','https://www.scopus.com/authid/detail.uri?authorId=55364612200','20'],
  ['Web of Science','https://www.webofscience.com/wos/author/record/AAQ-4344-2020','18'],
  ['ORCID','https://orcid.org/0000-0002-5611-2322',''],
+ ['LinkedIn (Akif Durdu)','https://www.linkedin.com/in/akif-durdu-b6801098/',''],
  ['RACLAB Web','https://raclab.org',''],
- ['RACLAB LinkedIn','https://www.linkedin.com/in/akif-durdu-b6801098/',''],
+ ['RACLAB LinkedIn','https://www.linkedin.com/company/raclab/',''],
  ['RACLAB Instagram','https://www.instagram.com/rac_lab/',''],
  ['RACLAB YouTube','https://www.youtube.com/@RacLab','']
 ];
-$('profiles').innerHTML=PROF.slice(0,5).map(p=>`<a href="${p[1]}" target="_blank" rel="noopener"><span>${p[0].replace(' (Akif Durdu)','')}</span><span>${p[2]?'h '+p[2]:'↗'}</span></a>`).join('');
+$('profiles').innerHTML=PROF.slice(0,6).map(p=>`<a href="${p[1]}" target="_blank" rel="noopener"><span>${p[0].replace(' (Akif Durdu)','')}</span><span>${p[2]?'h '+p[2]:'↗'}</span></a>`).join('');
 
 /* ---------- partners & embedded video showcase ---------- */
 const PARTNERS=[
@@ -894,17 +896,19 @@ const PICON=['M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9
  'M24 19.059l-.14-1.777c-1.426.772-2.945 1.076-4.465 1.076-3.319 0-5.96-2.782-5.96-6.475 0-3.903 2.595-6.31 5.633-6.31 1.917 0 3.39.303 4.792 1.075L24 4.895c-1.286-.608-2.337-.889-4.698-.889-4.534 0-7.97 3.53-7.97 8.017 0 5.12 4.09 7.924 7.9 7.924 1.916 0 3.506-.257 4.768-.888zm-14.954-3.46c0-2.22-1.964-3.225-3.857-4.347C3.716 10.364 2.15 9.756 2.15 8.12c0-1.215.889-2.548 2.642-2.548 1.519 0 2.57.234 3.903 1.029l.117-1.847c-1.239-.514-2.127-.748-4.137-.748C1.8 4.006.047 5.876.047 8.26c0 2.384 2.103 3.413 4.02 4.581 1.426.865 2.922 1.45 2.922 2.992 0 1.496-1.333 2.571-2.922 2.571-1.566 0-2.594-.35-3.786-1.075L0 19.176c1.215.56 2.454.818 4.16.818 2.385 0 4.885-1.473 4.885-4.395z',
  'M11.262 18a20.588 20.588 0 0 0 3.246-1.476 20.954 20.954 0 0 0 2.852-2.064A14.46 14.46 0 0 0 19.82 12c.328.328.622.688.884 1.082.328.394.592.786.788 1.18.262.46.524.886.786 1.28.198.458.394.884.59 1.278a23.172 23.172 0 0 1-2.654 2.46 38.765 38.765 0 0 1-2.952 1.966A29.612 29.612 0 0 1 10.574 24l-.788-1.18c-.26-.46-.524-.886-.786-1.28-.209-.42-.406-.846-.59-1.278l-.59-1.376A20.4 20.4 0 0 0 11.26 18h.002zm2.754-16.918a29.61 29.61 0 0 1 3.246 1.574c.984.59 1.968 1.246 2.952 1.966a47.566 47.566 0 0 1 2.654 2.46c-.196.46-.392.886-.59 1.28-.26.458-.524.884-.786 1.278a6.16 6.16 0 0 1-.788 1.18c-.273.409-.568.803-.884 1.18a18.072 18.072 0 0 0-2.46-2.558 20.936 20.936 0 0 0-2.852-2.064 20.4 20.4 0 0 0-6.688-2.36l.59-1.38c.196-.392.394-.82.59-1.278l.786-1.18.788-1.18c1.18.262 2.328.622 3.442 1.082zm-7.574 18c-.524.066-1.016.1-1.474.1H3.492c-.46 0-.92-.034-1.378-.1a34.28 34.28 0 0 1-.786-3.54 32.942 32.942 0 0 1 0-7.18c.196-1.18.46-2.33.786-3.444l1.378-.196h1.476c.46 0 .95.032 1.474.098l1.378.196-.59 1.77c-.262.984-.46 2-.59 3.05-.066.984-.1 2-.1 3.05.066 1.048.198 2.064.394 3.048.262 1.05.558 2.034.886 2.952-.46.13-.92.196-1.378.196z',
  'M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z'];
+const SOC_LINKS=`<div class="soc named">${[...$('soc').children].map((a,i)=>`<a href="${a.href}" target="_blank" rel="noopener">${a.innerHTML}<span>${['raclab.org','X','YouTube','Instagram','LinkedIn'][i]}</span></a>`).join('')}</div>`;
+const PROF_LINKS=`<div class="soc named">${PROF.slice(0,6).map((p,i)=>`<a href="${p[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PICON[i]||$('soc').lastElementChild.querySelector('path').getAttribute('d')}"/></svg><span>${p[0].replace(' (Akif Durdu)','')}</span></a>`).join('')}</div>`;
 $('contactlist').innerHTML=
  row(b('Office','Ofis'),b('Konya Technical University, Faculty of Engineering and Natural Sciences, Department of Electrical-Electronics Engineering, Selçuklu, 42075 Konya, Türkiye','Konya Teknik Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, Elektrik-Elektronik Mühendisliği Bölümü, Selçuklu, 42075 Konya, Türkiye'),'')+
  row(b('CV (PDF)','Özgeçmiş (PDF)'),`<a href="CV/LongTurkce_CV-AkifDurdu.pdf" target="_blank" rel="noopener">${b('Turkish CV (PDF)','Türkçe Özgeçmiş İndir (PDF)')}</a> · <a href="CV/Long_CurriculumVitae-AkifDurdu_2026.pdf" target="_blank" rel="noopener">${b('English CV (PDF)','İngilizce CV İndir (PDF)')}</a>`,'')+
- row('RACLAB',`<div class="soc named">${[...$('soc').children].map((a,i)=>`<a href="${a.href}" target="_blank" rel="noopener">${a.innerHTML}<span>${['raclab.org','X','YouTube','Instagram','LinkedIn'][i]}</span></a>`).join('')}</div>`,'')+
- row(b('Profiles','Akademik Profiller'),`<div class="soc named">${PROF.slice(0,6).map((p,i)=>`<a href="${p[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PICON[i]||$('soc').lastElementChild.querySelector('path').getAttribute('d')}"/></svg><span>${p[0].replace(' (Akif Durdu)','')}</span></a>`).join('')}</div>`,'');
+ row('RACLAB',SOC_LINKS,'')+
+ row(b('Profiles','Akademik Profiller'),PROF_LINKS,'');
 
 /* ---------- presentation deck (10 interactive slides) ---------- */
 const SLIDES=[
   ()=>`<div class="slide">
     <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
-      <img src="assets/akif-durdu.webp" alt="Prof. Dr. Akif Durdu" style="width:136px;height:170px;object-fit:cover;border:1px solid var(--line)">
+      <img src="assets/akif-durdu.webp" alt="Prof. Dr. Akif Durdu" style="width:200px;aspect-ratio:1.08;object-fit:cover;object-position:50% 100%">
       <div style="flex:1;min-width:260px">
         <h2 style="margin-bottom:8px">Prof. Dr. Akif Durdu</h2>
         <p style="font-size:1.15rem;margin-bottom:10px">${b('Professor of Electrical & Electronics Engineering, Konya Technical University · Founder & Director of RACLAB','Konya Teknik Üniversitesi Elektrik-Elektronik Mühendisliği Profesörü · RACLAB Kurucusu ve Direktörü')}</p>
@@ -934,6 +938,7 @@ const SLIDES=[
       <div>
         <div class="vframe" style="border:1px solid var(--line)"><video controls preload="metadata" playsinline><source src="assets/raclab-intro.mp4" type="video/mp4"></video></div>
         <p class="note" style="margin-top:8px">${b('Local RACLAB Intro Video · Works offline during presentations','Yerel RACLAB Tanıtım Videosu · İnternet olmadan da oynatılabilir')}</p>
+        <a class="vlink yt" href="https://youtu.be/qwHzRcp3_Tc" target="_blank" rel="noopener">${b('RACLAB introduction video (YouTube)','RACLAB tanıtım videosu (YouTube)')}</a>
       </div>
       <div class="scard">
         <h4>${b('Interdisciplinary Teams & Industry Partners','Disiplinler Arası Yapı ve Sanayi Paydaşları')}</h4>
@@ -949,7 +954,7 @@ const SLIDES=[
       <div class="scard">
         <h4>MPG — ${b('Autonomous Outdoor Shuttle','Otonom Dış Ortam Shuttle Uygulaması')}</h4>
         <div class="vframe" style="margin:8px 0">${ytMedia('JLRD-PEVBsE','MPG Autonomous Outdoor Shuttle',false)}</div>
-        <p>${b('Özkaynak R&D (2021–2025): sensor-fusion localization, path planning, active obstacle avoidance.','Özkaynak Ar-Ge (2021–2025): sensör füzyonu konum kestirimi, yol planlama, aktif engel kaçınma.')}</p>
+        <p>${b('Self-funded R&D (2021–2025): sensor-fusion localization, path planning, active obstacle avoidance.','Özkaynak Ar-Ge (2021–2025): sensör füzyonu konum kestirimi, yol planlama, aktif engel kaçınma.')}</p>
         <a class="vlink yt" href="https://youtu.be/JLRD-PEVBsE" target="_blank" rel="noopener">https://youtu.be/JLRD-PEVBsE</a>
       </div>
       <div class="scard">
@@ -957,8 +962,8 @@ const SLIDES=[
         <div class="vframe" style="margin:8px 0">${ytMedia('JPSzu5VzX4g','Elfatek AKİBA REKÜ',false)}</div>
         <p>${b('Modular Robot Electronic Control Unit (REKÜ) & AKİBA industrial AMR commercialization.','Endüstriyel otonom görev robotları (AKİBA) için yerli REKÜ donanım/yazılım ve ürünleştirme.')}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="vlink yt" href="https://youtu.be/JPSzu5VzX4g" target="_blank" rel="noopener">Fuar Videosu</a>
-          <a class="vlink yt" href="https://youtu.be/7J_c0fqO7Ug" target="_blank" rel="noopener">KOSGEB Ür-Ge</a>
+          <a class="vlink yt" href="https://youtu.be/JPSzu5VzX4g" target="_blank" rel="noopener">${b('Trade fair video','Fuar videosu')}</a>
+          <a class="vlink yt" href="https://youtu.be/7J_c0fqO7Ug" target="_blank" rel="noopener">${b('KOSGEB product development video','KOSGEB Ür-Ge videosu')}</a>
         </div>
       </div>
     </div>
@@ -972,8 +977,8 @@ const SLIDES=[
         <div class="vframe" style="margin:8px 0">${ytMedia('wmqgmLMBlZM','Otobot Robotics IoT AMR Fleet',false)}</div>
         <p>${b('KOSGEB R&D (2024–2025) + TÜBİTAK 1507 Agricultural Spraying (completed Sep 2026) & Native UAV Ecosystem (UKE).','KOSGEB Ar-Ge (2024–2025), TÜBİTAK 1507 Tarımsal İlaçlama (Eyl 2026 tamamlandı) ve Yerli UKE.')}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="vlink yt" href="https://youtu.be/wmqgmLMBlZM" target="_blank" rel="noopener">Tanıtım</a>
-          <a class="vlink yt" href="https://youtu.be/09rUcqgEEC4" target="_blank" rel="noopener">Uygulama</a>
+          <a class="vlink yt" href="https://youtu.be/wmqgmLMBlZM" target="_blank" rel="noopener">${b('Introduction','Tanıtım')}</a>
+          <a class="vlink yt" href="https://youtu.be/09rUcqgEEC4" target="_blank" rel="noopener">${b('Field application','Uygulama')}</a>
         </div>
       </div>
       <div class="scard">
@@ -981,7 +986,6 @@ const SLIDES=[
         <div class="vframe" style="margin:8px 0"><img src="assets/cizimler/kavsak.svg" alt="MOSAŞ Smart Intersection"></div>
         <p>${b('K-TASK, IoT Multi-Intersection, V2I Module, Digital Twin (completed Dec 2026), World Bank TÜBİTAK 1832 Cloud Traffic, TÜBİTAK 1501 AI Traffic Analysis.','K-TASK, IoT Çoklu Kavşak, V2I, Dijital İkiz (Ara 2026 tamamlandı), Dünya Bankası TÜBİTAK 1832 ve TÜBİTAK 1501.')}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="vlink" href="https://www.youtube.com/@RacLab" target="_blank" rel="noopener">YouTube @RacLab</a> · <a href="https://x.com/KtunRacLab" target="_blank" rel="noopener">X @KtunRacLab</a>
           <a class="vlink" href="https://www.mosas.com.tr" target="_blank" rel="noopener">MOSAŞ Web</a>
         </div>
       </div>
@@ -993,7 +997,7 @@ const SLIDES=[
     <div class="slide-grid">
       <div class="scard"><h4>Innomotive · UDHAM R&amp;D</h4><p>${b('Resonance-Based Sensor Module for Detecting Trains Without Cutting or Electrically Isolating Rails (June 2026 – Ongoing).','Rayları Kesmeden ve Elektriksel İzolasyon Gerektirmeden Tren Varlığını Tespit Eden Rezonans Tabanlı Sensör Modülü (Haz 2026 – Devam).')}</p></div>
       <div class="scard"><h4>Butkon Lift · TÜBİTAK 1707 &amp; 1507</h4><p>${b('IoT Two-Way Communication & Digital Twin Platform for Elevators + BUT-CALL X2E CANopen-Lift Robot Access Platform.','Asansörler için IoT Dijital İkiz Platformu + BUT-CALL X2E CANopen-Lift Robot-Asansör İletişim Platformu.')}</p></div>
-      <div class="scard"><h4>Önallar Tarım &amp; Link Robotics</h4><p>${b('Autonomous Orchard Spraying Machine with Smart Mapping (TÜBİTAK 1501) + Error-State AHRS Navigation (TÜBİTAK 1507, completed Sep 2026).','Akıllı Haritalamalı Otonom Bahçe İlaçlama (TÜBİTAK 1501) + Hata Durumlu AHRS Sistemi (TÜBİTAK 1507, Eyl 2026 tamamlandı).')}</p></div>
+      <div class="scard"><h4>Önallar Tarım &amp; Link Robotics</h4><p>${b('Autonomous Orchard Spraying Machine with Smart Mapping (TÜBİTAK 1501, Oct 2025 – Ongoing) + Error-State AHRS Navigation (TÜBİTAK 1507, Sep 2025 – Sep 2026, completed).','Akıllı Haritalamalı Otonom Bahçe İlaçlama (TÜBİTAK 1501, Eki 2025 – Devam) + Hata Durumlu AHRS Sistemi (TÜBİTAK 1507, Eyl 2025 – Eyl 2026, tamamlandı).')}</p></div>
       <div class="scard"><h4>TÜBİTAK 1001 · ${b('Underwater Navigation','Su Altı Seyrüsefer')}</h4><p>${b('Principal Investigator (Nov 2026 – Ongoing): Multi-sensor fusion & deep learning factor-graph optimization for GNSS-denied AUVs.','Yürütücü (Kas 2026 – Devam): GNSS kısıtlı su altı ortamları için çoklu sensör füzyonu ve faktör grafik tabanlı seyrüsefer kiti.')}</p></div>
     </div>
   </div>`,
@@ -1005,13 +1009,12 @@ const SLIDES=[
         <h4>RACLAB NOVA — RoboSub 2026 &amp; Mavi Vatan</h4>
         <div class="vframe" style="margin:8px 0">${ytMedia('rg2pnOqNaSc','RACLAB NOVA RoboSub 2026',false)}</div>
         <p>${b('Semi-Finalist (Top 40 of 58 finalists) in Irvine, California + TEKNOFEST’26 Mavi Vatan Most Original Design + TEKNOFEST’25 Champion.','Irvine/ABD’de 58 finalist arasında Yarı Finalist (ilk 40) + TEKNOFEST’26 Mavi Vatan En Özgün Tasarım + TEKNOFEST’25 Şampiyonu.')}</p>
-        <a class="vlink yt" href="https://youtu.be/61CGSlDh4bA" target="_blank" rel="noopener">Havuz/Deniz Testi</a>
+        <a class="vlink yt" href="https://youtu.be/61CGSlDh4bA" target="_blank" rel="noopener">${b('Pool test','Havuz testi')}</a>
       </div>
       <div class="scard">
-        <h4>SUAS 2026 (ABD) &amp; TEKNOFEST’26 Mardin ROVER</h4>
-        <div class="vframe" style="margin:8px 0">${ytMedia('LE7WRvLhvs4','Tulpars UAV',false)}</div>
+        <h4>SUAS 2026 ${b('(USA)','(ABD)')} &amp; TEKNOFEST’26 Mardin ROVER</h4>
+        <div class="vframe" style="margin:8px 0">${ytMedia('biid9-2OXyY','Kapsül RACLAB UAV, SUAS 2026',false)}</div>
         <p>${b('Kapsül RACLAB UAV “ŞAHİ”: 9th in World out of 57 teams (Tulsa, USA) · RACLAB ROVER: 1st Autonomous Track, Best Design, 4th Overall (Mardin).','Kapsül RACLAB İHA “ŞAHİ”: 57 takım arasında Dünya 9.’su (ABD) · RACLAB ROVER: Otonom Parkur 1.’si, En İyi Tasarım, Genel 4.’sü (Mardin).')}</p>
-        <a class="vlink yt" href="https://youtu.be/t7zKGhuQ2LU" target="_blank" rel="noopener">ALP &amp; AKIN İHA</a>
       </div>
     </div>
   </div>`,
@@ -1035,8 +1038,8 @@ const SLIDES=[
   ()=>`<div class="slide">
     <h2>${b('Connect & Collaborations','İletişim ve İş Birliği')}</h2>
     <div class="slide-grid">
-      <div class="scard"><h4>${b('Academic & Laboratory Address','Akademik & Laboratuvar Adresi')}</h4><p>Prof. Dr. Akif Durdu<br>${b('Konya Technical University, Faculty of Engineering and Natural Sciences, Dept. of Electrical-Electronics Engineering, Selçuklu, 42075 Konya, Türkiye','Konya Teknik Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, Elektrik-Elektronik Mühendisliği Bölümü, Selçuklu, 42075 Konya')}</p><p><a href="https://raclab.org" target="_blank" rel="noopener">raclab.org</a> · <a href="https://www.linkedin.com/company/raclab/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/rac_lab/" target="_blank" rel="noopener">Instagram @rac_lab</a> · <a href="https://www.youtube.com/@RacLab" target="_blank" rel="noopener">YouTube @RacLab</a> · <a href="https://x.com/KtunRacLab" target="_blank" rel="noopener">X @KtunRacLab</a></p></div>
-      <div class="scard"><h4>${b('Download Full CVs & Academic Profiles','Tam Özgeçmişler (PDF) & Akademik Profiller')}</h4><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><a class="btn primary" href="CV/LongTurkce_CV-AkifDurdu.pdf" target="_blank" rel="noopener">Türkçe CV (PDF)</a><a class="btn" href="CV/Long_CurriculumVitae-AkifDurdu_2026.pdf" target="_blank" rel="noopener">English CV (PDF)</a></div><p>${PROF.slice(0,6).map(p=>`<a href="${p[1]}" target="_blank" rel="noopener">${p[0]}</a>`).join(' · ')}</p></div>
+      <div class="scard"><h4>${b('Academic & Laboratory Address','Akademik & Laboratuvar Adresi')}</h4><p>Prof. Dr. Akif Durdu<br>${b('Konya Technical University, Faculty of Engineering and Natural Sciences, Dept. of Electrical-Electronics Engineering, Selçuklu, 42075 Konya, Türkiye','Konya Teknik Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, Elektrik-Elektronik Mühendisliği Bölümü, Selçuklu, 42075 Konya')}</p>${SOC_LINKS}</div>
+      <div class="scard"><h4>${b('Download Full CVs & Academic Profiles','Tam Özgeçmişler (PDF) & Akademik Profiller')}</h4><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><a class="btn primary" href="CV/LongTurkce_CV-AkifDurdu.pdf" target="_blank" rel="noopener">${b('Turkish CV (PDF)','Türkçe CV (PDF)')}</a><a class="btn" href="CV/Long_CurriculumVitae-AkifDurdu_2026.pdf" target="_blank" rel="noopener">${b('English CV (PDF)','İngilizce CV (PDF)')}</a></div>${PROF_LINKS}</div>
     </div>
   </div>`
 ];
