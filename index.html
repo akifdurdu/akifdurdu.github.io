@@ -1,252 +1,316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>
+/* Oynatıcı modu: bu sayfa "?ytplay=VIDEO_ID" ile açılırsa yalnızca YouTube oynatıcısını gösterir.
+   Bilgisayardan (file://) açılan kopya, videoları yayındaki sitenin bu modu üzerinden sayfa içinde oynatır. */
+(function(){
+  if(!/^https?:$/.test(location.protocol))return;
+  var q=new URLSearchParams(location.search);
+  if(!q.has('ytplay'))return;
+  var id=q.get('ytplay');
+  window.stop();
+  window.YT_PLAYER_MODE=true;
+  document.documentElement.innerHTML='<head><title>Video</title></head><body style="margin:0;background:#000;overflow:hidden"></body>';
+  if(/^[\w-]{11}$/.test(id)){
+    var f=document.createElement('iframe');
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    f.allowFullscreen=true;
+    f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0';
+    f.src='https://www.youtube.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1';
+    document.body.appendChild(f);
+  }
+  if(parent!==window)parent.postMessage('yt-player-ready','*');
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akif Durdu | Konya Technical University</title>
-<meta name="description" content="Akif Durdu, Professor of Electrical and Electronics Engineering at Konya Technical University. Autonomous systems, intelligent transportation, robotics and AI.">
-<meta property="og:title" content="Akif Durdu">
-<meta property="og:description" content="Autonomous systems, intelligent transportation, robotics and AI. Konya Technical University.">
+<title>Prof. Dr. Akif Durdu | KTÜN &amp; RACLAB</title>
+<meta name="description" content="Prof. Dr. Akif Durdu, Konya Teknik Üniversitesi Elektrik-Elektronik Mühendisliği. Otonom sistemler, akıllı ulaşım, projeler, yayınlar ve RACLAB.">
+<meta property="og:title" content="Prof. Dr. Akif Durdu | KTÜN & RACLAB">
+<meta property="og:description" content="Otonom sistemler, akıllı ulaşım ve robotik üzerine projeler, yayınlar ve videolar.">
 <meta property="og:type" content="profile">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Akif Durdu","jobTitle":"Professor","affiliation":{"@type":"CollegeOrUniversity","name":"Konya Technical University"},"url":"https://akifdurdu.github.io/","sameAs":["https://orcid.org/0000-0002-5611-2322","https://scholar.google.com/citations?user=4wHq7iwAAAAJ","https://www.researchgate.net/profile/Akif-DURDU","https://raclab.org"]}
+{"@context":"https://schema.org","@type":"Person","name":"Prof. Dr. Akif Durdu","jobTitle":"Professor","affiliation":{"@type":"CollegeOrUniversity","name":"Konya Technical University"},"url":"https://akifdurdu.github.io/","sameAs":["https://orcid.org/0000-0002-5611-2322","https://scholar.google.com/citations?user=4wHq7iwAAAAJ","https://www.researchgate.net/profile/Akif-DURDU","https://www.linkedin.com/in/akif-durdu-b6801098/","https://raclab.org","https://www.linkedin.com/company/raclab/","https://www.instagram.com/rac_lab/","https://www.youtube.com/@RacLab","https://x.com/KtunRacLab"]}
 </script>
 <style>
-:root{
-  --bg:#F3F5F3; --panel:#E8EDEA; --ink:#16202A; --mute:#55616D; --line:#D2D9D5;
-  --acc:#0B6A8E; --obs:rgba(22,32,42,.08); --edge:rgba(22,32,42,.30);
-  --serif:'Newsreader',Georgia,'Times New Roman',serif;
-  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0F171D;--panel:#16212A;--ink:#E5EBEE;--mute:#93A2AE;--line:#25323C;--acc:#62C3E3;--obs:rgba(229,235,238,.07);--edge:rgba(229,235,238,.26);color-scheme:dark}
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+:root{--ink:#1b1a19;--mute:#5f5b57;--line:#cfd1d0;--red:#a5182b;--bg:#ecedec;--panel:#dcdedd;color-scheme:light;
+  --sans:'Libre Franklin','Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+main{background:url(assets/cizimler/robotik.svg) 0 0/1240px repeat}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
 html[lang="tr"] [data-l="en"],html[lang="en"] [data-l="tr"]{display:none}
-a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
+img{max-width:100%}
+a{color:var(--red);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 b,strong{font-weight:600}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1040px;padding:0 48px}
+
+.page{display:grid;grid-template-columns:292px minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;padding:24px 28px 14px 30px;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.side .me{display:block;width:158px;aspect-ratio:1.08;object-fit:cover;object-position:50% 100%}
+h1{font-size:22px;line-height:1.15;letter-spacing:-.015em;font-weight:700;margin:12px 0 4px}h1 span{white-space:nowrap}
+.side p{font-size:14px;line-height:1.4;color:var(--mute);margin:0}
+.lang{display:flex;align-self:flex-start;margin:14px 0 10px;border:1px solid #b4b8b9}
+.lang button{background:none;border:0;padding:5px 13px;font-size:14px;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pres{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;flex:none;border:0;background:#17364a;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.pres:hover{background:#214a63}.pres svg{width:14px;height:14px;fill:currentColor}
+.side ul{list-style:none;margin:16px 0;padding:0}
+.side li a{display:block;padding:4px 0 4px 14px;border-left:2px solid #c4c8c9;font-size:15px;color:var(--mute);text-decoration:none}
+.side li a:hover{color:var(--ink);border-color:var(--mute)}
+.side li a.on{color:var(--ink);border-color:var(--red);font-weight:600}
+.prof{margin-top:auto;font-size:14px}
+.prof a{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);color:var(--mute);text-decoration:none;font-variant-numeric:tabular-nums}
+.prof a:hover{color:var(--red)}
+.soc{display:flex;gap:6px;margin:8px 0 0 -4px}
+.soc a{width:40px;height:40px;flex:none;display:grid;place-items:center;color:#3a3d40}
+.soc a:hover{color:var(--red)}.soc svg{width:21px;height:21px;fill:currentColor}.soc img{width:35px;height:35px;border-radius:50%}
+.soc.named{flex-wrap:wrap;gap:2px 22px;margin:-6px 0 0}
+.soc.named a{display:flex;width:auto;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.soc.named a:hover{color:var(--red)}.soc.named span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+@media(min-width:861px) and (max-height:900px){
+  .side{padding-top:18px}
+  .head{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:end}
+  .side .me{width:92px}h1{margin-top:0;font-size:20px}h1 span{display:block}.side p{font-size:13px}
+}
+@media(min-width:861px) and (max-height:800px){.side{padding-top:14px;padding-bottom:8px}.lang{margin:8px 0}.side ul{margin:12px 0}.side li a{padding:3px 0 3px 14px}.prof a{padding:3px 0}.soc{margin-top:4px}}
+@media(min-width:861px) and (max-height:720px){
+  .side{padding:12px 28px 6px 30px}.lang{margin:8px 0}.pres{min-height:36px}.side ul{margin:10px 0}
+  .side li a{padding:1px 0 1px 14px}.prof a{padding:1px 0}.soc{margin-top:3px}
+}
+
+.map{margin:0;position:relative}
+.map canvas{display:block;width:100%;height:clamp(280px,42vh,420px);background:#7fb3c0;touch-action:pan-y;cursor:crosshair}
+.map output{position:absolute;left:16px;top:16px;background:#fff;padding:8px 12px;font-size:15px}
+.map output[hidden]{display:none}
+.cars{display:flex;flex-wrap:wrap;background:#17364a;color:#fff}
+.cars button{flex:1 1 150px;text-align:left;background:none;border:0;border-top:4px solid transparent;padding:9px 18px 12px;cursor:pointer;line-height:1.4}
+.cars button b{display:block}.cars button span{font-size:14px;color:#c5d6df}
+.cars button[aria-pressed="true"]{border-color:#f6c945;background:#214a63}
+.cars button:hover{background:#214a63}
+.wrap.cap{font-size:14px;line-height:1.5;color:var(--mute);padding-top:10px;max-width:86ch}
+.wrap.intro{padding-top:34px}
+.intro p{font-size:19px;line-height:1.55;max-width:62ch;margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:18px}
+.links a,.links button{padding:4px 0}
+.links button{background:none;border:0;color:var(--red);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+
+section{padding:56px 0 0}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;font-weight:700;margin:0 0 20px}
+h3{font-size:17px;line-height:1.35;font-weight:700;margin:38px 0 8px}
+.body>h3:first-child,.full>h3:first-child{margin-top:0}.full>h3{margin-bottom:12px}
 p{margin:0 0 1em}
+.note,.idx{font-size:15px;color:var(--mute)}
+.row{display:grid;grid-template-columns:158px minmax(0,1fr);gap:0 24px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:first-child{padding-top:0}
+.when{color:var(--mute);font-size:15px;line-height:1.7;font-variant-numeric:tabular-nums}
+.m{color:var(--mute);font-size:15px}
+.t{max-width:76ch}
+.area{margin:0 0 20px}.area dt{font-weight:600}.area dd{margin:2px 0 0;max-width:72ch}
+summary{cursor:pointer;color:var(--red);padding:12px 0}
 
-.shell{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:72px}
-.side{position:sticky;top:0;height:100vh;padding:44px 0 32px;display:flex;flex-direction:column;gap:30px;overflow-y:auto;font-family:var(--sans);font-size:.92rem}
-.brand{font-family:var(--serif);font-size:1.35rem;font-weight:500;line-height:1.2;color:var(--ink);text-decoration:none;letter-spacing:-.005em}
-.brand small{display:block;font-family:var(--sans);font-size:.8rem;font-weight:400;color:var(--mute);margin-top:4px;letter-spacing:0}
-.lang{display:flex;gap:0;border:1px solid var(--line);border-radius:6px;width:max-content;overflow:hidden}
-.lang button{font:inherit;font-size:.85rem;background:none;border:0;color:var(--mute);padding:5px 12px;cursor:pointer}
-.lang button+button{border-left:1px solid var(--line)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.nav a{display:block;padding:5px 0 5px 14px;color:var(--mute);text-decoration:none;border-left:2px solid var(--line)}
-.nav a:hover{color:var(--ink)}
-.nav a.on{color:var(--ink);border-left-color:var(--acc);font-weight:500}
-.profiles{margin-top:auto;display:flex;flex-direction:column;gap:6px}
-.profiles a{color:var(--mute);text-decoration:none;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.profiles a:hover{color:var(--acc)}
-.profiles span:last-child{font-variant-numeric:tabular-nums}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px}
+.vgrid .big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+@media(min-width:861px){.vgrid .big .vframe{flex:1}}
+.v h4{font-size:16px;line-height:1.35;font-weight:600;margin:10px 0 3px}
+.v.big h4{font-size:20px}
+.v p{font-size:15px;line-height:1.5;color:var(--mute);margin:0}
+.vframe{position:relative;aspect-ratio:16/9;background:#222;overflow:hidden}
+.vframe iframe,.vframe video,.vframe img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vframe video{object-fit:contain}
+.yt-poster{position:absolute;inset:0;display:block}
+.yt-play{position:absolute;left:0;bottom:0;width:52px;height:44px;background:var(--red);display:grid;place-items:center}
+.yt-play svg{width:22px;height:22px;fill:#fff}
+.yt-poster:hover .yt-play{background:#7d0f1e}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px;margin-top:14px}
+.logos img{mix-blend-mode:multiply;height:34px;width:auto;max-width:120px;object-fit:contain;font-size:15px;line-height:34px;color:var(--mute)}
 
-main{padding:64px 0 120px;max-width:800px}
-.hero{display:flex;gap:36px;align-items:flex-start;justify-content:space-between}
-.hero h1{font-weight:500;font-size:clamp(2.9rem,7.2vw,5rem);line-height:1;letter-spacing:-.025em;margin:0 0 20px}
-.hero .role{font-size:1.3rem;line-height:1.4;margin:0 0 18px;max-width:30ch}
-.hero .lede{color:var(--mute);max-width:56ch}
-.portrait{width:150px;height:190px;object-fit:cover;border-radius:4px;flex:none;background:var(--panel)}
-.field{margin:40px 0 0}
-.field canvas{display:block;width:100%;aspect-ratio:16/7.5;background:var(--panel);border:1px solid var(--line);border-radius:4px;cursor:crosshair}
-.field figcaption{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;font-family:var(--sans);font-size:.84rem;line-height:1.5;color:var(--mute);margin-top:10px}
-.field button{font:inherit;font-size:.84rem;flex:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
-.field button:hover{border-color:var(--acc);color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:0 0 12px;font-size:15px;color:var(--mute)}
+.chip{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;cursor:pointer;color:var(--ink);text-align:left}
+.chip:hover{border-color:var(--line)}
+.chip[aria-pressed="true"]{border-color:var(--red);font-weight:600}
+#qchips{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}#qchips[hidden]{display:none}
+.search{flex:1 1 240px;font-size:16px;border:1px solid #8f8a85;border-radius:0;background:#fff;padding:8px 10px}
+.pub{margin:0}.pub .ti{display:block;font-weight:600;line-height:1.45}
+.pub .au,.pub .vn{font-size:15px;color:var(--mute)}.pub .au b{color:var(--ink)}
+.q{margin-left:8px}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:20px 0 40px;font-size:15px;color:var(--mute)}
 
-section{padding-top:72px;scroll-margin-top:0}
-h2{font-weight:500;font-size:2rem;letter-spacing:-.015em;line-height:1.15;margin:0 0 22px}
-h3{font-family:var(--sans);font-weight:600;font-size:.98rem;margin:40px 0 4px;color:var(--ink)}
-.row{display:grid;grid-template-columns:138px minmax(0,1fr);gap:2px 28px;padding:14px 0;border-top:1px solid var(--line)}
-.row:last-child{border-bottom:1px solid var(--line)}
-.when{font-family:var(--sans);font-size:.88rem;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:3px}
-.what .t{font-size:1.06rem;line-height:1.4}
-.what .m{font-family:var(--sans);font-size:.88rem;color:var(--mute);margin-top:3px;line-height:1.5}
-.what .m a{color:inherit}
-dl.groups{margin:0}
-dl.groups div{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:138px minmax(0,1fr);gap:2px 28px}
-dl.groups div:last-child{border-bottom:1px solid var(--line)}
-dl.groups dt{font-family:var(--sans);font-size:.88rem;color:var(--mute);padding-top:3px}
-dl.groups dd{margin:0}
-.idx{font-family:var(--sans);font-size:.92rem;color:var(--mute);margin-top:22px}
-.idx a{color:var(--ink)}
+.deck{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column}
+.deck.open{display:flex}
+.deck-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding:10px 28px;border-bottom:1px solid var(--line);font-size:15px}
+.deck-bar div{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+.icon-btn{background:none;border:0;padding:8px 0;cursor:pointer}.icon-btn:hover{text-decoration:underline}
+.deck-progress{height:3px;background:var(--line)}.deck-progress i{display:block;height:100%;background:var(--red)}
+.deck-stage{flex:1;overflow-y:auto;padding:44px 28px}
+.slide{max-width:1140px;margin:0 auto;font-size:18px}
+.slide h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:26px;max-width:26ch}
+.slide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px}
+.slide-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.scard h4{font-size:19px;margin:0 0 6px}.scard p{margin:0 0 8px}.scard ul{margin:0;padding-left:20px}.scard li{margin-bottom:5px}
+.vlink,.scard .btn{margin-right:12px}
+.partner-strip{display:flex;flex-wrap:wrap;gap:4px 18px}.partner-pill img{display:none}
+.deck-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 28px;border-top:1px solid var(--line)}
+.deck-dots button{background:none;border:0;padding:8px;cursor:pointer;color:var(--mute);font-size:15px}
+.deck-dots button[aria-current="step"]{color:var(--red);font-weight:700}
 
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 14px;font-family:var(--sans);font-size:.86rem;color:var(--mute)}
-.chip{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:3px 11px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.search{font:inherit;font-size:.86rem;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;min-width:200px}
-.search::placeholder{color:var(--mute)}
-.pub{margin:0}
-.pub .au{color:var(--mute)}
-.pub .au b{color:var(--ink)}
-.pub .ti{display:block;font-size:1.04rem;line-height:1.4;margin:1px 0}
-.pub .vn{font-family:var(--sans);font-size:.86rem;color:var(--mute);line-height:1.5}
-.q{display:inline-block;font-family:var(--sans);font-size:.74rem;line-height:1.5;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;color:var(--mute);white-space:nowrap}
-.q.q1{color:var(--acc);border-color:var(--acc)}
-details{margin-top:6px}
-summary{cursor:pointer;font-family:var(--sans);font-size:.9rem;color:var(--acc);padding:10px 0}
-.note{font-family:var(--sans);font-size:.88rem;color:var(--mute)}
-
-@media (max-width:920px){
-  .shell{display:block;padding:0 20px}
-  .side{height:auto;padding:12px 0 0;gap:10px;flex-direction:row;flex-wrap:wrap;align-items:center;background:var(--bg);z-index:10;border-bottom:1px solid var(--line)}
-  .brand{flex:1;font-size:1.15rem}.brand small{display:none}
-  .nav{flex-basis:100%;overflow-x:auto;order:3;margin:0 -20px;padding:0 20px;scrollbar-width:none}
-  .nav::-webkit-scrollbar{display:none}
-  .nav ul{flex-direction:row;gap:18px}
-  .nav a{border-left:0;border-bottom:2px solid transparent;padding:6px 0 8px;white-space:nowrap}
-  .nav a.on{border-bottom-color:var(--acc)}
-  .profiles{display:none}
-  main{padding-top:40px}
-  section{scroll-margin-top:84px;padding-top:56px}
-  .hero{flex-direction:column-reverse;gap:24px}
-  .portrait{width:110px;height:140px}
+@media(max-width:1080px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid .big{grid-row:auto}.vgrid .big .vframe{flex:none}.wrap{padding:0 32px}}
+@media(max-width:860px){
+  html{scroll-padding-top:52px}
+  .page{display:flex;flex-direction:column}.page>main{order:4}
+  .side .me{width:96px;aspect-ratio:1}.side h1{margin-top:0}
+  .pres,.prof{display:none}.side .soc:not(.named){order:1;margin:-8px 0 8px 126px}.side nav{order:2}h1 span{display:block}.side{display:contents}.head{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;padding:16px 18px}
+  .side nav{position:sticky;top:0;z-index:20;background:var(--bg);border-block:1px solid var(--line);overflow-x:auto}
+  .side ul{display:flex;gap:20px;margin:0;padding:0 18px;width:max-content}.side li a{border:0;padding:11px 0;white-space:nowrap}
+  .side>.lang{position:absolute;right:18px;top:16px;margin:0}
+  .page{position:relative}
+  .slide-grid,.slide-grid3{grid-template-columns:minmax(0,1fr)}
+  .map canvas{height:min(84vw,400px)}
 }
-@media (max-width:620px){
-  .row,dl.groups div{grid-template-columns:1fr;gap:0}
-  .when{padding-top:0;margin-bottom:2px}
-  .field canvas{aspect-ratio:4/3}
-  h2{font-size:1.7rem}
+@media(max-width:600px){
+  main{background-size:820px}.wrap{padding:0 18px}.intro p{font-size:17px}
+  .cars button{flex:1 1 40%;padding:8px 14px 10px;font-size:15px}.cars button span{font-size:13px;display:block}
+  .row{grid-template-columns:minmax(0,1fr)}.when:empty{display:none}
+  .vgrid{grid-template-columns:minmax(0,1fr)}.vgrid .big{grid-column:auto}.v.big h4{font-size:16px}
+  section{padding-top:44px}.deck-stage{padding:26px 18px}.deck-foot .note{display:none}
 }
+@media print{.side,.map,.deck,.tools,.yt-play{display:none}}
 </style>
 </head>
-<body>
-<div class="shell">
-
+<body id="top">
+<div class="page">
 <aside class="side">
-  <a class="brand" href="#top">Akif Durdu<small data-en="Konya Technical University" data-tr="Konya Teknik Üniversitesi"></small></a>
-  <div class="lang" role="group" aria-label="Language / Dil">
-    <button type="button" data-set="en" aria-pressed="true">English</button>
-    <button type="button" data-set="tr" aria-pressed="false">Türkçe</button>
+  <div class="head">
+    <img class="me" src="assets/akif-durdu.webp" alt="Akif Durdu">
+    <div><h1>Prof. Dr. <span>Akif Durdu</span></h1>
+    <p data-en="Konya Technical University · RACLAB" data-tr="Konya Teknik Üniversitesi · RACLAB"></p></div>
   </div>
-  <nav class="nav" aria-label="Sections"><ul id="nav"></ul></nav>
-  <div class="profiles" id="profiles"></div>
+  <div class="lang" role="group" aria-label="Dil / Language"><button type="button" data-set="tr">TR</button><button type="button" data-set="en">EN</button></div>
+  <button type="button" class="pres" id="openDeckSide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span data-en="Presentation mode" data-tr="Sunum modu"></span></button>
+  <nav aria-label="Bölümler"><ul id="nav"></ul></nav>
+  <div class="prof" id="profiles"></div>
+  <div class="soc" id="soc"><a href="https://raclab.org" target="_blank" rel="noopener" title="raclab.org" aria-label="raclab.org"><img src="assets/sponsors/raclab.png" alt=""></a><a href="https://x.com/KtunRacLab" target="_blank" rel="noopener" title="RACLAB, X (@KtunRacLab)" aria-label="RACLAB, X (@KtunRacLab)"><svg viewBox="0 0 24 24"><path d="M3 3h5.2l4.6 6.3L18.300 3h2.400l-6.800 7.800L21.500 21h-5.200l-5-6.800L5.300 21H2.900l7.300-8.400zm3.300 1.700 10.900 14.600h1.500L7.800 4.700z"/></svg></a><a href="https://www.youtube.com/@RacLab" target="_blank" rel="noopener" title="RACLAB, YouTube" aria-label="RACLAB, YouTube"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4.500 5.100C8 4.700 16 4.700 19.500 5.100c1.500.2 2.300 1 2.500 2.500.4 2.900.4 5.900 0 8.800-.2 1.500-1 2.300-2.500 2.500-3.500.4-11.500.4-15 0-1.500-.2-2.300-1-2.500-2.500-.4-2.900-.4-5.900 0-8.800.2-1.500 1-2.300 2.500-2.500zM10 8.700v6.600l5.700-3.300z"/></svg></a><a href="https://www.instagram.com/rac_lab/" target="_blank" rel="noopener" title="RACLAB, Instagram" aria-label="RACLAB, Instagram"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 2.500h8A5.500 5.500 0 0 1 21.500 8v8a5.500 5.500 0 0 1-5.500 5.500H8A5.500 5.500 0 0 1 2.500 16V8A5.500 5.500 0 0 1 8 2.500zm0 2A3.500 3.500 0 0 0 4.500 8v8A3.500 3.500 0 0 0 8 19.500h8a3.500 3.500 0 0 0 3.500-3.500V8A3.500 3.500 0 0 0 16 4.500zm4 2.800a4.700 4.700 0 1 1 0 9.400 4.700 4.700 0 0 1 0-9.400zm0 1.900a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600zm4.900-3.200a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg></a><a href="https://www.linkedin.com/company/raclab/" target="_blank" rel="noopener" title="RACLAB, LinkedIn" aria-label="RACLAB, LinkedIn"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 2.500h16A1.500 1.500 0 0 1 21.500 4v16a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 20V4A1.500 1.500 0 0 1 4 2.500zM5.600 9.600v8.800h2.800V9.600zM7 5.300a1.650 1.650 0 1 0 0 3.300 1.650 1.650 0 0 0 0-3.300zM10.200 9.600v8.800H13v-4.700c0-1.300.6-2 1.600-2s1.500.7 1.500 2v4.700h2.800v-5.300c0-2.500-1.300-3.700-3.100-3.700-1.300 0-2.200.6-2.800 1.500V9.600z"/></svg></a></div>
 </aside>
-
-<main id="top">
-  <header class="hero">
-    <div>
-      <h1>Akif Durdu</h1>
-      <p class="role" data-en="Professor of Electrical and Electronics Engineering, Konya Technical University" data-tr="Konya Teknik Üniversitesi Elektrik-Elektronik Mühendisliği Profesörü"></p>
-      <p class="lede" data-en="I work on robots, drones and traffic controllers that have to find their own way: planning routes, localizing without GPS, and coordinating many agents at once. A good part of the work is carried out with industry partners in Konya and beyond." data-tr="Kendi yolunu bulmak zorunda olan robotlar, insansız hava araçları ve trafik kontrolcüleri üzerinde çalışıyorum: rota planlama, GPS olmadan konumlama ve çok sayıda aracın eş güdümü. Çalışmaların önemli bir kısmı Konya'daki ve diğer şehirlerdeki sanayi ortaklarıyla yürütülüyor."></p>
-      <p class="lede" data-en="I am the founder of RACLAB, the laboratory where much of this work takes place. Detailed information about RACLAB is on its own website, <a href='https://raclab.org' target='_blank' rel='noopener'>raclab.org</a>." data-tr="Bu çalışmaların büyük bölümünün yürütüldüğü RACLAB’ın kurucusuyum. RACLAB ile ilgili ayrıntılı bilgiler laboratuvarın kendi web sayfasında yer alıyor: <a href='https://raclab.org' target='_blank' rel='noopener'>raclab.org</a>."></p>
+<main>
+<figure class="map">
+  <canvas id="map" role="img" aria-label="Hava, kara, su üstü ve su altı araçlarının engellerden kaçınarak rota planladığı etkileşimli harita"></canvas>
+  <output id="mapmsg" hidden></output>
+  <div class="cars" role="group" aria-label="Araç seçimi">
+    <button type="button" data-car="air" aria-pressed="true"><b data-en="UAV" data-tr="İHA"></b><span id="st-air"></span></button>
+    <button type="button" data-car="land" aria-pressed="false"><b data-en="UGV" data-tr="İKA"></b><span id="st-land"></span></button>
+    <button type="button" data-car="surf" aria-pressed="false"><b data-en="Surface vessel" data-tr="Su üstü aracı"></b><span id="st-surf"></span></button>
+    <button type="button" data-car="sea" aria-pressed="false"><b data-en="Underwater vehicle" data-tr="Su altı aracı"></b><span id="st-sea"></span></button>
+  </div>
+  <figcaption class="wrap cap" data-en="Pick a vehicle, then click the map to send it somewhere. Drag the no-fly zones, rocks and buoys: if one blocks a route, that vehicle plans again. The search is RRT*, a method we use in our path-planning work; the terrain is made up." data-tr="Bir araç seçip haritada göndermek istediğiniz yere tıklayın. Yasak bölgeleri, kayaları ve şamandıraları sürükleyebilirsiniz; rotası kesilen araç yeniden plan yapar. Arama RRT* ile yapılıyor, arazi kurgusaldır."></figcaption>
+</figure>
+<div class="wrap intro" id="about">
+    <p data-en="I work on unmanned aerial, ground and underwater vehicles, on autonomous navigation where GNSS is limited or unavailable, on decision support for multi-robot systems, and on intelligent transportation. Much of this work is done with companies and with interdisciplinary student teams, and gets tested in the field." data-tr="İnsansız hava, kara ve su altı araçları, GNSS kısıtlı ortamlarda otonom seyrüsefer, çoklu robotlarda karar destek ve akıllı ulaşım üzerine çalışıyorum. Bu çalışmaların önemli bir kısmını sanayi kuruluşları ve disiplinler arası öğrenci takımlarıyla birlikte yürütüyor, sahada deniyoruz."></p>
+    <p data-en="I completed my PhD at Middle East Technical University in 2012 and was twice a visiting researcher at Ohio State University (2011–2012 and 2019–2020). I founded RACLAB in 2014." data-tr="Doktoramı 2012’de ODTÜ’de tamamladım. 2011–2012 ve 2019–2020 yıllarında Ohio State University’de misafir araştırmacı olarak bulundum. RACLAB’ı 2014’te kurdum."></p>
+    <div class="links">
+      <a href="CV/LongTurkce_CV-AkifDurdu.pdf" target="_blank" rel="noopener"><span data-en="CV in Turkish (PDF)" data-tr="Özgeçmiş (PDF)"></span></a>
+      <a href="CV/Long_CurriculumVitae-AkifDurdu_2026.pdf" target="_blank" rel="noopener"><span data-en="CV in English (PDF)" data-tr="İngilizce özgeçmiş (PDF)"></span></a>
+      <button type="button" id="openDeck"><span data-en="Open as slides" data-tr="Sunum olarak aç"></span></button>
     </div>
-    <img class="portrait" src="photo.jpg" alt="Akif Durdu" onerror="this.remove()">
-  </header>
+</div>
 
-  <figure class="field">
-    <canvas id="field" role="img" aria-label="Animation of a randomized tree searching for a route between two points around circular obstacles"></canvas>
-    <figcaption>
-      <span data-en="A randomized tree (RRT) searching for a route around obstacles. Planners of this family are studied in our GDRRT* papers on UAV path planning." data-tr="Engellerin etrafından rota arayan rastgele bir ağaç (RRT). Bu ailedeki planlayıcılar, İHA yol planlamasına dair GDRRT* çalışmalarımızda ele alınıyor."></span>
-      <button type="button" id="replan"><span data-en="Plan again" data-tr="Yeniden planla"></span></button>
-    </figcaption>
-  </figure>
+<section id="news"><div class="wrap"><h2 data-en="News" data-tr="Haberler"></h2><div class="body"><div id="newslist"></div>
+  <details><summary><span data-en="Earlier in 2026" data-tr="2026’nın önceki haberleri"></span></summary><div id="newsold"></div></details></div></div></section>
 
-  <section id="research">
-    <h2 data-en="Research" data-tr="Araştırma"></h2>
-    <dl class="groups" id="interests"></dl>
-    <p class="idx" id="indices"></p>
-  </section>
+<section id="research"><div class="wrap"><h2 data-en="Research" data-tr="Araştırma"></h2><div class="body"><dl id="interests" style="margin:0"></dl><p class="idx" id="indices"></p></div></div></section>
 
-  <section id="news">
-    <h2 data-en="News" data-tr="Haberler"></h2>
-    <div id="newslist"></div>
-    <p class="note" style="margin-top:18px"><span data-en="More from the lab at" data-tr="Laboratuvardan diğer haberler:"></span> <a href="https://raclab.org" target="_blank" rel="noopener">raclab.org</a></p>
-  </section>
+<section id="showcase"><div class="wrap"><h2 class="full" data-en="Videos" data-tr="Videolar"></h2>
+  <div class="full"><h3 data-en="With industry" data-tr="Sanayi projeleri"></h3><div class="vgrid" id="vind"></div>
+  <h3 data-en="RACLAB and student teams" data-tr="RACLAB ve öğrenci takımları"></h3><div class="vgrid" id="vlab"></div></div></div></section>
 
-  <section id="career">
-    <h2 data-en="Career" data-tr="Kariyer"></h2>
-    <div id="academic"></div>
-    <h3 data-en="Education" data-tr="Eğitim"></h3>
-    <div id="education"></div>
-    <h3 data-en="Industry consulting" data-tr="Sanayi danışmanlığı"></h3>
-    <div id="industry"></div>
-  </section>
+<section id="projects"><div class="wrap"><h2 data-en="Projects" data-tr="Projeler"></h2><div class="body">
+  <h3 data-en="TÜBİTAK 1001 research projects" data-tr="TÜBİTAK 1001 araştırma projeleri"></h3><div id="resproj"></div>
+  <h3 data-en="Industry projects, ongoing" data-tr="Devam eden sanayi projeleri"></h3><div id="projon"></div>
+  <h3 data-en="Industry projects, completed" data-tr="Tamamlanan sanayi projeleri"></h3><div id="projdone"></div>
+  <h3 data-en="Companies I have worked with" data-tr="Birlikte çalıştığımız kuruluşlar"></h3><div class="logos" id="partnerStrip"></div>
+  <h3 data-en="Student projects" data-tr="Öğrenci projeleri"></h3><div id="studproj_summary"></div>
+  <details><summary><span data-en="List all 62 student projects" data-tr="62 öğrenci projesinin listesi"></span></summary><div id="studproj_all"></div></details>
+</div></div></section>
 
-  <section id="projects">
-    <h2 data-en="Projects" data-tr="Projeler"></h2>
-    <p class="note" data-en="Industry-funded R&amp;D projects, newest first. “Ongoing” means the project was still running when the CV was written." data-tr="Sanayi destekli Ar-Ge projeleri, yeniden eskiye. “Devam ediyor” ifadesi, özgeçmiş hazırlandığında projenin sürdüğünü gösterir."></p>
-    <div id="projlist"></div>
-    <h3 data-en="Academic research projects" data-tr="Akademik araştırma projeleri"></h3>
-    <div id="resproj"></div>
-    <h3 data-en="Student projects" data-tr="Öğrenci projeleri"></h3>
-    <div id="studproj"></div>
-  </section>
+<section id="publications"><div class="wrap"><h2 data-en="Publications" data-tr="Yayınlar"></h2><div class="body">
+  <p class="note" id="pubtotal"></p>
+  <div class="tools" id="pubtabs"></div>
+  <div class="tools"><span id="qchips"><span data-en="WoS quartile:" data-tr="WoS çeyreği:"></span>
+    <button class="chip" data-f="all" aria-pressed="true"><span data-en="All" data-tr="Tümü"></span></button><button class="chip" data-f="Q1" aria-pressed="false">Q1</button><button class="chip" data-f="Q2" aria-pressed="false">Q2</button><button class="chip" data-f="Q34" aria-pressed="false">Q3–Q4</button></span>
+    <input class="search" id="pubq" type="search" autocomplete="off" aria-label="Yayınlarda ara"><span id="pubcount"></span></div>
+  <div id="pubs"></div></div></div></section>
 
-  <section id="publications">
-    <h2 data-en="Publications" data-tr="Yayınlar"></h2>
-    <div class="tools" id="pubtabs"></div>
-    <div class="tools">
-      <span id="qchips">
-        <span data-en="WoS quartile:" data-tr="WoS çeyreği:"></span>
-        <button class="chip" data-f="all" aria-pressed="true"><span data-en="All" data-tr="Tümü"></span></button>
-        <button class="chip" data-f="Q1" aria-pressed="false">Q1</button>
-        <button class="chip" data-f="Q2" aria-pressed="false">Q2</button>
-        <button class="chip" data-f="Q34" aria-pressed="false">Q3–Q4</button>
-      </span>
-      <input class="search" id="pubq" type="search" autocomplete="off" aria-label="Search publications">
-      <span id="pubcount"></span>
-    </div>
-    <div id="pubs"></div>
-    <p class="note" id="pubtotal" style="margin-top:18px"></p>
-  </section>
+<section id="teaching"><div class="wrap"><h2 data-en="Teaching and theses" data-tr="Dersler ve tezler"></h2><div class="body">
+  <h3 data-en="Courses" data-tr="Verdiğim dersler"></h3><div id="courses"></div>
+  <h3 data-en="Completed PhD theses" data-tr="Tamamlanan doktora tezleri"></h3><div id="phd"></div>
+  <details><summary><span data-en="Completed master’s theses (16)" data-tr="Tamamlanan yüksek lisans tezleri (16)"></span></summary><div id="ms"></div></details></div></div></section>
 
-  <section id="teaching">
-    <h2 data-en="Teaching and supervision" data-tr="Ders ve danışmanlık"></h2>
-    <h3 style="margin-top:0" data-en="Courses" data-tr="Verilen dersler"></h3>
-    <div id="courses"></div>
-    <h3 data-en="Doctoral students supervised" data-tr="Danışmanlığı yapılan doktora öğrencileri"></h3>
-    <div id="phd"></div>
-    <details>
-      <summary><span data-en="Master’s students with thesis (16)" data-tr="Tezli yüksek lisans öğrencileri (16)"></span></summary>
-      <div id="ms"></div>
-    </details>
-    <p class="note" data-en="Thesis titles are given in English as listed in the CV." data-tr="Tez başlıkları, özgeçmişte yer aldığı şekliyle İngilizce verilmiştir."></p>
-  </section>
+<section id="honors"><div class="wrap"><h2 data-en="Awards and service" data-tr="Ödüller ve görevler"></h2><div class="body">
+  <h3 data-en="Awards won by student teams" data-tr="Öğrenci takımlarının ödülleri"></h3><div id="comps"></div>
+  <details><summary><span data-en="Earlier team awards" data-tr="Önceki yılların ödülleri"></span></summary><div id="comps2"></div></details>
+  <h3 data-en="Awards and fellowships" data-tr="Ödüller ve burslar"></h3><div id="awards"></div>
+  <h3 data-en="Talks and conference service" data-tr="Konuşmalar ve konferans görevleri"></h3><div id="service"></div>
+  <h3 data-en="Memberships" data-tr="Üyelikler"></h3><p id="members"></p></div></div></section>
 
-  <section id="honors">
-    <h2 data-en="Honors and service" data-tr="Ödüller ve görevler"></h2>
-    <div id="awards"></div>
-    <h3 data-en="Awards won by student teams I advised" data-tr="Danışmanlığını yaptığım öğrenci takımlarının ödülleri"></h3>
-    <div id="comps"></div>
-    <details><summary><span data-en="Earlier results" data-tr="Önceki sonuçlar"></span></summary><div id="comps2"></div></details>
-    <h3 data-en="Professional service" data-tr="Mesleki görevler"></h3>
-    <div id="service"></div>
-    <h3 data-en="Memberships" data-tr="Üyelikler"></h3>
-    <div id="members"></div>
-  </section>
+<section id="career"><div class="wrap"><h2 data-en="Career" data-tr="Kariyer"></h2><div class="body">
+  <div id="academic"></div><h3 data-en="Education" data-tr="Eğitim"></h3><div id="education"></div>
+  <h3 data-en="Consulting" data-tr="Sanayi danışmanlıkları"></h3><div id="industry"></div></div></div></section>
 
-  <section id="contact">
-    <h2 data-en="Contact" data-tr="İletişim"></h2>
-    <div id="contactlist"></div>
-  </section>
+<section id="contact"><div class="wrap"><h2 data-en="Contact" data-tr="İletişim"></h2><div class="body"><div id="contactlist"></div></div></div></section>
+<footer><div class="wrap">Akif Durdu, Konya</div></footer>
 </main>
 </div>
 
+<div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="Presentation Mode">
+  <div class="deck-bar">
+    <div class="deck-brand">
+      <span>Prof. Dr. Akif Durdu · RACLAB</span>
+      <span id="slideCounter">1 / 10</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="icon-btn" id="deckLangBtn">EN / TR</button>
+      <button type="button" class="icon-btn" id="prevSlide"><span data-en="Prev" data-tr="Önceki"></span></button>
+      <button type="button" class="icon-btn" id="nextSlide"><span data-en="Next" data-tr="Sonraki"></span></button>
+      <button type="button" class="icon-btn" id="closeDeck"><span data-en="Exit (Esc)" data-tr="Çıkış (Esc)"></span></button>
+    </div>
+  </div>
+  <div class="deck-progress"><i id="deckBar" style="width:10%"></i></div>
+  <div class="deck-stage" id="deckStage"></div>
+  <div class="deck-foot">
+    <span class="note" data-en="Keys: ← / → or Space to navigate · Esc to exit" data-tr="Kısayollar: ← / → veya Boşluk ile geçiş · Esc ile çıkış"></span>
+    <div class="deck-dots" id="deckDots"></div>
+  </div>
+</div>
+
 <script>
-/* ---------- helpers ---------- */
 const b=(en,tr)=>`<span data-l="en">${en}</span><span data-l="tr">${tr}</span>`;
 const $=id=>document.getElementById(id);
 const MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara']};
 const dt=(s,l)=>{const [y,m]=s.split('-');return `${MON[l][+m-1]} ${y}`};
-const PRESENT=['present','günümüz'], ONGOING=['ongoing','devam ediyor'];
+const PRESENT=['present','günümüz'];
 const row=(when,t,m)=>`<div class="row"><div class="when">${when}</div><div class="what"><div class="t">${t}</div>${m?`<div class="m">${m}</div>`:''}</div></div>`;
 
 document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=b(el.dataset.en,el.dataset.tr);});
 
 /* ---------- navigation & profile links ---------- */
-const NAV=[['research','Research','Araştırma'],['news','News','Haberler'],['career','Career','Kariyer'],['projects','Projects','Projeler'],['publications','Publications','Yayınlar'],['teaching','Teaching','Ders ve danışmanlık'],['honors','Honors','Ödüller'],['contact','Contact','İletişim']];
+const NAV=[
+ ['news','News','Haberler'],
+ ['research','Research','Araştırma'],
+ ['showcase','Videos','Videolar'],
+ ['projects','Projects','Projeler'],
+ ['publications','Publications','Yayınlar'],
+ ['teaching','Teaching','Dersler ve tezler'],
+ ['honors','Awards','Ödüller'],
+ ['career','Career','Kariyer'],
+ ['contact','Contact','İletişim']
+];
 $('nav').innerHTML=NAV.map(n=>`<li><a href="#${n[0]}">${b(n[1],n[2])}</a></li>`).join('');
 const PROF=[
  ['Google Scholar','https://scholar.google.com/citations?user=4wHq7iwAAAAJ&hl=tr&oi=ao','25'],
@@ -254,58 +318,183 @@ const PROF=[
  ['Scopus','https://www.scopus.com/authid/detail.uri?authorId=55364612200','20'],
  ['Web of Science','https://www.webofscience.com/wos/author/record/AAQ-4344-2020','18'],
  ['ORCID','https://orcid.org/0000-0002-5611-2322',''],
- ['RAC-LAB','https://raclab.org','']
+ ['LinkedIn (Akif Durdu)','https://www.linkedin.com/in/akif-durdu-b6801098/',''],
+ ['RACLAB Web','https://raclab.org',''],
+ ['RACLAB LinkedIn','https://www.linkedin.com/company/raclab/',''],
+ ['RACLAB Instagram','https://www.instagram.com/rac_lab/',''],
+ ['RACLAB YouTube','https://www.youtube.com/@RacLab','']
 ];
-$('profiles').innerHTML=PROF.map(p=>`<a href="${p[1]}" target="_blank" rel="noopener"><span>${p[0]}</span><span>${p[2]?'h '+p[2]:'↗'}</span></a>`).join('');
-$('indices').innerHTML=b(
- 'h-index: Google Scholar 25, ResearchGate 24, Scopus 20, Web of Science 18. Scopus Author ID 55364612200; Web of Science ResearcherID AAQ-4344-2020; <a href="https://orcid.org/0000-0002-5611-2322" target="_blank" rel="noopener">ORCID 0000-0002-5611-2322</a>.',
- 'h-indeks: Google Scholar 25, ResearchGate 24, Scopus 20, Web of Science 18. Scopus Yazar No: 55364612200; Web of Science ResearcherID: AAQ-4344-2020; <a href="https://orcid.org/0000-0002-5611-2322" target="_blank" rel="noopener">ORCID 0000-0002-5611-2322</a>.');
+$('profiles').innerHTML=PROF.slice(0,6).map(p=>`<a href="${p[1]}" target="_blank" rel="noopener"><span>${p[0].replace(' (Akif Durdu)','')}</span><span>${p[2]?'h '+p[2]:'↗'}</span></a>`).join('');
+
+/* ---------- partners & embedded video showcase ---------- */
+const PARTNERS=[
+ ['MPG','assets/sponsors/mpg.png'],
+ ['Elfatek / AKİBA','assets/sponsors/elfatek.png'],
+ ['MOSAŞ Group','assets/sponsors/mosas.webp'],
+ ['Otobot Robotics','assets/sponsors/otobot.png'],
+ ['Butkon Lift','assets/sponsors/butkon.png'],
+ ['Önallar Tarım','assets/sponsors/onallar.png'],
+ ['Link Robotics','assets/sponsors/linkrobotik.png'],
+ ['Innomotive','assets/sponsors/innomotive.png'],
+ ['Agrovisio','assets/sponsors/agrovisio.png'],
+ ['RACLAB','assets/sponsors/raclab.png']
+];
+$('partnerStrip').innerHTML=PARTNERS.filter(p=>p[0]!=='RACLAB').map(p=>`<img src="${p[1]}" alt="${p[0]}" title="${p[0]}">`).join('');
+
+const VIDEOS=[
+ {cat:'ind',wide:true,badge:'MPG · Özkaynak Ar-Ge',logo:'assets/sponsors/mpg.png',yt:'JLRD-PEVBsE',
+  enT:'MPG: autonomous outdoor vehicle',
+  trT:'MPG: dış ortamda otonom araç',
+  enD:'Outdoor autonomous patrol/shuttle vehicle developed with MPG (2021–2025): sensor-fusion localization, path planning, active obstacle detection & field testing.',
+  trD:'MPG firması öz kaynaklarıyla yürütülen otonom dış ortam shuttle projesi (2021–2025): sensör füzyonu tabanlı konum kestirimi, rota planlama, aktif engel algılama ve saha doğrulama testleri.'},
+ {cat:'ind',badge:'Elfatek / AKİBA · TÜBİTAK 1501',logo:'assets/sponsors/elfatek.png',yt:'JPSzu5VzX4g',
+  enT:'AKİBA and the REKÜ control unit, first trade fair',
+  trT:'AKİBA ve REKÜ, ilk fuar tanıtımı',
+  enD:'TÜBİTAK 1501 project (2020–2022): modular Robot Electronic Control Unit (REKÜ), power management, motor drivers, and embedded infrastructure powering the AKİBA AMR family.',
+  trD:'TÜBİTAK 1501 projesi (2020–2022): endüstriyel otonom görev robotları (AKİBA serisi) için yerli ve modüler Robot Elektronik Kontrol Ünitesi (REKÜ) geliştirilmesi.'},
+ {cat:'ind',badge:'Elfatek / AKİBA · KOSGEB Ür-Ge',logo:'assets/sponsors/elfatek.png',yt:'7J_c0fqO7Ug',
+  enT:'AKİBA: from prototype to product',
+  trT:'AKİBA: prototipten ürüne',
+  enD:'KOSGEB R&D Productization project (2024–2025): hardware revisions, field reliability, and mass-production readiness of REKÜ across autonomous mobile platforms.',
+  trD:'KOSGEB Ür-Ge projesi (2024–2025): REKÜ’nün dayanıklılık, seri üretime uygunluk ve farklı otonom mobil robot platformlarıyla saha entegrasyonu.'},
+ {cat:'ind',badge:'Otobot · KOSGEB Ar-Ge',logo:'assets/sponsors/otobot.png',yt:'wmqgmLMBlZM',
+  enT:'Otobot: autonomous mobile robot fleet',
+  trT:'Otobot: otonom mobil robot filosu',
+  enD:'KOSGEB R&D project (2024–2025): AI-assisted autonomous mobile robots integrated with IoT fleet management, task scheduling, and analytics.',
+  trD:'KOSGEB Ar-Ge projesi (2024–2025): IoT ve yapay zekâ tabanlı otonom mobil robotların geliştirilmesi, görev planlama ve filo yönetim sistemi entegrasyonu.'},
+ {cat:'ind',badge:'Otobot · Uygulama',logo:'assets/sponsors/otobot.png',yt:'09rUcqgEEC4',
+  enT:'Otobot: mobile robot at work',
+  trT:'Otobot: mobil robot iş başında',
+  enD:'Live operational demonstration of autonomous navigation, task execution, and multi-robot coordination developed with Otobot Robotics.',
+  trD:'Otobot firması ile geliştirilen otonom mobil robotların gerçek saha ortamındaki görev icrası ve otonom sürüş uygulama videosu.'},
+ {cat:'ind',badge:'MOSAŞ · Akıllı Ulaşım & Dijital İkiz',logo:'assets/sponsors/mosas.webp',img:'assets/cizimler/kavsak.svg',
+  enT:'MOSAŞ: smart intersections and digital twin',
+  trT:'MOSAŞ: akıllı kavşaklar ve dijital ikiz',
+  enD:'6 joint R&D projects (K-TASK, IoT Adaptive Signal Control, V2I Module, Digital Twin [completed Dec 2026], World Bank–funded TÜBİTAK 1832 Cloud Traffic, TÜBİTAK 1501 AI Traffic Analysis).',
+  trD:'MOSAŞ Akıllı Ulaşım Teknolojileri ile yürütülen 6 ortak Ar-Ge projesi: K-TASK, IoT Uyarlamalı Kavşak, V2I Modülü, Dijital İkiz (Aralık 2026 tamamlandı), Dünya Bankası destekli TÜBİTAK 1832 ve TÜBİTAK 1501 Trafik Analizi.',
+  links:[['RACLAB YouTube (@RacLab)','https://www.youtube.com/@RacLab'],['MOSAŞ Web','https://www.mosas.com.tr']]},
+ {cat:'lab',badge:'RACLAB Tanıtım (Yerel Video)',logo:'assets/sponsors/raclab.png',mp4:'assets/raclab-intro.mp4',
+  enT:'About the laboratory',
+  trT:'Laboratuvar tanıtımı',
+  enD:'Our laboratory at Konya Technical University, its vehicles and teams.',
+  trD:'Konya Teknik Üniversitesi’ndeki laboratuvarımız, araçlarımız ve ekiplerimiz.'},
+ {cat:'lab',badge:'RoboSub 2026 · RACLAB NOVA',logo:'assets/sponsors/raclab.png',yt:'rg2pnOqNaSc',
+  enT:'RACLAB NOVA at RoboSub 2026',
+  trT:'RACLAB NOVA, RoboSub 2026 takım tanıtımı',
+  enD:'29th International RoboSub AUV Competition (Irvine, California, July 2026): semi-finalist (top 40 of 58 finalist teams).',
+  trD:'29. Uluslararası RoboSub Su Altı Sistemleri Yarışması (Irvine, Kaliforniya, Temmuz 2026): 58 finalist takım arasında yarı finalist (ilk 40).'},
+ {cat:'lab',badge:'RoboSub 2026 · Havuz/Deniz Testi',logo:'assets/sponsors/raclab.png',yt:'61CGSlDh4bA',
+  enT:'RACLAB NOVA: pool test',
+  trT:'RACLAB NOVA: havuz testi',
+  enD:'Autonomous underwater navigation, vision, and thruster validation leading to TEKNOFEST Championship & RoboSub 2026.',
+  trD:'TEKNOFEST şampiyonluğu ve RoboSub 2026 sürecinde gerçekleştirilen otonom su altı seyrüsefer ve itki sistemi testleri.'},
+ {cat:'lab',badge:'İHA · Tulpars',logo:'assets/sponsors/raclab.png',yt:'LE7WRvLhvs4',
+  enT:'Tulpars hexacopter',
+  trT:'Tulpars heksakopter',
+  enD:'Custom hexacopter platform engineered for high maneuverability and autonomous indoor/outdoor missions.',
+  trD:'Yüksek manevra kabiliyeti ve otonom görev icrası için geliştirilen Tulpars heksakopter İHA platformu.'},
+ {cat:'lab',badge:'İHA · ALP & AKIN',logo:'assets/sponsors/raclab.png',yt:'t7zKGhuQ2LU',
+  enT:'ALP and AKIN: two UAVs, one target',
+  trT:'ALP ve AKIN: iki İHA, ortak hedef',
+  enD:'Coordinated fixed-wing and quadcopter autonomous tracking and interception tests.',
+  trD:'Sabit kanat ve döner kanatlı iki İHA platformunun gerçek zamanlı yapay zekâ tabanlı ortak hedef takip testleri.'},
+ {cat:'lab',badge:'İHA · Stancona',logo:'assets/sponsors/raclab.png',yt:'QSzryxOUvBQ',
+  enT:'Stancona: precision payload drop',
+  trT:'Stancona: hassas yük bırakma',
+  enD:'Jetson Nano real-time YOLOv8 target detection and custom ground control station flight demonstration.',
+  trD:'Jetson Nano üzerinde gerçek zamanlı YOLOv8 hedef tespiti ve özel yer kontrol istasyonu ile otonom yük bırakma uçuşu.'}
+];
+
+const IS_FILE_PROTO=window.location.protocol==='file:';
+function ytMedia(id,title){
+  return `<a class="yt-poster" data-yt="${id}" href="https://youtu.be/${id}" target="_blank" rel="noopener" title="${title}"><img src="https://i.ytimg.com/vi/${id}/${NO_HD.includes(id)?'hqdefault':'maxresdefault'}.jpg" alt="${title}" loading="lazy" onerror="this.remove()"><span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></a>`;
+}
+const NO_HD=['JLRD-PEVBsE','61CGSlDh4bA'];
+/* file:// kopyasında videolar, yayındaki sitenin oynatıcı modu üzerinden sayfa içinde oynatılır.
+   Site adresi değişirse yalnızca aşağıdaki satırı güncelleyin. */
+const YT_PLAYER_PAGE='https://akifdurdu.github.io/';
+let ytPlayerOk=false;
+if(IS_FILE_PROTO){
+  const probe=document.createElement('iframe');
+  probe.style.display='none';
+  probe.src=YT_PLAYER_PAGE+'?ytplay=test';
+  window.addEventListener('message',e=>{
+    if(e.source!==probe.contentWindow||e.data!=='yt-player-ready')return;
+    ytPlayerOk=true;
+    setTimeout(()=>probe.remove(),0);
+  });
+  document.body.appendChild(probe);
+}
+document.addEventListener('click',e=>{
+    const a=e.target.closest('.yt-poster');
+    if(!a||(IS_FILE_PROTO&&!ytPlayerOk)||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    const f=document.createElement('iframe');
+    f.src=IS_FILE_PROTO?YT_PLAYER_PAGE+'?ytplay='+a.dataset.yt:'https://www.youtube.com/embed/'+a.dataset.yt+'?rel=0&playsinline=1&autoplay=1';
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.title=a.title;
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope; clipboard-write; web-share';
+    f.allowFullscreen=true;
+    a.replaceWith(f);
+});
+
+const vcard=(v,i)=>{
+  const media=v.yt?ytMedia(v.yt,v.trT):v.mp4?`<video controls preload="metadata" playsinline><source src="${v.mp4}" type="video/mp4"></video>`:`<img src="${v.img}" alt="${v.trT}">`;
+  const lk=(v.links||[]).slice(-1).map(l=>` <a href="${l[1]}" target="_blank" rel="noopener">${l[0].replace(' Web','')}</a>`).join('');
+  return `<article class="v${i===0?' big':''}"><div class="vframe">${media}</div><h4>${b(v.enT,v.trT)}</h4><p>${b(v.enD,v.trD)}${lk}</p></article>`;
+};
+const pick=ids=>ids.map(k=>VIDEOS.find(v=>v.yt===k||v.mp4&&k==='mp4'||v.img&&k==='img')).map(vcard).join('');
+$('vind').innerHTML=pick(['7J_c0fqO7Ug','JLRD-PEVBsE','09rUcqgEEC4','wmqgmLMBlZM','JPSzu5VzX4g','img']);
+$('vlab').innerHTML=pick(['mp4','rg2pnOqNaSc','61CGSlDh4bA','LE7WRvLhvs4','t7zKGhuQ2LU','QSzryxOUvBQ']);
 
 /* ---------- research ---------- */
+$('indices').innerHTML=b(
+ 'h-index: Google Scholar 25, ResearchGate 24, Scopus 20, Web of Science 18. Scopus Author ID 55364612200; WoS ResearcherID AAQ-4344-2020; <a href="https://orcid.org/0000-0002-5611-2322" target="_blank" rel="noopener">ORCID 0000-0002-5611-2322</a>.',
+ 'h-indeks: Google Scholar 25, ResearchGate 24, Scopus 20, Web of Science 18. Scopus Yazar No: 55364612200; WoS ResearcherID: AAQ-4344-2020; <a href="https://orcid.org/0000-0002-5611-2322" target="_blank" rel="noopener">ORCID 0000-0002-5611-2322</a>.'
+);
 const INT=[
- ['Autonomous systems','Otonom sistemler','UAVs, unmanned ground vehicles and underwater vehicles; path and motion planning; localization and navigation without GPS; SLAM and visual SLAM; sensor fusion and extended Kalman filtering; swarm systems; ROS; mobile and cognitive robotics.','İHA’lar, insansız kara araçları ve sualtı araçları; yol ve hareket planlama; GPS’siz konumlama ve seyrüsefer; SLAM ve görsel SLAM; sensör füzyonu ve genişletilmiş Kalman filtresi; sürü sistemleri; ROS; mobil ve bilişsel robotik.'],
- ['Intelligent transportation','Akıllı ulaşım','Intelligent traffic signal control, decision support and fleet management.','Akıllı trafik sinyal kontrolü, karar destek ve filo yönetimi.'],
- ['Methods','Yöntemler','Artificial intelligence and deep learning; control theory, intelligent and nonlinear control; image processing; PLC programming; human–robot interaction (the subject of my PhD thesis).','Yapay zekâ ve derin öğrenme; kontrol teorisi, akıllı ve doğrusal olmayan kontrol; görüntü işleme; PLC programlama; insan–robot etkileşimi (doktora tezimin konusu).']
+ ['Autonomous systems','Otonom sistemler','UAVs, UGVs and underwater vehicles (AUV/UUV); path & motion planning; GNSS-denied localization & navigation; SLAM and visual SLAM; factor-graph & EKF sensor fusion; swarm systems; ROS / ROS 2.','İHA, İKA ve insansız su altı araçları (AUV/UUV); yol ve hareket planlama; GPS’siz konumlama ve seyrüsefer; SLAM/VSLAM; faktör grafik ve EKF tabanlı sensör füzyonu; sürü sistemleri; ROS / ROS 2.'],
+ ['Intelligent transportation','Akıllı ulaşım','Adaptive traffic signal control, digital twin intersections, V2I communication, cloud macroscopic traffic analytics and fleet management.','Adaptif trafik sinyal kontrolü, dijital ikiz kavşaklar, V2I haberleşme, bulut makroskopik trafik analizi ve filo yönetimi.'],
+ ['Decision support & AI','Karar destek ve yapay zekâ','Multi-robot decision support, deep learning, reinforcement learning, nonlinear & intelligent control, image processing, PLC & human–robot interaction.','Çoklu robot karar destek sistemleri, derin öğrenme, pekiştirmeli öğrenme, doğrusal olmayan ve akıllı kontrol, görüntü işleme, PLC ve insan–robot etkileşimi.']
 ];
-$('interests').innerHTML=INT.map(i=>`<div><dt>${b(i[0],i[1])}</dt><dd>${b(i[2],i[3])}</dd></div>`).join('');
+$('interests').innerHTML=INT.map(i=>`<div class="area"><dt>${b(i[0],i[1])}</dt><dd>${b(i[2],i[3])}</dd></div>`).join('');
 
-/* ---------- news ----------
-   Add items at the top. d: "YYYY-MM" or "YYYY"; en/tr: text; link (optional). */
+/* ---------- news, keynotes & talks ---------- */
 const NEWS=[
- {d:'2026',en:'Our TÜBİTAK 1001 project on autonomous navigation for underwater vehicles in GNSS-denied environments, led by Prof. Akif Durdu, will be funded for 18 months starting November 2026. It will develop a hybrid navigation software kit that fuses data from onboard sensors using factor graph optimization and deep learning, so that unmanned underwater vehicles can track their position precisely without GPS.',tr:'Prof. Dr. Akif Durdu’nun yürütücülüğünü üstlendiği, GNSS kısıtlı ortamlarda sualtı araçları için otonom seyrüsefer konulu TÜBİTAK 1001 projemiz, Kasım 2026’dan itibaren 18 ay süreyle desteklenecek. Proje kapsamında, araç üzerindeki sensör verilerini faktör grafik optimizasyonu ve derin öğrenme ile birleştiren hibrit bir seyrüsefer yazılım kiti geliştirilecek; böylece insansız sualtı araçları GPS olmadan da konumunu hassas biçimde takip edebilecek.'},
- {d:'2026-03',en:'A TÜBİTAK 1707 project on an IoT-supported two-way communication and digital twin platform for elevators started with Butkon Lift.',tr:'Butkon Lift ile asansörler için IoT destekli çift yönlü iletişim ve dijital ikiz platformu konulu TÜBİTAK 1707 projesi başladı.'},
- {d:'2026-02',en:'New paper in Scientific Reports on disturbance-tolerant quadrotor control with a hybrid LQR and super-twisting sliding mode approach.',tr:'Scientific Reports’ta hibrit LQR ve süper bükülmeli kayan kipli kontrol ile bozucu etkilere dayanıklı quadrotor kontrolü üzerine yeni makale yayımlandı.',link:'https://doi.org/10.1038/s41598-026-38820-0'},
- {d:'2026-01',en:'Joined Link Robotics as technical consultant.',tr:'Link Robotics’te teknik danışman olarak göreve başladım.'},
- {d:'2025-09',en:'Appointed Professor at Konya Technical University.',tr:'Konya Teknik Üniversitesi’nde profesör kadrosuna atandım.'},
- {d:'2025',en:'RACLAB NOVA won the championship and the best team spirit award at the Teknofest Unmanned Underwater Systems Competition.',tr:'RACLAB NOVA, Teknofest İnsansız Su Altı Sistemleri Yarışması’nda şampiyonluk ve en iyi takım ruhu ödülünü kazandı.'},
- {d:'2025',en:'RACLAB SİGUN took second place and the most original software award in the Teknofest Robotaxi ready vehicle category.',tr:'RACLAB SİGUN, Teknofest Robotaksi hazır araç kategorisinde ikincilik ve en özgün yazılım ödülünü aldı.'},
- {d:'2025',en:'RACLAB TULPAR’S placed third in the free category of the Teknofest TÜBİTAK International UAV Competition.',tr:'RACLAB TULPAR’S, Teknofest TÜBİTAK Uluslararası İHA Yarışması serbest kategorisinde üçüncü oldu.'}
+ {d:'2026-12',en:'Invited Speaker at Bozok Advanced Technology Society (BİTEK, Yozgat Bozok University) online conference: “TEKNOFEST Experiences, Autonomous Systems and Career Journey”.',tr:'Yozgat Bozok Üniversitesi Bozok İleri Teknoloji Topluluğu (BİTEK) çevrimiçi konferansında konuşmacı: “TEKNOFEST Tecrübeleri, Otonom Sistemler ve Kariyer Yolculuğu” (22 Aralık 2026).'},
+ {d:'2026-12',en:'Keynote Speaker at ROSCon’26 Türkiye (Terminal Istanbul, Dec 3–4, 2026): “Decision Support in Multi-Robot Systems and Why It Matters” (with the RACLAB research team).',tr:'ROSCon’26 Türkiye’de (Terminal İstanbul, 3–4 Aralık 2026) Keynote Speaker: “Çoklu Robotlarda Karar Destek Sistemleri ve Önemi” (RACLAB araştırma ekibi ile).'},
+ {d:'2026-12',en:'Completed TÜBİTAK 1501 project “Digital Twin Technology and Solutions in Smart Intersection Systems” with MOSAŞ Group (Apr 2024 – Dec 2026).',tr:'MOSAŞ Grup ile yürütülen “Akıllı Kavşak Sistemlerinde Dijital İkiz Teknolojisi ve Çözümleri” TÜBİTAK 1501 projesi başarıyla tamamlandı (Nisan 2024 – Aralık 2026).'},
+ {d:'2026-11',en:'New TÜBİTAK 1001 project started (Principal Investigator): Autonomous navigation software kit using multi-sensor fusion and deep learning-assisted factor graph optimization in GNSS-denied underwater environments.',tr:'TÜBİTAK 1001 projesi (Yürütücü) başladı: GNSS kısıtlı su altı ortamlarında çoklu sensör füzyonu ve derin öğrenme destekli faktör grafik optimizasyonuna dayalı otonom seyrüsefer yazılım kiti.'},
+ {d:'2026-10',en:'TOK 2026 (Ankara University, Oct 8–10, 2026): Industry & Cooperation Committee member, Session 17 Chair, and 2 published conference papers (SUMO intersection geometry transplantation & 77 GHz automotive radar MPC tracking).',tr:'TOK 2026 – Otomatik Kontrol Ulusal Toplantısı (Ankara Üniversitesi, 8–10 Ekim 2026): Sanayi ve İşbirliği Komitesi üyesi, Oturum 17 Başkanı ve 2 bildiri sunumu.'},
+ {d:'2026-10',en:'TEKNOFEST’26 (Mardin, Sept 30 – Oct 4): RACLAB ROVER won 1st Place in Autonomous Track, Best Design Award, and 4th Place Overall in the Unmanned Ground Vehicle Competition; Kapsül RACLAB NOVA won Most Original Design at TEKNOFEST’26 Mavi Vatan.',tr:'TEKNOFEST’26 (Mardin, 30 Eylül – 4 Ekim): RACLAB ROVER İnsansız Kara Aracı Yarışması’nda Otonom Parkur 1.’liği, En İyi Tasarım Ödülü ve Genel Sıralama 4.’lüğü kazandı; Kapsül RACLAB NOVA ise TEKNOFEST’26 Mavi Vatan’da En Özgün Tasarım Ödülü’nü aldı.'},
+ {d:'2026-09',en:'RoboNation SUAS 2026 (Tulsa, Oklahoma, USA): Kapsül RACLAB UAV Team placed 9th in the world out of 57 teams; Otobot TÜBİTAK 1507 smart agricultural spraying project completed (Apr 2024 – Sep 2026).',tr:'RoboNation SUAS 2026 (Tulsa, Oklahoma, ABD): Kapsül RACLAB İHA takımı 57 takım arasında Dünya 9.’su oldu; Otobot ile yürütülen TÜBİTAK 1507 akıllı otonom ilaçlama projesi tamamlandı.'},
+ {d:'2026-07',en:'29th International RoboSub Competition (Irvine, California, USA, July 11–16, 2026): RACLAB NOVA advanced to Semi-Finals (Top 40 of 58 finalist teams).',tr:'29. Uluslararası RoboSub Yarışması (Irvine, Kaliforniya, ABD, 11–16 Temmuz 2026): RACLAB NOVA, 58 finalist takım arasında yarı finale (ilk 40) yükseldi.'},
+ {d:'2026-06',en:'Joined UDHAM R&D rail-sensing project with Innomotive; two student projects accepted to SSB–YÖK SAYZEK-ATP and HAVELSAN SUIT (2026–2027).',tr:'Innomotive ile UDHAM Ar-Ge ray sensörü projesi başladı; iki öğrenci ekibi SSB–YÖK SAYZEK-ATP ve HAVELSAN SUIT (2026–2027) programlarına kabul edildi.'},
+ {d:'2026-03',en:'Pool Cleaning Robot first field tests completed (raclab.org); Butkon Lift TÜBİTAK 1707 Digital Twin Elevator project started.',tr:'Otonom Havuz Temizleme Robotu ilk saha testleri başarıyla tamamlandı (raclab.org); Butkon Lift ile TÜBİTAK 1707 asansör dijital ikiz projesi başladı.'}
 ];
-$('newslist').innerHTML=NEWS.map(n=>{
-  const when=n.d.length>4?b(dt(n.d,'en'),dt(n.d,'tr')):n.d;
-  const lk=n.link?` <a href="${n.link}" target="_blank" rel="noopener">${b('Read','Oku')}</a>`:'';
-  return row(when,b(n.en,n.tr)+lk,'');
-}).join('');
+const nrow=n=>row(b(dt(n.d,'en'),dt(n.d,'tr')),b(n.en,n.tr),'');
+$('newslist').innerHTML=NEWS.slice(0,6).map(nrow).join('');
+$('newsold').innerHTML=NEWS.slice(6).map(nrow).join('');
 
 /* ---------- career ---------- */
 const KTU=['Konya Technical University, Electrical and Electronics Engineering','Konya Teknik Üniversitesi, Elektrik-Elektronik Mühendisliği'];
 const ACAD=[
  [['2025',0],['Professor','Profesör'],KTU],
  [['2020','2025'],['Associate professor','Doçent'],KTU],
- [['2019','2020'],['Visiting postdoctoral researcher','Misafir doktora sonrası araştırmacı'],['Ohio State University, Photogrammetric Computer Vision Laboratory (TÜBİTAK 2219 fellowship)','Ohio State University, Fotogrametrik Bilgisayarlı Görü Laboratuvarı (TÜBİTAK 2219 bursu)']],
+ [['2019','2020'],['Visiting postdoctoral researcher','Misafir doktora sonrası araştırmacı'],['Ohio State University, Photogrammetric Computer Vision Laboratory (TÜBİTAK 2219)','Ohio State University, Fotogrametrik Bilgisayarlı Görü Laboratuvarı (TÜBİTAK 2219)']],
  [['2018','2020'],['Assistant professor','Dr. Öğretim Üyesi'],KTU],
  [['2013','2018'],['Assistant professor','Dr. Öğretim Üyesi'],['Selçuk University, Electrical and Electronics Engineering','Selçuk Üniversitesi, Elektrik-Elektronik Mühendisliği']],
- [['2011','2012'],['Visiting scholar','Misafir araştırmacı'],['Ohio State University, Photogrammetric Computer Vision Laboratory (TÜBİTAK 2214 fellowship)','Ohio State University, Fotogrametrik Bilgisayarlı Görü Laboratuvarı (TÜBİTAK 2214 bursu)']],
+ [['2011','2012'],['Visiting scholar','Misafir araştırmacı'],['Ohio State University, Photogrammetric Computer Vision Laboratory (TÜBİTAK 2214)','Ohio State University, Fotogrametrik Bilgisayarlı Görü Laboratuvarı (TÜBİTAK 2214)']],
  [['2002','2013'],['Research and teaching assistant','Araştırma görevlisi'],['Middle East Technical University, Electrical and Electronics Engineering','Orta Doğu Teknik Üniversitesi, Elektrik-Elektronik Mühendisliği']],
  [['2001','2002'],['Research and teaching assistant','Araştırma görevlisi'],['Selçuk University, Electrical and Electronics Engineering','Selçuk Üniversitesi, Elektrik-Elektronik Mühendisliği']]
 ];
 const yrs=w=>w[1]===0?b(`${w[0]} – ${PRESENT[0]}`,`${w[0]} – ${PRESENT[1]}`):`${w[0]} – ${w[1]}`;
 $('academic').innerHTML=ACAD.map(a=>row(yrs(a[0]),b(a[1][0],a[1][1]),b(a[2][0],a[2][1]))).join('');
 $('education').innerHTML=
- row('2012',b('PhD, Electrical and Electronics Engineering','Doktora, Elektrik-Elektronik Mühendisliği'),b('Middle East Technical University. Thesis: <i>Robotic System Design for Reshaping Estimated Human Intention in Human-Robot Interaction</i>. Advisor: İsmet Erkmen; co-advisor: Aydan M. Erkmen.','Orta Doğu Teknik Üniversitesi. Tez: <i>Robotic System Design for Reshaping Estimated Human Intention in Human-Robot Interaction</i>. Danışman: İsmet Erkmen; eş danışman: Aydan M. Erkmen.'))+
+ row('2012',b('PhD, Electrical and Electronics Engineering','Doktora, Elektrik-Elektronik Mühendisliği'),b('Middle East Technical University. Thesis: <i>Robotic System Design for Reshaping Estimated Human Intention in Human-Robot Interaction</i>.','Orta Doğu Teknik Üniversitesi. Tez: <i>Robotic System Design for Reshaping Estimated Human Intention in Human-Robot Interaction</i>.'))+
  row('2001',b('BS, Electrical and Electronics Engineering','Lisans, Elektrik-Elektronik Mühendisliği'),b('Selçuk University','Selçuk Üniversitesi'));
 const IND=[
- ['2026 – '+PRESENT[0],'2026 – '+PRESENT[1],'Link Robotics',['Technical consultant','Teknik danışman']],
+ ['2026 – Sep 2026','2026 – Eyl 2026','Link Robotics',['Technical consultant','Teknik danışman']],
  ['2025 – '+PRESENT[0],'2025 – '+PRESENT[1],'Butkon Elevator R&amp;D Center',['Consultant','Danışman']],
  ['2024 – '+PRESENT[0],'2024 – '+PRESENT[1],'Önallar Agricultural Machinery Design Center',['Consultant','Danışman']],
  ['2023 – 2025','2023 – 2025','Agrovisio',['Official technical consultant','Resmî teknik danışman']],
@@ -317,34 +506,41 @@ $('industry').innerHTML=IND.map(i=>row(b(i[0],i[1]),i[2],b(i[3][0],i[3][1]))).jo
 
 /* ---------- projects ---------- */
 const span=(a,z)=>b(`${dt(a,'en')} – ${z?dt(z,'en'):PRESENT[0]}`,`${dt(a,'tr')} – ${z?dt(z,'tr'):PRESENT[1]}`);
-const ROLE={adv:['Advisor','Danışman'],coord:['Project coordinator','Proje koordinatörü'],res:['Researcher','Araştırmacı'],pi:['Principal investigator','Yürütücü'],ra:['Research advisor','Araştırmacı danışman']};
-/* [start,end,title en,title tr,programme,company,role,budget] */
+const ROLE={adv:['Advisor','Danışman'],coord:['Project coordinator','Proje koordinatörü'],res:['Researcher','Araştırmacı'],pi:['Principal investigator','Yürütücü']};
 const PROJ=[
- ['2026-03',null,'IoT-Supported Smart Two-Way Communication and Digital Twin Platform for Elevators','Asansörler için IoT Destekli Akıllı Çift Yönlü İletişim ve Dijital İkiz Platformu','TÜBİTAK 1707','Butkon Lift','adv'],
+ ['2026-06',null,'Resonance-Based Sensor Module for Detecting Trains Without Cutting or Electrically Isolating the Rails','Rayları Kesmeden ve Elektriksel İzolasyon Gerektirmeden Tren Varlığını Tespit Eden Rezonans Tabanlı Sensör Modülü','UDHAM R&amp;D','Innomotive','adv'],
+ ['2026-03',null,'IoT-Supported Smart Two-Way Communication and Digital Twin Platform for Elevators','Asansörler için IoT Destekli Akıllı Çift Yönlü Haberleşme ve Dijital İkiz Platformu','TÜBİTAK 1707','Butkon Lift','adv'],
  ['2026-02',null,'CANopen-Lift Compliant, Secure Robot (or Device) Elevator Communication and Access Platform (BUT-CALL X2E)','CANopen-Lift Uyumlu, Güvenli Robot (veya Cihaz) Asansör İletişim ve Erişim Platformu (BUT-CALL X2E)','TÜBİTAK 1507','Butkon Lift','adv'],
- ['2026-01',null,'AI and Image Processing-Based Traffic Analysis Application at Signalized Intersections','Sinyalize Kavşaklarda Yapay Zekâ ve Görüntü İşleme Tabanlı Trafik Analizi Uygulaması','TÜBİTAK 1501','MOSAŞ Group','adv'],
- ['2025-09',null,'Development of an Error-State Attitude and Heading Reference System (AHRS)','Hata Durumlu (Error-State) Yönelim ve Başlık Referans Sistemi (AHRS) Geliştirilmesi','TÜBİTAK 1507','Link Robotics','adv'],
- ['2025-08',null,'Design, Development, and Prototype Manufacturing of an Autonomous Orchard Spraying Machine with Smart Mapping Features','Akıllı Haritalama Özellikli Otonom Bahçe İlaçlama Makinesinin Tasarımı, Geliştirilmesi ve Prototip İmalatı','TÜBİTAK 1501','Önallar Agriculture','adv'],
- ['2025-08',null,'Development of a Native Flight Control Ecosystem (UKE) for UAVs','İHA’lar için Yerli Uçuş Kontrol Ekosistemi (UKE) Geliştirilmesi','TÜBİTAK 1507','Otobot Robotics','adv'],
- ['2025-07',null,'Green Transformation-Oriented Cloud-Based Macroscopic Traffic Analysis Software','Yeşil Dönüşüm Odaklı Bulut Tabanlı Makroskopik Trafik Analiz Yazılımı','TÜBİTAK 1832 (World Bank-funded)','MOSAŞ Group','adv'],
- ['2024-11','2025-07','Data Processing and Traffic Analysis for Intelligent Intersection Transportation Technologies','Akıllı Kavşak Ulaşım Teknolojileri için Veri İşleme ve Trafik Analizi','KOSGEB R&amp;D','MOSAŞ Group','adv'],
- ['2024-04','2025-07','Optimization of Artificial Intelligence-Supported Autonomous Mobile Robots and Fleet Management Based on the Internet of Things (IoT)','Nesnelerin İnterneti (IoT) Tabanlı Yapay Zekâ Destekli Otonom Mobil Robotların ve Filo Yönetiminin Optimizasyonu','KOSGEB R&amp;D','Otobot Robotics','adv'],
- ['2024-04','2025-07','Development of an Autonomous Task Robot and Electronic Control Unit','Otonom Görev Robotu ve Elektronik Kontrol Ünitesi Geliştirilmesi','KOSGEB Innovation R&amp;D','Otobot Robotics','adv'],
- ['2024-04',null,'Development of Smart Autonomous Spraying Technologies and Agricultural Field Mapping','Akıllı Otonom İlaçlama Teknolojileri ve Tarımsal Arazi Haritalama Geliştirilmesi','TÜBİTAK 1507','Otobot Robotics','adv'],
- ['2024-04',null,'Digital Twin Technology and Solutions in Smart Intersection Systems','Akıllı Kavşak Sistemlerinde Dijital İkiz Teknolojisi ve Çözümleri','TÜBİTAK 1501','MOSAŞ Group','adv'],
- ['2023-03','2024-09','Design and Development of Vehicle-to-Infrastructure (V2I) Module for Supporting Intelligent Transportation Systems','Akıllı Ulaşım Sistemlerini Desteklemek için Araç-Altyapı (V2I) Modülü Tasarımı ve Geliştirilmesi','TÜBİTAK 1507','MOSAŞ Group','adv'],
- ['2022-04','2025-10','Proposing a Satellite Controlled Incentive System for Sustainable Sugar Beet Production','Sürdürülebilir Şeker Pancarı Üretimi için Uydu Kontrollü Teşvik Sistemi Önerisi','ERA-NET Cofund ICT-AGRI-FOOD','Agrovisio','coord'],
- ['2022-01','2023-05','Adaptive Intelligent Control for IoT-Based Multi-Intersection Network','IoT Tabanlı Çok Kavşaklı Ağ için Uyarlanabilir Akıllı Kontrol','TÜBİTAK 1501','MOSAŞ Group','adv'],
- ['2020-01','2022-05','Development of an Autonomous Task Robot and Electronic Control Unit','Otonom Görev Robotu ve Elektronik Kontrol Ünitesi Geliştirilmesi','TÜBİTAK 1501','Elfatek Electronics','adv'],
- ['2018-04','2020-03','Coordinated Fully Adaptive Signalization Control System (K-TASK)','Koordineli Tam Uyarlanabilir Sinyalizasyon Kontrol Sistemi (K-TASK)','TÜBİTAK 1511','Innomotive','adv']
+ ['2026-01',null,'AI and Image Processing-Based Traffic Analysis Application at Signalized Intersections','Sinyalize Kavşaklarda Yapay Zekâ ve Görüntü İşleme Tabanlı Trafik Analiz Uygulaması','TÜBİTAK 1501','MOSAŞ Group','adv'],
+ ['2025-09','2026-09','Development of an Error-State Attitude and Heading Reference System (AHRS)','Hata Durumlu Yönelim ve Yön Referans Sistemi (AHRS) Geliştirilmesi','TÜBİTAK 1507','Link Robotics','adv'],
+ ['2025-10',null,'Design, Development, and Prototype Manufacturing of an Autonomous Orchard Spraying Machine with Smart Mapping Features','Akıllı Haritalama Özellikli Otonom Bahçe İlaçlama Makinesi Tasarımı, Geliştirilmesi ve Prototip İmalatı','TÜBİTAK 1501','Önallar Agriculture','adv'],
+ ['2025-08',null,'Development of a Native Flight Control Ecosystem (UKE) for UAVs','İnsansız Hava Araçları için Yerli Uçuş Kontrol Ekosistemi (UKE) Geliştirilmesi','TÜBİTAK 1507','Otobot Robotics','adv'],
+ ['2025-07',null,'Green Transformation-Oriented Cloud-Based Macroscopic Traffic Analysis Software','Yeşil Dönüşüm Odaklı Bulut Tabanlı Makroskobik Trafik Analiz Yazılımı','TÜBİTAK 1832 (World Bank)','MOSAŞ Group','adv'],
+ ['2024-11','2025-07','Data Processing and Traffic Analysis for Intelligent Intersection Transportation Technologies','Akıllı Kavşak Ulaşım Teknolojileri İçin Veri İşleme ve Trafik Analizi','KOSGEB R&amp;D','MOSAŞ Group','adv'],
+ ['2024-04','2026-12','Digital Twin Technology and Solutions in Smart Intersection Systems','Akıllı Kavşak Sistemlerinde Dijital İkiz Teknolojisi ve Çözümleri','TÜBİTAK 1501','MOSAŞ Group','adv'],
+ ['2024-04','2026-09','Development of Smart Autonomous Spraying Technologies and Agricultural Field Mapping','Tarımsal Alan Haritasının Çıkarılması ve Akıllı Otonom İlaçlama Teknolojilerinin Geliştirilmesi','TÜBİTAK 1507','Otobot Robotics','adv'],
+ ['2024-04','2025-07','Optimization of Artificial Intelligence-Supported Autonomous Mobile Robots and Fleet Management Based on the Internet of Things (IoT)','Nesnelerin İnterneti (IoT) Tabanlı Yapay Zekâ Destekli Otonom Mobil Robotlar ve Filo Yönetimi','KOSGEB R&amp;D','Otobot Robotics','adv','wmqgmLMBlZM'],
+ ['2024-04','2025-07','Development of an Autonomous Task Robot and Electronic Control Unit','Otonom Görev Robotu ve Elektronik Kontrol Ünitesi Geliştirilmesi','KOSGEB Ür-Ge','Otobot Robotics / Elfatek','adv','7J_c0fqO7Ug'],
+ ['2023-03','2024-09','Design and Development of Vehicle-to-Infrastructure (V2I) Module for Supporting Intelligent Transportation Systems','Akıllı Ulaşım Sistemlerini Destekleyen Araçtan-Altyapıya (V2I) Modülü Tasarımı ve Geliştirilmesi','TÜBİTAK 1507','MOSAŞ Group','adv'],
+ ['2022-04','2025-10','Proposing a Satellite Controlled Incentive System for Sustainable Sugar Beet Production','Sürdürülebilir Şeker Pancarı Üretimi İçin Uydu Kontrollü Teşvik Sistemi Önerisi','ERA-NET Cofund ICT-AGRI-FOOD','Agrovisio','coord'],
+ ['2022-01','2023-05','Adaptive Intelligent Control for IoT-Based Multi-Intersection Network','Nesnelerin İnterneti Tabanlı Çoklu Kavşak Ağının Adaptif Akıllı Kontrolü','TÜBİTAK 1501','MOSAŞ Group','adv'],
+ ['2020-01','2022-05','Development of an Autonomous Task Robot and Electronic Control Unit (REKÜ / AKİBA)','Otonom Görev Robotu ve Elektronik Kontrol Ünitesi (REKÜ / AKİBA) Geliştirilmesi','TÜBİTAK 1501','Elfatek Electronics','adv','JPSzu5VzX4g'],
+ ['2018-04','2020-03','Coordinated Fully Adaptive Signalization Control System (K-TASK)','Koordineli Tam Adaptif Sinyalizasyon Kontrol Sistemi (K-TASK)','TÜBİTAK 1511','Innomotive','adv']
 ];
-const projRow=p=>row(span(p[0],p[1]),b(p[2],p[3]),b(`${p[4]}; ${p[5]}; ${ROLE[p[6]][0]}`,`${p[4]}; ${p[5]}; ${ROLE[p[6]][1]}`));
-$('projlist').innerHTML=row(span('2026-06',null),b('Resonance-Based Sensor Module for Detecting Trains Without Cutting or Electrically Isolating the Rails','Rayları Kesmeden ve Elektriksel İzolasyon Gerektirmeden Tren Varlığını Tespit Eden Rezonans Tabanlı Sensör Modülü'),b('Ministry of Transport and Infrastructure, UDHAM; Innomotive; Research advisor. Project lead: Prof. Bayram Akdemir','Ulaştırma ve Altyapı Bakanlığı UDHAM; Innomotive; Araştırmacı danışman. Yürütücü: Prof. Dr. Bayram Akdemir'))+PROJ.map(projRow).join('');
-$('resproj').innerHTML=row(b('From Nov 2026 (18 months)','Kas 2026’dan itibaren (18 ay)'),b('Development of an Autonomous Navigation Software Kit Based on Multi-Sensor Fusion and Deep Learning-Assisted Factor Graph Optimization in GNSS-Denied Underwater Environments','GNSS Kısıtlı Su Altı Ortamlarında Çoklu Sensör Füzyonu ve Derin Öğrenme Destekli Faktör Grafik Optimizasyonuna Dayalı Otonom Seyrüsefer Yazılım Kitinin Geliştirilmesi'),b('TÜBİTAK 1001; Principal investigator','TÜBİTAK 1001; Yürütücü'))+projRow(['2014-04','2017-04','Investigation of Water Behavior Inside the Well Under Various Pump Operating Conditions in Deep Wells Used for Agricultural Irrigation','Tarımsal Sulamada Kullanılan Derin Kuyularda Çeşitli Pompa Çalışma Koşulları Altında Kuyu İçi Su Davranışının İncelenmesi','TÜBİTAK 1001','','res']).replace('; ;',';');
-$('studproj').innerHTML=row('2014 – 2026',b('60 student projects advised','Danışmanlığı yapılan 60 öğrenci projesi'),b('Under TÜBİTAK 2209-A and 2209-B university student research programmes and the TUSAŞ LIFT-UP programme, several with industry partners. Examples: UAV localization without GPS (TUSAŞ); autonomous cleaning robot (Elfatek); training AI for autonomous vehicles with Eclipse SUMO and Unity 3D (MOSAŞ); civilian industrial anti-drone system (AVCI Defence).','TÜBİTAK 2209-A ve 2209-B üniversite öğrencileri araştırma projeleri destek programları ile TUSAŞ LIFT-UP programı kapsamında; birçoğu sanayi ortaklı. Örnekler: GPS’siz İHA konumlama (TUSAŞ); otonom temizlik robotu (Elfatek); Eclipse SUMO ve Unity 3D entegrasyonuyla otonom araçlar için yapay zekâ eğitimi (MOSAŞ); sivil amaçlı endüstriyel anti-dron sistemi (AVCI Defence).'));
+const prow=p=>row(span(p[0],p[1]),b(p[2],p[3]),b(`${p[5]}, ${p[4]}. ${ROLE[p[6]][0]}`,`${p[5].replace('Group','Grup').replace('Agriculture','Tarım').replace('Electronics','Elektronik')}, ${p[4].replace('R&amp;D','Ar-Ge').replace('World Bank','Dünya Bankası')}. ${ROLE[p[6]][1]}`)+(p[7]?`. <a href="https://youtu.be/${p[7]}" target="_blank" rel="noopener">Video</a>`:''));
+$('projon').innerHTML=PROJ.filter(p=>!p[1]).map(prow).join('');
+$('projdone').innerHTML=PROJ.filter(p=>p[1]).map(prow).join('');
+
+$('resproj').innerHTML=
+ row(b('Nov 2026 – Ongoing','Kas 2026 – Devam Ediyor'),b('Development of an Autonomous Navigation Software Kit Based on Multi-Sensor Fusion and Deep Learning-Assisted Factor Graph Optimization in GNSS-Denied Underwater Environments','GNSS Kısıtlı Su Altı Ortamlarında Çoklu Sensör Füzyonu ve Derin Öğrenme Destekli Faktör Grafik Optimizasyonuna Dayalı Otonom Seyrüsefer Yazılım Kitinin Geliştirilmesi'),b('TÜBİTAK 1001 · Principal investigator','TÜBİTAK 1001 · Yürütücü'))+
+ row(b('Apr 2014 – Apr 2017','Nis 2014 – Nis 2017'),b('Investigation of Water Behavior Inside the Well Under Various Pump Operating Conditions in Deep Wells Used for Agricultural Irrigation','Tarımsal Sulama Amaçlı Derin Kuyulardaki Değişik Pompa Çalışma Koşullarında Suyun Kuyu İçindeki Davranışlarının Araştırılması'),b('TÜBİTAK 1001 · Researcher','TÜBİTAK 1001 · Araştırmacı'));
+
+const STUD_EN=["\"Design of a Vision-Based, 3-Axis Moving Robotic Arm\" – Hasan KÖMÜR (2014) (2209-A)", "\"Design of a Payload-Carrying Quadcopter\" – Ahmet Sezer KARADENİZ (2015) (2209-A)", "\"Design of an Unmanned Tracked Mobile Robot with Electronic Balance Platform and Reconnaissance Capability\" – Batuhan Fevzi ÖZŞEN (2015) (2209-A)", "\"Design of a Multi-Purpose Mapping Robot\" – Doğan UĞURLU (2015) (2209-A)", "\"Soccer-Capable Mobile Robots\" – Muhammed Fatih ASLAN (2015) (2209-A)", "\"Design of a Robotic Arm that Mimics Human Motion\" – Mehmet ORAKÇI (2016) (2209-A)", "\"Design of a Forklift Robot\" – Mehmet Eren UZBAY (2016) (2209-A)", "\"Mobile Robot Capable of Mapping and Localization in 2D Environments\" – Yunus Emre TUSUN (2016) (2209-A)", "\"Traffic Signal Control with Wireless Sensor Networks\" – Ender KURNAZ (2017) (2209-A)", "\"Design of a Robotic Arm that Mimics Human Movement Using Image Processing\" – Talha TOKLU (2017) (2209-A)", "\"Design of an Autonomous Task Robot\" – Nevzat BOL (2017) (2209-A)", "\"Robot Arm Control Based on Image Processing\" – Mustafa Mahmutoğlu (2017) (2209-A)", "\"Surface Vehicle\" – M. Harun DEMİR (2018) (2209-A)", "\"Image Processing-Based Vehicle Classification and Tracking for Smart Cities\" – A. Furkan BÜYÜKKELEK (2018) (2209-B, with MOSAŞ Company)", "\"Autonomous Cargo Transport Robot\" – Erol ÖZTÜRK (2018) (2209-B, with Elfatek Company)", "\"Infrared Non-Contact Temperature Measurement\" – Hilal UYMAZ (2018) (2209-B, with Endüstriyel Elektrik Company)", "\"STM-Based Flight Control Board\" – Gökhan Öztürk (2020) (2209-A)", "\"STM-Based Control Board for Underwater Vehicles\" – Büşra Özdeş & Ercan Ataner (2020) (2209-A)", "\"Autonomous Drone Controlled by Body Movements\" – İrfan Samur & Yasin Türkmenoğlu (2020) (2209-A)", "\"UAV Localization Without GPS\" – Şevval Çelik (2020) (TUSAŞ LIFT-UP Project)", "\"UAV Localization Without GPS\" – Şevval Çelik & Mert Dağadası (2021) (2209-B, with TUSAŞ Company)", "\"Autonomous Cleaning Robot\" – Cansel BOYNUKARA, Fırat BOZKAYA & Metehan ASLANBAŞ (2021) (2209-B, with Elfatek Company)", "\"Control Board and Battery Management System for AGV Robots\" – Furkan Enes Koçak & Ahmet Bilal Karakuş (2021) (2209-B, with Elfatek Company)", "\"Optimal Intersection Targeting\" – Kevser Düzyol, Gamze Öztürk & Mahmut KaraASLAN (2021) (2209-B, with MOSAŞ Company)", "\"Vision-Based Smart Traffic Control System\" – Kevser Düzyol, Mahmut KaraASLAN (2021) (2209-A)", "\"DC Motor Driver Design\" – Furkan Ağaç (2021) (2209-A)", "\"Domestic Flight Control Board\" – Ömer Furkan Gülbaş, Bilal Habeş Akçam & Hüseyin İpekçi (2022) (2209-A)", "\"Helical Antenna Design for Rotary-Wing UAVs\" – Sümeyye Çubuk, Musa Şen & Zühal Hançer (2022) (2209-A)", "\"Energy-Efficient Surface Vehicle Design\" – Özcan Koşar (2022) (2209-A)", "\"Autonomous Obstacle Avoidance and Path Planning for UAVs\" – İrfan Samur, Dilara Kurt (2022) (2209-A)", "\"Embedded MATLAB-Based PID-Controlled Underwater Vehicle Control Board\" – Mustafa Burak Dinç (2022) (2209-A)", "\"Airless Tires in Unmanned Ground Vehicles\" – Metehan ASLANbaş (2022) (2209-A)", "\"Multi-Purpose Autonomous Ground Vehicle\" – İsmail Eren Ayhan & Ramazan Erdoğmuş (2022) (2209-A)", "\"MOSFET Driver Board for Industrial Applications\" – Furkan Ağaç & Ahmet Bilal Karakuş (2022) (2209-A)", "\"Deep Learning-Based GPS Estimation for UAVs\" – Doğukan Güven & Murat Ceren (2022) (2209-A)", "\"Underwater Vehicle Control Board with PC Communication Interface\" – Halil Açıkgöz & Muhammet Halis Tekin (2022) (2209-A)", "\"Domestic Rocket Avionics System\" – Mehmet Reha Koçak, Ömer Akdoğan & Emir Tatlısu (2022) (2209-A)", "\"Control Board for Autonomous Ground Vehicles\" – Emirhan Ayık & Ahmet Kağan Kaya (2022) (2209-B, with MPG Machinery Production Group Inc. Co.)", "\"Graph-Based Collision Avoidance Algorithm for Swarm Agents\" – Mesut Tunçer (2022) (2209-A)", "\"F.I.R.A.T: Functional, Intelligent, Autonomous Cleaning Robot and Management Interface\" – Mustafa Yasin Akmaz, Okan Kazancı & Fatih Acar (2022) (2209-B, with Elfatek Company)", "\"Domestic Mobile Robot Control Board\" – Enes Sırmacı & Taha Yusuf Sarı (2023) (2209-B, with Elfatek Company)", "\"Domestic Flight Control Board\" – Abdullah Paşa (2023) (2209-A)", "\"Training Artificial Intelligence for Autonomous Vehicles Using Eclipse SUMO and Unity 3D Integration\" – Ahmet Şahin (2023) (2209-B, with MOSAŞ Company)", "\"Industrial Personnel Tracking and Door System\" – Mevlüt Öner (2023) (2209-B, with Elfatek Company)", "\"Mecanum-Wheeled Supply Vehicle\" – Mahmut Sami Güvenç (2024) (2209-B, with Elfatek Company)", "\"Autonomous Waiter Robot with User Interface and AI-Based Order Delivery\" – Burak Özsoy & Bahtiyar Erener Kurt (2024) (2209-B, with Elfatek Company)", "\"Investigation of the Aeroacoustic Effects of Owl Wing Structure and Gurney Flap Aerodynamics\" – Abdulkadir Altıntaş & Barış Silav (2024) (2209-A)", "\"FOC-Based Domestic Motor Driver Software and Hardware\" – Gökhan Remzi Örken & Abdulkadir Ceylan (2024) (2209-A)", "\"Control Board with Embedded Computing Unit for Underwater Vehicles\" – Feyza Baltürk (2025) (2209-A)", "\"AI-Supported Anomaly Detection in Indoor Environments\" – Furkan Korkmazdağ (2026) (2209-A)", "\"STM32-Based Portable MAVLink Ground Station\" – Harun Günay (2026) (2209-A)", "\"Real-Time Implementation of the Teach-and-Repeat Function on a Robotic Arm Developed with STM32 Control Board and micro-ROS Integration\" – Ahmet Berk Çetiner (2026) (2209-A)", "\"ROS-Based Indoor Positioning System with IMU-BLE Fusion\" – Sudenaz Erdoğan (2026) (2209-A)", "\"AI-Supported Guided Autonomous Payload Transport Robot\" – Şahan Mirza Özdemir & Muhammet Yusuf Özkan (2026) (2209-A)", "\"Synchronous Autonomous Antenna Tracking System Based on Image Processing and GPS\" – Hüseyin Yiğit Bağcı & Muhammed Ali Kaya (2026) (2209-B, with ELFATEK Technology A.Ş.)", "\"GPS-Free Positioning Using Terrain Features and Visual Data\" – Furkan Yeşildağ & Uğur Özbiberci (2026) (2209-B, with TUSAŞ)", "\"GPS-Free Positioning Using Terrain Features and Visual Data\" – Furkan Yeşildağ & Uğur Özbiberci (2026) (TUSAŞ LIFT-UP Project)", "\"AI-Supported Autonomous Pool Cleaning Robot Using IMU and Camera Sensor Fusion\" – Beyza Nur Yağcı, Abdurrahman İnce, Feyza İnal & Hatice Kübra İlhan (2026) (2209-B, with HAVELSAN A.Ş.)", "\"AI-Supported Object Detection and Anomaly Detection System\" – Osman Melih Kocaoğlu (2026) (2209-B, with ELFATEK Technology A.Ş.)", "\"Civilian Purpose Industrial Anti-Drone System\" – Anıl Niyazi Karadeli (2026) (2209-B, with AVCI Defence A.Ş.)", "\"AI-Based Dynamic Traffic Routing According to Channel Conditions\" – Çağlar Özçine & Muhammet Yusuf Özkan (2026–2027) (SSB–YÖK SAYZEK-ATP Project, with EVREN Platform)", "\"Partition-Based Scheduling and Fault Isolation on FreeRTOS\" – Çağlar Özçine, Muhammet Yusuf Özkan & Beyza Nur Yağcı (2026–2027) (HAVELSAN SUIT Project)"];
+const STUD_TR=["\"Görsel Tabanlı 3 Eksenli Hareket Eden Robot Kol Tasarımı\" – Hasan KÖMÜR (2014) (2209-A)", "\"Yük Taşıma Kapasiteli Quadcopter Tasarımı\" – Ahmet Sezer KARADENİZ (2015) (2209-A)", "\"Elektronik Denge Platformuna ve Keşif Yeteneğine Sahip Paletli İnsansız Kara Aracı Tasarımı\" – Batuhan Fevzi ÖZŞEN (2015) (2209-A)", "\"Çok Amaçlı Haritalama Robotu Tasarımı\" – Doğan UĞURLU (2015) (2209-A)", "\"Futbol Oynayabilen Mobil Robotlar\" – Muhammed Fatih ASLAN (2015) (2209-A)", "\"İnsan Hareketini Taklit Eden Robot Kol Tasarımı\" – Mehmet ORAKÇI (2016) (2209-A)", "\"Forklift Robot Tasarımı\" – Mehmet Eren UZBAY (2016) (2209-A)", "\"2B Ortamlarda Haritalama ve Konumlama Yapabilen Mobil Robot\" – Yunus Emre TUSUN (2016) (2209-A)", "\"Kablosuz Sensör Ağlarıyla Trafik Işık Kontrolü\" – Ender KURNAZ (2017) (2209-A)", "\"Görüntü İşleme ile İnsan Hareketini Taklit Eden Robot Kol Tasarımı\" – Talha TOKLU (2017) (2209-A)", "\"Otonom Görev Robotu Tasarımı\" – Nevzat BOL (2017) (2209-A)", "\"Görüntü İşleme Tabanlı Robot Kol Kontrolü\" – Mustafa Mahmutoğlu (2017) (2209-A)", "\"Yüzey Aracı Tasarımı\" – M. Harun DEMİR (2018) (2209-A)", "\"Akıllı Şehirler için Görüntü İşleme Tabanlı Araç Sınıflandırma ve Takip\" – A. Furkan BÜYÜKKELEK (2018) (2209-B, MOSAŞ firması ile)", "\"Otonom Yük Taşıma Robotu\" – Erol ÖZTÜRK (2018) (2209-B, Elfatek firması ile)", "\"Kızılötesi Temassız Sıcaklık Ölçümü\" – Hilal UYMAZ (2018) (2209-B, Endüstriyel Elektrik firması ile)", "\"STM Tabanlı Uçuş Kontrol Kartı\" – Gökhan Öztürk (2020) (2209-A)", "\"STM Tabanlı Sualtı Aracı Kontrol Kartı\" – Büşra Özdeş & Ercan Ataner (2020) (2209-A)", "\"Vücut Hareketleri ile Kontrol Edilen Otonom İHA\" – İrfan Samur & Yasin Türkmenoğlu (2020) (2209-A)", "\"GPS Olmadan İHA Konumlama\" – Şevval Çelik (2020) (TUSAŞ LIFT-UP Projesi)", "\"GPS Olmadan İHA Konumlama\" – Şevval Çelik & Mert Dağadası (2021) (2209-B, TUSAŞ firması ile)", "\"Otonom Temizlik Robotu\" – Cansel BOYNUKARA, Fırat BOZKAYA & Metehan ASLANBAŞ (2021) (2209-B, Elfatek firması ile)", "\"AGV Robotlar İçin Kontrol Kartı ve Batarya Yönetim Sistemi\" – Furkan Enes Koçak & Ahmet Bilal Karakuş (2021) (2209-B, Elfatek firması ile)", "\"Optimal Kavşak Hedefleme\" – Kevser Düzyol, Gamze Öztürk & Mahmut Karaaslan (2021) (2209-B, MOSAŞ firması ile)", "\"Görsel Tabanlı Akıllı Trafik Kontrol Sistemi\" – Kevser Düzyol, Mahmut Karaaslan (2021) (2209-A)", "\"DC Motor Sürücü Tasarımı\" – Furkan Ağaç (2021) (2209-A)", "\"Yerli Uçuş Kontrol Kartı\" – Ömer Furkan Gülbaş, Bilal Habeş Akçam & Hüseyin İpekçi (2022) (2209-A)", "\"Döner Kanatlı İHA'lar İçin Helisel Anten Tasarımı\" – Sümeyye Çubuk, Musa Şen & Zühal Hançer (2022) (2209-A)", "\"Enerji Verimli Yüzey Aracı Tasarımı\" – Özcan Koşar (2022) (2209-A)", "\"İHA’lar İçin Otonom Engel Kaçınma ve Yol Planlama\" – İrfan Samur, Dilara Kurt (2022) (2209-A)", "\"Gömülü MATLAB Tabanlı PID Kontrollü Sualtı Aracı Kontrol Kartı\" – Mustafa Burak Dinç (2022) (2209-A)", "\"İnsansız Kara Araçlarında Havasız Lastik Kullanımı\" – Metehan Aslanbaş (2022) (2209-A)", "\"Çok Amaçlı Otonom Kara Aracı\" – İsmail Eren Ayhan & Ramazan Erdoğmuş (2022) (2209-A)", "\"Endüstriyel Uygulamalar İçin MOSFET Sürücü Kartı\" – Furkan Ağaç & Ahmet Bilal Karakuş (2022) (2209-A)", "\"İHA’lar İçin Derin Öğrenme Tabanlı GPS Konum Tahmini\" – Doğukan Güven & Murat Ceren (2022) (2209-A)", "\"PC Haberleşmeli Sualtı Aracı Kontrol Kartı\" – Halil Açıkgöz & Muhammet Halis Tekin (2022) (2209-A)", "\"Yerli Roket Aviyonik Sistemi\" – Mehmet Reha Koçak, Ömer Akdoğan & Emir Tatlısu (2022) (2209-A)", "\"Otonom Kara Araçları İçin Kontrol Kartı\" – Emirhan Ayık & Ahmet Kağan Kaya (2022) (2209-B, MPG firması ile)", "\"Sürü Robotları İçin Graf Tabanlı Çarpışma Önleme Algoritması\" – Mesut Tunçer (2022) (2209-A)", "\"F.I.R.A.T: Fonksiyonel, Akıllı, Otonom Temizlik Robotu ve Yönetim Arayüzü\" – Mustafa Yasin Akmaz, Okan Kazancı & Fatih Acar (2022) (2209-B, Elfatek firması ile)", "\"Yerli Mobil Robot Kontrol Kartı\" – Enes Sırmacı & Taha Yusuf Sarı (2023) (2209-B, Elfatek firması ile)", "\"Yerli Uçuş Kontrol Kartı\" – Abdullah Paşa (2023) (2209-A)", "\"Eclipse SUMO ve Unity 3D Entegrasyonu ile Otonom Araçlar için Yapay Zeka Eğitimi\" – Ahmet Şahin (2023) (2209-B, MOSAŞ firması ile)", "\"Endüstriyel Personel Takip ve Kapı Sistemi\" – Mevlüt Öner (2023) (2209-B, Elfatek firması ile)", "\"Mecanum Tekerlekli Tedarik Aracı\" – Mahmut Sami Güvenç (2024) (2209-B, Elfatek firması ile)", "\"Kullanıcı Arayüzlü ve Yapay Zeka Tabanlı Sipariş Teslimi Olan Otonom Garson Robot\" – Burak Özsoy & Bahtiyar Erener Kurt (2024) (2209-B, Elfatek firması ile)", "\"Baykuş Kanat Yapısı ve Gurney Flap Aerodinamiğinin Aeroakustik Etkilerinin İncelenmesi\" – Abdulkadir Altıntaş & Barış Silav (2024) (2209-A)", "\"FOC Tabanlı Yerli Motor Sürücü Donanım ve Yazılımı\" – Gökhan Remzi Örken & Abdulkadir Ceylan (2024) (2209-A)", "\"Gömülü Hesaplama Birimli Sualtı Aracı Kontrol Kartı\" – Feyza Baltürk (2025) (2209-A)", "Yer Şekilleri ve Görsel Verilerle GPS’siz Konum Belirleme: Otonom Sistemler için Alternatif Navigasyon Yaklaşımı, Furkan YEŞİLDAĞ (2026) (TUSAŞ LIFT-UP Projesi)", "Yer Şekilleri ve Görsel Verilerle GPS’siz Konum Belirleme, Furkan Yeşildağ, Uğur Özbiberci (2026) (2209 B) (TUSAŞ ile) (TÜBİTAK Üniversite Öğrencileri Sanayiye Yönelik Araştırma Projeleri Destekleme)", "Kapalı Ortamlarda Yapay Zeka Destekli Anomali Tespiti, Furkan Korkmazdağ (2026) (2209 A) (TÜBİTAK Üniversite Öğrencileri Araştırma Projeleri Destekleme)", "STM32 Tabanlı Taşınabilir MAVLink Yer İstasyonu, Harun Günay (2026) (2209 A) (TÜBİTAK Üniversite Öğrencileri Araştırma Projeleri Destekleme)", "STM32 Kontrol Kartı ve micro-ROS Entegrasyonu ile Geliştirilen Robot Kolda Öğret-Tekrarla Fonksiyonunun Gerçek Zamanlı Olarak Uygulanması, Ahmet Berk Çetiner (2026) (2209 A) (TÜBİTAK Üniversite Öğrencileri Araştırma Projeleri Destekleme)", "ROS Tabanlı IMU-BLE Füzyonu ile Kapalı Alan Konumlandırma Sistemi, Sudenaz Erdoğan (2026) (2209 A) (TÜBİTAK Üniversite Öğrencileri Araştırma Projeleri Destekleme)", "Yapay Zeka Destekli Güdümlü Otonom Yük Taşıma Robotu, Şahan Mirza Özdemir, Muhammet Yusuf Özkan (2026) (2209 A) (TÜBİTAK Üniversite Öğrencileri Araştırma Projeleri Destekleme)", "Görüntü İşleme ve GPS Tabanlı Senkron Otonom Anten Takip Sistemi, Hüseyin Yiğit Bağcı, Muhammed Ali Kaya (2026) (2209 B) (ELFATEK Electronic A.Ş. ile) (TÜBİTAK Üniversite Öğrencileri Sanayiye Yönelik Araştırma Projeleri Destekleme)", "IMU ve Kamera Sensör Füzyonu ile Yapay Zeka Destekli Otonom Havuz Temizleme Robotu, Beyza Nur Yağcı, Abdurrahman İnce, Feyza İnal, Hatice Kübra İLHAN (2026) (2209 B) (HAVELSAN A.Ş. ile) (TÜBİTAK Üniversite Öğrencileri Sanayiye Yönelik Araştırma Projeleri Destekleme)", "Yapay Zekâ Destekli Nesne Tespiti ve Anomali Algılama Sistemi, Osman Melih Kocaoğlu (2026) (2209 B) (ELFATEK Electronic A.Ş. ile) (TÜBİTAK Üniversite Öğrencileri Sanayiye Yönelik Araştırma Projeleri Destekleme)", "Sivil Amaçlı Endüstriyel Drone Önleme Sistemi, Anıl Niyazi Karadeli (2026) (2209 B) (AVCI Savunma A.Ş. ile) (TÜBİTAK Üniversite Öğrencileri Sanayiye Yönelik Araştırma Projeleri Destekleme)", "Kanal Durumuna Göre Yapay Zekâ Tabanlı Dinamik Trafik Yönlendirme, Çağlar Özçine, Muhammet Yusuf Özkan (2026–2027) (SSB–YÖK SAYZEK Akademik Tez Programı / SAYZEK-ATP, EVREN Platformu destekli)", "FreeRTOS Üzerinde Bölüt Tabanlı Zamanlama ve Hata İzolasyonu, Çağlar Özçine, Muhammet Yusuf Özkan, Beyza Nur Yağcı (2026–2027) (HAVELSAN SUIT Programı)"];
+$('studproj_summary').innerHTML=row('2014 – 2027',b('62 university student research projects advised','Danışmanlığı yapılan 62 öğrenci araştırma projesi'),b('58 TÜBİTAK 2209-A/B, 2 TUSAŞ LIFT-UP, 1 SSB–YÖK SAYZEK-ATP (2026–2027) and 1 HAVELSAN SUIT (2026–2027), many partnered with TUSAŞ, HAVELSAN, Elfatek, MOSAŞ, MPG and AVCI Defence.','58 adet TÜBİTAK 2209-A/B, 2 adet TUSAŞ LIFT-UP, 1 adet SSB–YÖK SAYZEK-ATP (2026–2027) ve 1 adet HAVELSAN SUIT (2026–2027) projesi; birçoğu TUSAŞ, HAVELSAN, Elfatek, MOSAŞ, MPG ve AVCI Savunma ortaklı.'));
+$('studproj_all').innerHTML=STUD_EN.map((e,i)=>row(i+1,b(e,STUD_TR[i]||e),'')).reverse().join('');
 
 /* ---------- publications ---------- */
-/* [year, authors, title, venue, doi, WoS quartile] */
 const PUBS=[
  [2026,'Budak, Sungur, Durdu','Quadrotor control using hybrid approaches: LQR-PID and LQR-FOPID methods','International Journal of Automation and Control 20(5)','10.1504/IJAAC.2026.10073110','Q4'],
  [2026,'Budak, Sungur, Durdu','Hybrid LQR–SMC/STSMC with BB–BC Optimization for Enhanced Transient Performance and Chattering Suppression in a 3-DOF Hover System','Actuators 15(6), 300','10.3390/act15060300','Q2'],
@@ -392,8 +588,6 @@ const PUBS=[
  [2017,'Korkmaz, Durdu','Real-Time Implementation of ORB-Based Probabilistic 3D Mapping','Electronics World 123(1975), 38–41','','Q4'],
  [2016,'Durdu, Erkmen, Erkmen','Estimating and Reshaping Human Intention via Human-Robot Interaction','Turkish Journal of Electrical Engineering and Computer Sciences 24(1), 88–104','','Q4']
 ];
-
-/* other refereed indexed journals: [year, authors, title, venue, doi|url, ''] */
 const OTH=[
  [2023,'Yalçınlı, Akdemir, Durdu, Yıldız','Tam Trafik Uyarmalı Sinyalizasyon Sisteminin Simülasyon Modellemesi ve İyileştirme Oranlarının Saptanması','International Journal of Advanced Natural Sciences and Engineering Researches 7(6), 1–7','10.59287/ijanser.887'],
  [2022,'Ay, Durdu, Nesimioğlu','Accuracy Comparison of CNN Networks on GTSRB Dataset','Journal of Artificial Intelligence and Data Science 2(2), 63–68',''],
@@ -442,8 +636,6 @@ const OTH=[
  [2016,'Dursun, Durdu','Speed Control of a DC Motor with Variable Load Using Sliding Mode Control','International Journal of Computer and Electrical Engineering 8(3), 219–226',''],
  [2015,'Karakurt, Durdu, Yilmaz','Design of six legged spider robot and evolving walking algorithms','International Journal of Machine Learning and Computing 5(2), 96–100','10.7763/IJMLC.2015.V5.490']
 ];
-
-/* conference papers: [year, authors, title, venue, doi] */
 const X=', IEEE Xplore';
 const TOK24='25th National Conference on Automatic Control (TOK 2024), Konya, 12–14 September 2024';
 const TOK23='24. Otomatik Kontrol Ulusal Kongresi (TOK 2023), İstanbul, 14–16 Eylül 2023';
@@ -458,6 +650,11 @@ const ICCEE='9th International Conference on Computer and Electrical Engineering
 const ISMSIT='2020 4th International Symposium on Multidisciplinary Studies and Innovative Technologies (ISMSIT), online, 22–24 October 2020'+X;
 const ICATCES='International Conference on Advanced Technologies, Computer Engineering and Science (ICATCES';
 const CNF=[
+ [2026,'Balcı, Ceylan, Yalçınlı, Yapıcı, Ekecik, Durdu','A SUMO-Based Approach for Intersection Geometry Transplantation and Signal Control Analysis in Real Road Networks (Gerçek Yol Ağlarında Kavşak Geometrisi Nakli ve Sinyal Kontrol Analizi için SUMO Tabanlı Bir Yaklaşım)','Turkish National Meeting on Automatic Control (TOK 2026), Ankara University, 8–10 October 2026, pp. 396–401',''],
+ [2026,'Toy, Durdu','Development of a Model Predictive Tracking Method Based on Human Detection using a 77 GHz Automotive Radar (77 GHz Otomotiv Radarı ile İnsan Tespitine Dayalı Model Öngörülü Takip Yönteminin Geliştirilmesi)','Turkish National Meeting on Automatic Control (TOK 2026), Ankara University, 8–10 October 2026, p. 536',''],
+ [2026,'Şahin, Durdu','Zero-Copy GPU Data Processing Pipeline for Real-Time Multi-Camera Inference on Jetson Orin Nano','2026 Innovations in Intelligent Systems and Applications Conference (ASYU), Istanbul, 9–11 September 2026, pp. 1–6'+X,'10.1109/ASYU71790.2026.11772300'],
+ [2026,'Yapıcı, Durdu','A Comparative Analysis of Missing Traffic Data Imputation Using Machine Learning and Deep Learning Methods','2026 Innovations in Intelligent Systems and Applications Conference (ASYU), Istanbul, 9–11 September 2026, pp. 1–6'+X,'10.1109/ASYU71790.2026.11772351'],
+ [2026,'Toy, Durdu','Model Predictive Control-Based Trajectory Tracking and Dynamic Obstacle Avoidance for an Autonomous Vehicle in Robot Operating System 2','2026 International Conference on Computer Sciences (IHCONCS 2026), Zagreb, 17–18 September 2026',''],
  [2026,'Toy, Durdu','Fault-Tolerant Human Detection using Radar-Camera Fusion','2026 18th International Conference on Electronics, Computers and Artificial Intelligence (ECAI), Bucharest, 2–3 July 2026'+X,'10.1109/ECAI69016.2026.11613727'],
  [2025,'İlgen, Durdu','Reinforcement Learning Based Traffic Signal Control: A Performance Comparison Under Different Traffic Scenarios',ATEE,'10.1109/ATEE66006.2025.11299972'],
  [2025,'Çağıran, Akpınar, Durdu','Self-Recovery Algorithm for Autonomous Mobile Robots in Industrial Environments',ATEE,'10.1109/ATEE66006.2025.11299880'],
@@ -537,8 +734,6 @@ const CNF=[
  [2011,'Durdu, Erkmen, Erkmen, Yilmaz','Morphing Estimated Human Intention via Human-Robot Interactions','International Conference on Intelligent Automation and Robotics (ICIAR) 2011, San Francisco, 20–22 October 2011',''],
  [2001,'Bilgin, Durdu, Aydın, Urkmez','Un Fabrikalarında Kullanılan Vals Makinalarının Otomasyonu','İzmir Otomasyon Sempozyumu, İzmir, 11–12 Ekim 2001','']
 ];
-
-/* book chapters */
 const CH=[
  [null,'Koyuncu, Demir, Aslan, Durdu','Multi-Frequency and Multi-Protocol RFID Card Reader Device: Hardware and Application Design (Chapter 10)','In: Tahtalı Y., Demir İ., Bayyurt L. (eds.), Current Approaches in Applied Statistics I. Özgür Yayınları','10.58830/ozgur.pub862.c3493'],
  [null,'Sayın, Topuz, Aslan, Durdu','Standardization in Elevator Systems: Call and Display Panel Design Compatible with CANopen Communication Protocol (Chapter 7)','In: Tahtalı Y., Demir İ., Bayyurt L., Abacı S. H. (eds.), Current Approaches in Applied Statistics II. Özgür Yayınları','10.58830/ozgur.pub865.c3505'],
@@ -548,25 +743,24 @@ const CH=[
  [2012,'Durdu, Erkmen, Erkmen, Yilmaz','Robotic Hardware and Software Integration for Changing Human Intentions (Chapter 13)','In: Sobh T., Xiong X. (eds.), Prototyping of Robotic Systems: Applications of Design and Implementation. IGI Global, Pennsylvania','']
 ];
 const EDT=[[2024,'Yaldız, Aydoğdu, Durdu, Budak, Öztok','25. Otomatik Kontrol Ulusal Konferansı (TOK 2024) Bildiriler Kitabı','Konya Teknik Üniversitesi. ISBN 978-625-7327-07-7','']];
-
 const TYPES=[
- ['j','Journal articles','Dergi makaleleri','SCI, SCI-E, ESCI, SSCI',PUBS],
- ['o','Other indexed journals','Diğer indeksli dergiler','',OTH],
- ['c','Conference papers','Bildiriler','',CNF],
- ['b','Book chapters','Kitap bölümleri','',CH],
- ['e','Edited proceedings','Editörlü kitap','',EDT]
+ ['j','Journal articles','Dergi makaleleri',PUBS],
+ ['o','Other indexed journals','Diğer indeksli dergiler',OTH],
+ ['c','Conference papers','Bildiriler',CNF],
+ ['b','Book chapters','Kitap bölümleri',CH],
+ ['e','Edited proceedings','Editörlü kitap',EDT]
 ];
 let tab='j',pf='all',qry='';
 const lnk=d=>d?(/^http/.test(d)?d:'https://doi.org/'+d):'';
 function pubItem(p,showYear){
   const au=p[1].replace(/Durdu/g,'<b>Durdu</b>');
-  const q=p[5]?`<span class="q ${p[5]==='Q1'?'q1':''}">WoS ${p[5]}</span>`:'';
+  const q=p[5]?`<span class="q">WoS ${p[5]}</span>`:'';
   const u=lnk(p[4]);
   const doi=u?` <a href="${u}" target="_blank" rel="noopener">${/doi\.org/.test(u)?'DOI':'PDF'}</a>`:'';
   return row(showYear&&p[0]?p[0]:'',`<p class="pub"><span class="au">${au}</span><span class="ti">${p[2]}</span><span class="vn">${p[3]}${doi}${q}</span></p>`,'');
 }
 function renderPubs(){
-  const T=TYPES.find(t=>t[0]===tab),all=T[4],ql=qry.trim().toLowerCase();
+  const T=TYPES.find(t=>t[0]===tab),all=T[3],ql=qry.trim().toLowerCase();
   const list=all.filter(p=>(tab!=='j'||pf==='all'||(pf==='Q34'?(p[5]==='Q3'||p[5]==='Q4'):p[5]===pf))&&(!ql||(p[0]+' '+p[1]+' '+p[2]+' '+p[3]).toLowerCase().includes(ql)));
   let last=0;
   $('pubs').innerHTML=list.length?list.map(p=>{const s=p[0]!==last;last=p[0];return pubItem(p,s)}).join(''):`<p class="note">${b('No matching publications.','Eşleşen yayın bulunamadı.')}</p>`;
@@ -574,15 +768,15 @@ function renderPubs(){
   $('qchips').hidden=tab!=='j';
   document.querySelectorAll('#pubtabs .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tab));
 }
-$('pubtabs').innerHTML=TYPES.map(t=>`<button class="chip" data-t="${t[0]}" aria-pressed="${t[0]==='j'}">${b(t[1],t[2])} (${t[4].length})</button>`).join('');
+$('pubtabs').innerHTML=TYPES.map(t=>`<button class="chip" data-t="${t[0]}" aria-pressed="${t[0]==='j'}">${b(t[1],t[2])} (${t[3].length})</button>`).join('');
 document.querySelectorAll('#pubtabs .chip').forEach(c=>c.addEventListener('click',()=>{tab=c.dataset.t;renderPubs();}));
 document.querySelectorAll('#qchips .chip').forEach(c=>c.addEventListener('click',()=>{
   pf=c.dataset.f;document.querySelectorAll('#qchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderPubs();
 }));
 $('pubq').addEventListener('input',e=>{qry=e.target.value;renderPubs();});
 renderPubs();
-const totalPubs=TYPES.reduce((n,t)=>n+t[4].length,0);
-$('pubtotal').innerHTML=b(`${totalPubs} publications in total. Journal articles are indexed in SCI, SCI-E, ESCI or SSCI; quartiles are Web of Science quartiles as listed in the CV. Links to IEEE Xplore papers use their DOI.`,`Toplam ${totalPubs} yayın. Dergi makaleleri SCI, SCI-E, ESCI veya SSCI kapsamındadır; çeyrekler özgeçmişte belirtilen Web of Science çeyreklerdir. IEEE Xplore bildirilerinin bağlantıları DOI üzerinden verilmiştir.`);
+const totalPubs=TYPES.reduce((n,t)=>n+t[3].length,0);
+$('pubtotal').innerHTML=b(`${totalPubs} publications in total (${PUBS.length} SCI/SCI-E/ESCI/SSCI journal articles, ${OTH.length} other indexed articles, ${CNF.length} conference papers, ${CH.length} book chapters, ${EDT.length} edited proceedings).`,`Toplam ${totalPubs} yayın (${PUBS.length} SCI/SCI-E/ESCI/SSCI makale, ${OTH.length} alan indeksli makale, ${CNF.length} bildiri, ${CH.length} kitap bölümü, ${EDT.length} editörlü kitap).`);
 
 /* ---------- teaching ---------- */
 const CRS=[
@@ -604,7 +798,7 @@ const PHD=[
  ['2017','Burak Yılmaz','A New Approach to Diagnosing Multiple Sclerosis in MRI Images','Selçuk']
 ];
 const UNI={KTUN:['Konya Technical University','Konya Teknik Üniversitesi'],'Selçuk':['Selçuk University','Selçuk Üniversitesi']};
-$('phd').innerHTML=PHD.map(p=>row(p[0],`${p[1]}`,`${p[2]}. ${b(UNI[p[3]][0],UNI[p[3]][1])}`)).join('');
+$('phd').innerHTML=PHD.map(p=>row(p[0],p[1],`${p[2]}. ${b(UNI[p[3]][0],UNI[p[3]][1])}`)).join('');
 const MS=[
  ['2024','Zülal Hilal Yıldız Budak','Adjustable and Weight-based Adaptive Traffic Signal Control for Multiple Intersections','KTUN'],
  ['2023','Nevzat Bol','Prediction of Process Parameters in Additive Manufacturing Using Artificial Intelligence Methods','KTUN'],
@@ -625,166 +819,521 @@ const MS=[
 ];
 $('ms').innerHTML=MS.map(p=>row(p[0],p[1],`${p[2]}. ${b(UNI[p[3]][0],UNI[p[3]][1])}`)).join('');
 
-/* ---------- honors ---------- */
+/* ---------- honors & service ---------- */
 const AW=[
- ['2024','University Entrepreneurship Club Award, 10th GİV Entrepreneurship Awards','Üniversite Girişimcilik Kulübü Ödülü, 10. GİV Girişimcilik Ödülleri'],
+ ['2024','University Entrepreneurship Club Award, 10th GİV Entrepreneurship Awards (Presidency-Sponsored Turkish Entrepreneurial Meetings, for RACLAB)','Üniversite Girişimcilik Kulübü Ödülü – 10. Yıl GİV Girişimcilik Ödülleri (Cumhurbaşkanlığı himayesinde Türkiye Girişimci Buluşmaları, RACLAB adına)'],
  ['2019','TÜBİTAK 2219 International Postdoctoral Research Fellowship Program for Turkish Citizens','TÜBİTAK 2219 Yurt Dışı Doktora Sonrası Araştırma Burs Programı'],
  ['2011','TÜBİTAK 2214 International Research Fellowship Programme for PhD Students','TÜBİTAK 2214 Yurt Dışı Araştırma Burs Programı (doktora öğrencileri)'],
  ['2014, 2019, 2023','TÜBİTAK 2224-A Grant Program for Participation in Scientific Meetings Abroad','TÜBİTAK 2224-A Yurt Dışı Bilimsel Etkinliklere Katılım Desteği'],
  ['2014','Best Presentation Award, International Conference on Artificial Intelligence (ICOAI)','En İyi Sunum Ödülü, International Conference on Artificial Intelligence (ICOAI)'],
- ['2011','Certificate of Merit (student), International Conference on Intelligent Automation and Robotics (ICIAR)','Başarı Belgesi (öğrenci), International Conference on Intelligent Automation and Robotics (ICIAR)']
+ ['2011','Certificate of Merit (student), International Conference on Intelligent Automation and Robotics (ICIAR)','Başarı Sertifikası (öğrenci), International Conference on Intelligent Automation and Robotics (ICIAR)']
 ];
 $('awards').innerHTML=AW.map(a=>row(a[0],b(a[1],a[2]),'')).join('');
-/* [year, en, tr] */
-const COMP=[
- [2016,'YILDIZ Wars, free category: third place (Helpful Shopping Robot)','YILDIZ Wars serbest kategori: üçüncülük (Yardımsever Alışveriş Robotu)'],
- [2016,'13th METU Robotics Days, free category: third place and jury special award (Mine Searching Robot with Sun Tracking Mechanism)','13. ODTÜ Robot Günleri serbest kategori: üçüncülük ve jüri özel ödülü (Güneş Takip Mekanizmalı Mayın Arama Robotu)'],
- [2017,'TÜBİTAK UAV Competition, rotary wing: second place (S-Air team)','TÜBİTAK İHA Yarışması döner kanat: ikincilik (S-Air takımı)'],
- [2018,'15th METU Robotics Days, innovation: second place (Active Security Robot)','15. ODTÜ Robot Günleri inovasyon: ikincilik (Aktif Güvenlik Robotu)'],
- [2018,'TÜBİTAK UAV Competition, rotary wing: second and third places (S-Quad and S-Air teams)','TÜBİTAK İHA Yarışması döner kanat: ikincilik ve üçüncülük (S-Quad ve S-Air takımları)'],
- [2019,'16th METU Robotics Days, innovation: second place (Autonomous Cleaning Robot)','16. ODTÜ Robot Günleri inovasyon: ikincilik (Otonom Temizlik Robotu)'],
- [2019,'OpenZeka Mini Autonomous Vehicle Competition, university category: championship','OpenZeka Mini Otonom Araç Yarışması üniversite kategorisi: şampiyonluk'],
- [2019,'Teknofest TÜBİTAK UAV Competition, rotary wing: championship (RACLAB Aybars)','Teknofest TÜBİTAK İHA Yarışması döner kanat: şampiyonluk (RACLAB Aybars)'],
- [2020,'METU Robotics Days, autonomous UAV and image processing: championship (RACLAB Tugberk)','ODTÜ Robot Günleri otonom İHA-görüntü işleme: şampiyonluk (RACLAB Tugberk)'],
- [2020,'Teknofest Intelligent Transportation Competition: third place (RACLAB Intelligent Transportation Team)','Teknofest Akıllı Ulaşım Yarışması: üçüncülük (RACLAB Akıllı Ulaşım Takımı)'],
- [2021,'TÜBİTAK 2242 University Research Project Competition, social innovation and entrepreneurship: encouragement award (AI-Supported Smart Cleaning Robot)','TÜBİTAK 2242 Üniversite Öğrencileri Araştırma Projeleri Yarışması, sosyal inovasyon ve girişimcilik: teşvik ödülü (Yapay Zekâ Destekli Akıllı Temizlik Robotu)'],
- [2021,'Teknofest Intelligent Transportation Competition: second place','Teknofest Akıllı Ulaşım Yarışması: ikincilik'],
- [2021,'Teknofest Robotaxi, ready vehicle: most original software (RACLAB SİGUN)','Teknofest Robotaksi hazır araç: en özgün yazılım (RACLAB SİGUN)'],
- [2022,'18th METU Robotics Days, autonomous UAV and image processing: third place (RACLAB Aybars)','18. ODTÜ Robot Günleri otonom İHA-görüntü işleme: üçüncülük (RACLAB Aybars)'],
- [2022,'18th METU Robotics Days, innovation: honorable mention (RACLAB Aspar)','18. ODTÜ Robot Günleri inovasyon: mansiyon (RACLAB Aspar)'],
- [2022,'Teknofest Robotaxi, ready vehicle: most original software and performance first place (RACLAB SİGUN)','Teknofest Robotaksi hazır araç: en özgün yazılım ve performans birinciliği (RACLAB SİGUN)'],
- [2022,'Teknofest Swarm UAV Competition: best team spirit','Teknofest Sürü İHA Yarışması: en iyi takım ruhu'],
- [2022,'Teknofest TÜBİTAK 2242, defense, space and aviation: second place (Underwater Vehicle Control Board Communicating with Computers)','Teknofest TÜBİTAK 2242 savunma, uzay ve havacılık: ikincilik (Bilgisayarla Haberleşen Su Altı Aracı Kontrol Kartı)'],
- [2022,'Teknofest Intelligent Transportation Competition: fourth place','Teknofest Akıllı Ulaşım Yarışması: dördüncülük'],
- [2023,'Teknofest Agricultural UAV Competition: most original design','Teknofest Tarım İHA Yarışması: en özgün tasarım'],
- [2023,'Teknofest TÜBİTAK International UAV Competition, rotary and fixed wing: performance awards (RACLAB UAV and RACLAB MERKÜT UAV)','Teknofest TÜBİTAK Uluslararası İHA Yarışması döner ve sabit kanat: performans ödülleri (RACLAB UAV ve RACLAB MERKÜT UAV)'],
- [2023,'Teknofest Robotaxi, ready vehicle: performance third place (RACLAB SİGUN)','Teknofest Robotaksi hazır araç: performans üçüncülüğü (RACLAB SİGUN)'],
- [2024,'Teknofest Robotaxi, ready vehicle: performance second place (RACLAB SİGUN)','Teknofest Robotaksi hazır araç: performans ikinciliği (RACLAB SİGUN)'],
- [2025,'“Accessible and Interconnected Türkiye 2053” inter-university R&amp;D idea competition: honorable mention (Air Rail Patrol)','“Erişilebilir ve Bağlantılı Türkiye 2053” üniversiteler arası Ar-Ge fikir yarışması: mansiyon (Air Rail Patrol)'],
- [2025,'TEKNO-SEL Technology and Robotics Competition, free project: second place','TEKNO-SEL Teknoloji ve Robotik Yarışması serbest proje: ikincilik'],
- [2025,'Teknofest Robotaxi, ready vehicle: second place and most original software (RACLAB SİGUN)','Teknofest Robotaksi hazır araç: ikincilik ve en özgün yazılım (RACLAB SİGUN)'],
- [2025,'Teknofest Unmanned Underwater Systems Competition: championship and best team spirit (RACLAB NOVA)','Teknofest İnsansız Su Altı Sistemleri Yarışması: şampiyonluk ve en iyi takım ruhu (RACLAB NOVA)'],
- [2025,'Teknofest TÜBİTAK International UAV Competition, free category: third place (RACLAB TULPAR’S)','Teknofest TÜBİTAK Uluslararası İHA Yarışması serbest kategori: üçüncülük (RACLAB TULPAR’S)'],
- [2025,'Teknofest Industry Digital Technologies Competition, open category: honorable mention, third place (RACLAB FAAL)','Teknofest Sanayi Dijital Teknolojileri Yarışması açık kategori: mansiyon, üçüncülük (RACLAB FAAL)']
-].reverse();
-const cr=c=>row(c[0],b(c[1],c[2]),'');
-$('comps').innerHTML=COMP.slice(0,8).map(cr).join('');
-$('comps2').innerHTML=COMP.slice(8).map(cr).join('');
+
+const COMPS=[
+ ["YILDIZ Wars Free Category Third Place (2016): \"Helpful Shopping Robot\" by M. Fatih Arslan and M. Mustafa Kelek","M. Fatih Arslan ve M. Mustafa Kelek “Yardımsever Alışveriş Robotu” Yıldız Savaşları Serbest Kategori Üçüncülüğü (2016)"],
+ ["13th METU Robotics Days Free Category Third Place and Jury Special Award (2016): \"Mine Searching Robot with Sun Tracking Mechanism\" by B. Özşen","B. Özşen “Güneş Takip Mekanizmalı Mayın Arama Robotu” 13. Uluslararası ODTÜ Robot Günleri Serbest Kategori Üçüncülüğü ve Jüri Özel Ödülü (2016)"],
+ ["TÜBİTAK UAV Competition Rotary Wing Category Second Place (2017): S-Air Team","TÜBİTAK İnsansız Hava Araçları Yarışması Döner Kanat Kategorisi İkinciliği (2017) (S-Air)"],
+ ["AUVSI Student Unmanned Aerial Systems (SUAS) Competition (2018): 20th Place out of 70 Teams (USA) (RACLAB S-Air)","AUVSI Student Unmanned Aerial Systems (SUAS) Yarışması (2018): 70 Takım Arasında Dünya 20.’liği (ABD) (RACLAB S-Air)"],
+ ["15th METU Robotics Days Innovation Category Second Place (2018): \"Active Security Robot\" by M. Şen, M. İlker Ekmen, and M. Ali Baygın","M. Şen, M. İlker Ekmen ve M. Ali Baygın “Aktif Güvenlik Robotu” 15. Uluslararası ODTÜ Robot Günleri İnovasyon Kategorisi İkinciliği (2018)"],
+ ["Teknofest'18 TÜBİTAK UAV Competition Rotary Wing Category Second and Third Places (2018): S-Quad and S-Air Teams","Teknofest’18 TÜBİTAK İnsansız Hava Araçları Yarışması Döner Kanat Kategorisi İkinciliği ve Üçüncülüğü (2018) (S-Quad ve S-Air)"],
+ ["16th METU Robotics Days Innovation Category Second Place (2019): \"Autonomous Cleaning Robot\" by M. Duramaz, E. Öztürk, and M. Aslantaş","M. Duramaz, E. Öztürk ve M. Aslantaş “Otonom Temizlik Robotu” 16. Uluslararası ODTÜ Robot Günleri İnovasyon Kategorisi İkinciliği (2019)"],
+ ["OpenZeka Mini Autonomous Vehicle Competition University Category Championship (2019)","OpenZeka Mini Otonom Araç Yarışması Üniversite Kategorisi Şampiyonluğu (2019)"],
+ ["AUVSI Student Unmanned Aerial Systems (SUAS) Competition (2019): 11th Place out of 67 Teams (USA) (RACLAB UAV)","AUVSI Student Unmanned Aerial Systems (SUAS) Yarışması (2019): 67 Takım Arasında Dünya 11.’liği (ABD) (RACLAB İHA)"],
+ ["Teknofest'19 TÜBİTAK UAV Competition Rotary Wing Category Championship (2019): RACLAB Aybars Team","Teknofest’19 TÜBİTAK İnsansız Hava Araçları Yarışması Döner Kanat Kategorisi Şampiyonluğu (2019) (RACLAB Aybars)"],
+ ["17th METU Robotics Days \"Autonomous UAV-Image Processing\" Category Championship (2020): RACLAB Tugberk Team","RACLAB Tugberk takımı, 17. Uluslararası ODTÜ Robot Günleri “Otonom İHA-Görüntü İşleme” kategorisi Şampiyonluğu (2020)"],
+ ["Teknofest'20 Intelligent Transportation Competition Third Place (2020): RACLAB Intelligent Transportation Team","Teknofest’20 Akıllı Ulaşım Yarışması Üçüncülüğü (2020) (RACLAB Intelligent Transportation Team)"],
+ ["TÜBİTAK 2242 University Research Project Competition \"Social Innovation and Entrepreneurship\" Encouragement Award (2021): \"AI-Supported Smart Cleaning Robot\"","TÜBİTAK 2242 Üniversite Öğrencileri Araştırma Proje Yarışması “Sosyal Yenilikçilik ve Girişimcilik” kategorisinde “Yapay Zekâ Destekli Akıllı Temizlik Robotu” projesi ile Teşvik Ödülü (2021)"],
+ ["Teknofest'21 Intelligent Transportation Competition Second Place (2021): RACLAB Intelligent Transportation Team","Teknofest’21 Akıllı Ulaşım Yarışması İkinciliği (2021) (RACLAB Intelligent Transportation Team)"],
+ ["Teknofest'21 Robotaxi Competition Ready Vehicle Category \"Most Original Software\" Award (2021): RACLAB SİGUN Team","Teknofest’21 Robotaksi Yarışması Hazır Araç Kategorisi “En Özgün Yazılım” Ödülü (2021) (RACLAB SİGUN)"],
+ ["18th METU Robotics Days \"Autonomous UAV-Image Processing\" Category Third Place (2022): RACLAB Aybars Team","RACLAB Aybars takımı, 18. Uluslararası ODTÜ Robot Günleri “Otonom İHA-Görüntü İşleme” kategorisi Üçüncülüğü (2022)"],
+ ["18th METU Robotics Days Innovation Category Honorable Mention (2022): RACLAB Aspar Team","RACLAB Aspar takımı, 18. Uluslararası ODTÜ Robot Günleri İnovasyon Kategorisi Mansiyon Ödülü (2022)"],
+ ["Teknofest'22 Robotaxi Competition Ready Vehicle Category \"Most Original Software\" Award and Performance First Place (2022): RACLAB SİGUN Team","Teknofest’22 Robotaksi Yarışması Hazır Araç Kategorisi “En Özgün Yazılım” Ödülü ve Performans Birincisi (2022) (RACLAB SİGUN)"],
+ ["Teknofest'22 Swarm UAV Competition \"Best Team Spirit\" Award (2022)","Teknofest’22 Sürü İHA Yarışması “En İyi Takım Ruhu” Ödülü (2022)"],
+ ["Teknofest'22 TÜBİTAK 2242 University Research Project Competition \"Defense, Space, and Aviation\" Second Place (2022): \"Underwater Vehicle Control Board Communicating with Computers\"","Teknofest’22 TÜBİTAK 2242 Üniversite Öğrencileri Araştırma Proje Yarışması “Savunma Uzay ve Havacılık” kategorisinde “Bilgisayarla Haberleşebilen Su Altı Aracı Kontrol Kartı” projesi ile İkincilik Ödülü (2022)"],
+ ["Teknofest'22 Intelligent Transportation Competition Fourth Place (2022)","Teknofest’22 Akıllı Ulaşım Yarışması Dördüncülüğü (2022)"],
+ ["8th KTÜN Engineering Student Project Market (May 12–13, 2022) – Second Place in Defense Industry, Robotics and Space Technologies: \"Autonomous Path Planning and Obstacle Avoidance in Unmanned Aerial Vehicles\" (İrfan Samur & Dilara Kurt)","Konya Teknik Üniversitesi 8. Mühendislik Öğrenci Proje Pazarı (12–13 Mayıs 2022) – Savunma Sanayi, Robotik ve Uzay Teknolojileri İkinciliği: “İnsansız Hava Araçlarında Otonom Yol Planlama ve Engelden Kaçınma” (İrfan Samur, Dilara Kurt)"],
+ ["8th KTÜN Engineering Student Project Market (May 12–13, 2022) – Second Place in Efficiency and Industrial Applications: \"Autonomous Cleaning Robot\" (Cansel Boynukara, Fırat Bozkaya, Metehan Aslanbaş & Mustafa Ünal)","Konya Teknik Üniversitesi 8. Mühendislik Öğrenci Proje Pazarı (12–13 Mayıs 2022) – Verimlilik ve Endüstriyel Uygulamalar İkinciliği: “Otonom Temizlik Robotu” (Cansel Boynukara, Fırat Bozkaya, Metehan Aslanbaş, Mustafa Ünal)"],
+ ["8th KTÜN Engineering Student Project Market (May 12–13, 2022) – Third Place in Information and Communication Technologies: \"Vehicle Identification System at Intersections\" (Esin Uysal & Kevser Düzyol)","Konya Teknik Üniversitesi 8. Mühendislik Öğrenci Proje Pazarı (12–13 Mayıs 2022) – Bilgi ve İletişim Teknolojileri Üçüncülüğü: “Kavşaklarda Araç Tanımlama Sistemi” (Esin Uysal, Kevser Düzyol)"],
+ ["Teknofest'23 Agricultural UAV Competition \"Most Original Design\" Award (2023)","Teknofest’23 Tarımsal İKA Yarışması “En Özgün Tasarım” Ödülü (2023)"],
+ ["Teknofest'23 TÜBİTAK International UAV Competition Rotary Wing and Fixed Wing Categories \"Performance Awards\" (2023): RACLAB UAV and RACLAB MERKÜT UAV Teams","Teknofest’23 TÜBİTAK Uluslararası İnsansız Hava Araçları Yarışması Döner Kanat ve Sabit Kanat Kategorileri “Performans Ödülleri” (2023) (RACLAB İHA ve RACLAB MERKÜT İHA)"],
+ ["Teknofest'23 Robotaxi Competition Ready Vehicle Category Performance Third Place (2023): RACLAB SİGUN Team","Teknofest’23 Robotaksi Yarışması Hazır Araç Kategorisi Performans Üçüncüsü (2023) (RACLAB SİGUN)"],
+ ["Teknofest'24 Robotaxi Competition Ready Vehicle Category Performance Second Place (2024): RACLAB SİGUN Team","Teknofest’24 Robotaksi Binek Otonom Araç Yarışması – Hazır Araç Kategorisi Performans İkinciliği (2024) (RACLAB SİGUN)"],
+ ["9th KTÜN Engineering Student Project Market (May 14–16, 2024) – First Place in Information, Informatics, Software and AI Technologies (YYBB) (Bahtiyar Erener Kurt, Burak Özsoy & Hasan Altuğ)","Konya Teknik Üniversitesi 9. Mühendislik Öğrenci Proje Pazarı (14–16 Mayıs 2024) – Bilgi, Bilişim, Yazılım ve Yapay Zeka Teknolojileri (YYBB) Kategorisi Birinciliği (Bahtiyar Erener Kurt, Burak Özsoy, Hasan Altuğ)"],
+ ["9th KTÜN Engineering Student Project Market (May 14–16, 2024) – Third Place in Machinery, Electronics, Defense Industry and Space Technologies (MESU) (Büşra Önal)","Konya Teknik Üniversitesi 9. Mühendislik Öğrenci Proje Pazarı (14–16 Mayıs 2024) – Makine, Elektronik, Savunma Sanayi ve Uzay Teknolojileri (MESU) Kategorisi Üçüncülüğü (Büşra Önal)"],
+ ["Honorable Mention – “Accessible and Interconnected Türkiye 2053 Inter-University R&D Idea Competition” (2025): “Air Rail Patrol” project by Halil İbrahim Köse and Eren Berk Saç","Ulaşan ve Erişen Türkiye 2053 Üniversiteler Arası Ar-Ge Fikir Yarışması Mansiyon Ödülü (2025) (“Hava Ray Devriyesi” projesiyle Halil İbrahim Köse ve Eren Berk Saç)"],
+ ["Second Place Award in the Free Project Category at the TEKNO-SEL Technology and Robotics Competition 2025 (Şahan Mirza Özdemir, Elif Su İbiş, Seher Tiryaki)","TEKNO-SEL Teknoloji ve Robot Yarışması 2025 Serbest Proje Kategorisi’nde İkincilik Ödülü (Şahan Mirza Özdemir, Elif Su İbiş, Seher Tiryaki)"],
+ ["Teknofest’25 Robotaxi Passenger Autonomous Vehicle Competition – Second Place in Ready Vehicle Category (RACLAB SİGUN)","Teknofest’25 Robotaksi Binek Otonom Araç Yarışması – Hazır Araç Kategorisi İkinciliği (2025) (RACLAB SİGUN)"],
+ ["Teknofest’25 Robotaxi Competition Ready Vehicle Category “Most Original Software” Award (RACLAB SİGUN)","Teknofest’25 Robotaksi Yarışması Hazır Araç Kategorisi “En Özgün Yazılım” Ödülü (2025) (RACLAB SİGUN)"],
+ ["Teknofest’25 Unmanned Underwater Systems Competition – Championship (RACLAB NOVA)","Teknofest’25 İnsansız Su Altı Sistemleri Yarışması Şampiyonluğu (2025) (RACLAB NOVA)"],
+ ["Teknofest’25 Unmanned Underwater Systems Competition “Best Team Spirit” Award (RACLAB NOVA)","Teknofest’25 İnsansız Su Altı Sistemleri Yarışması “En İyi Takım Ruhu” Ödülü (2025) (RACLAB NOVA)"],
+ ["Teknofest’25 TÜBİTAK International UAV Competition – Third Place in Free Category (RACLAB TULPAR’S)","Teknofest’25 TÜBİTAK Uluslararası İnsansız Hava Araçları Yarışması Serbest Kategori Üçüncülüğü (2025) (RACLAB TULPAR’S)"],
+ ["Teknofest’25 Industry Digital Technologies Competition – Honorable Mention, Third Place (Open Category) (RACLAB FAAL)","Teknofest’25 Sanayide Dijital Teknolojiler Yarışması Serbest Kategori Mansiyon Üçüncülüğü (2025) (RACLAB FAAL)"],
+ ["Teknofest’26 Mavi Vatan Unmanned Underwater Systems Competition – \"Most Original Design\" Award (Kapsül RACLAB NOVA)","Teknofest’26 Mavi Vatan İnsansız Su Altı Sistemleri Yarışması – “En Özgün Tasarım” Ödülü (2026) (Kapsül RACLAB NOVA)"],
+ ["Teknofest’26 Unmanned Ground Vehicle Competition (Mardin) – \"Best Design\" Award, 1st Place in Autonomous Track, and 4th Place Overall (Sept. 30 – Oct. 4, 2026) (RACLAB ROVER)","Teknofest’26 İnsansız Kara Aracı Yarışması (Mardin) – “En İyi Tasarım” Ödülü, Otonom Parkur Birinciliği ve Genel Sıralama Dördüncülüğü (30 Eylül – 4 Ekim 2026) (RACLAB ROVER)"],
+ ["RoboNation / AUVSI Student Unmanned Aerial Systems (SUAS) Competition (2026): 9th Place out of 57 Teams (Tulsa, Oklahoma, USA) (Kapsül RACLAB UAV)","RoboNation / AUVSI Student Unmanned Aerial Systems (SUAS 2026) Yarışması: 57 Takım Arasında Dünya 9.’luğu (Tulsa, Oklahoma, ABD) (Kapsül RACLAB İHA)"],
+ ["RoboNation 29th International RoboSub Autonomous Underwater Systems Competition (RoboSub 2026): Finalist of 58 Teams and Semi-Finalist (Top 40) (Woollett Aquatics Center, Irvine, California, USA, July 11–16, 2026) (RACLAB NOVA)","RoboNation 29. Uluslararası RoboSub Su Altı Sistemleri Yarışması (RoboSub 2026): 58 Finalist Takım Arasında Yarı Finalist (İlk 40) (Woollett Aquatics Center, Irvine, Kaliforniya, ABD, 11–16 Temmuz 2026) (RACLAB NOVA)"]
+].slice().reverse();
+const cyear=c=>(c[1].match(/20[12]\d/g)||['']).pop();
+const crow=(c,i,a)=>row(i&&cyear(a[i-1])===cyear(c)?'':cyear(c),b(c[0],c[1]),'');
+const recent=COMPS.filter(c=>+cyear(c)>=2025);
+$('comps').innerHTML=recent.map(crow).join('');
+$('comps2').innerHTML=COMPS.filter(c=>!recent.includes(c)).map(crow).join('');
+
 $('service').innerHTML=
- row('2024',b('General co-chair, 25th Automatic Control National Conference (TOK 2024), Konya Technical University','Genel eş başkan, 25. Otomatik Kontrol Ulusal Konferansı (TOK 2024), Konya Teknik Üniversitesi'),'')+
- row('2024',b('Program committee member, 8th EAI International Conference on Robotic Sensor Networks (ROSENET 2024), Istanbul','Program komitesi üyesi, 8th EAI International Conference on Robotic Sensor Networks (ROSENET 2024), İstanbul'),'')+
- row('2022',b('Session chair, 23rd Automatic Control National Conference (TOK 2022), Fırat University, Elazığ','Oturum başkanı, 23. Otomatik Kontrol Ulusal Konferansı (TOK 2022), Fırat Üniversitesi, Elazığ'),'');
-$('members').innerHTML=row('',b('IEEE (Senior Member); IEEE Robotics and Automation Society; IFAC International Federation of Automatic Control; IAENG International Association of Engineers; Chamber of Electrical Engineers of Türkiye (EMO)','IEEE (kıdemli üye); IEEE Robotik ve Otomasyon Topluluğu; IFAC Uluslararası Otomatik Kontrol Federasyonu; IAENG Uluslararası Mühendisler Birliği; Elektrik Mühendisleri Odası (EMO)'),'');
+ row(b(dt('2026-12','en'),dt('2026-12','tr')),b('Invited Speaker, “TEKNOFEST Experiences, Autonomous Systems and Career Journey” (BİTEK, Yozgat Bozok University, Online, Dec 22, 2026)','Konuşmacı, “TEKNOFEST Tecrübeleri, Otonom Sistemler ve Kariyer Yolculuğu” (BİTEK, Yozgat Bozok Üniversitesi, Çevrimiçi, 22 Aralık 2026)'),'')+
+ row(b(dt('2026-12','en'),dt('2026-12','tr')),b('Keynote Speaker, “Decision Support in Multi-Robot Systems and Why It Matters” (with RACLAB), ROSCon’26 Türkiye, Terminal Istanbul, Dec 3–4, 2026','Keynote Speaker, “Çoklu Robotlarda Karar Destek Sistemleri ve Önemi” (RACLAB ile), ROSCon’26 Türkiye, Terminal İstanbul, 3–4 Aralık 2026'),'')+
+ row(b(dt('2026-10','en'),dt('2026-10','tr')),b('Industry and Cooperation Committee &amp; Session 17 Chair, 27th Automatic Control National Conference (TOK 2026), Ankara University, Oct 8–10, 2026','Sanayi ve İşbirliği Komitesi Üyesi ve Oturum 17 Başkanı, TOK 2026 – Otomatik Kontrol Ulusal Toplantısı, Ankara Üniversitesi, 8–10 Ekim 2026'),'')+
+ row(b(dt('2024-12','en'),dt('2024-12','tr')),b('Speaker, “Robotics &amp; Autonomous Systems Introduction and Information Seminar” (Kapsül Technology Platform &amp; KTUN, Dec 3, 2024)','Konuşmacı, “Robotik ve Otonom Sistemler Tanıtım ve Bilgilendirme Etkinliği” (Kapsül Teknoloji Platformu ve KTÜN, 3 Aralık 2024)'),'')+
+ row(b(dt('2024-12','en'),dt('2024-12','tr')),b('Program Committee Member, 8th EAI International Conference on Robotic Sensor Networks (ROSENET 2024), Istanbul','Program Komitesi Üyesi, 8th EAI International Conference on Robotic Sensor Networks (ROSENET 2024), İstanbul'),'')+
+ row(b(dt('2024-09','en'),dt('2024-09','tr')),b('General Co-Chair, 25th Automatic Control National Conference (TOK 2024), Konya Technical University','Organizasyon Eş Başkanı, 25. Otomatik Kontrol Ulusal Konferansı (TOK 2024), Konya Teknik Üniversitesi'),'')+
+ row(b(dt('2023-11','en'),dt('2023-11','tr')),b('Speaker, “Research Topics in Robotics Engineering” (TÜBİTAK Science Talks, KTUN, Nov 11, 2023)','Konuşmacı, “Robotik Mühendisliği Araştırma Konuları” (TÜBİTAK Bilim Söyleşileri, KTÜN, 11 Kasım 2023)'),'')+
+ row(b(dt('2022-10','en'),dt('2022-10','tr')),b('Speaker, “Robotics Engineering” Career Seminar (Konya İŞKUR / Tahir Büyükkörükçü High School, Oct 19, 2022)','Konuşmacı, “Robotik Mühendisliği” Meslek Tanıtım Semineri (Konya İŞKUR, 19 Ekim 2022)'),'')+
+ row(b(dt('2022-09','en'),dt('2022-09','tr')),b('Session Chair, 23rd Automatic Control National Conference (TOK 2022), Fırat University, Elazığ','Oturum Başkanı, 23. Otomatik Kontrol Ulusal Konferansı (TOK 2022), Fırat Üniversitesi, Elazığ'),'');
+
+$('members').innerHTML=(b('IEEE (Senior Member); IEEE Robotics and Automation Society; IFAC International Federation of Automatic Control; IAENG International Association of Engineers; Chamber of Electrical Engineers of Türkiye (EMO)','IEEE Kıdemli Üyesi (Senior Member); IEEE Robotik ve Otomasyon Topluluğu; IFAC Uluslararası Otomatik Kontrol Federasyonu; IAENG; Elektrik Mühendisleri Odası (EMO)'));
 
 /* ---------- contact ---------- */
+/* Profil simgeleri: Google Scholar, ResearchGate, Scopus, Web of Science (Clarivate), ORCID */
+const PICON=['M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z',
+ 'M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.366 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.822 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.048.09-.115.042-.199a3.549 3.549 0 0 0-.466-.742 3 3 0 0 0-.679-.607 3.313 3.313 0 0 0-.903-.41A4.068 4.068 0 0 0 19.586 0zM8.217 5.836c-1.69 0-3.036.086-4.297.086-1.146 0-2.291 0-3.007-.029v.831l1.088.2c.744.144 1.174.488 1.174 2.264v11.288c0 1.777-.43 2.12-1.174 2.263l-1.088.2v.832c.773-.029 2.12-.086 3.465-.086 1.29 0 2.951.057 3.667.086v-.831l-1.49-.2c-.773-.115-1.174-.487-1.174-2.264v-4.784c.688.057 1.29.057 2.206.057 1.748 3.123 3.41 5.472 4.355 6.56.86 1.032 2.177 1.691 3.839 1.691.487 0 1.003-.086 1.318-.23v-.744c-1.031 0-2.063-.716-2.808-1.518-1.26-1.376-2.95-3.582-4.355-6.074 2.32-.545 4.04-2.722 4.04-4.9 0-3.208-2.492-4.698-5.758-4.698zm-.515 1.29c2.406 0 3.839 1.26 3.839 3.552 0 2.263-1.547 3.782-4.097 3.782-.974 0-1.404-.03-2.063-.086v-7.19c.66-.059 1.547-.059 2.32-.059z',
+ 'M24 19.059l-.14-1.777c-1.426.772-2.945 1.076-4.465 1.076-3.319 0-5.96-2.782-5.96-6.475 0-3.903 2.595-6.31 5.633-6.31 1.917 0 3.39.303 4.792 1.075L24 4.895c-1.286-.608-2.337-.889-4.698-.889-4.534 0-7.97 3.53-7.97 8.017 0 5.12 4.09 7.924 7.9 7.924 1.916 0 3.506-.257 4.768-.888zm-14.954-3.46c0-2.22-1.964-3.225-3.857-4.347C3.716 10.364 2.15 9.756 2.15 8.12c0-1.215.889-2.548 2.642-2.548 1.519 0 2.57.234 3.903 1.029l.117-1.847c-1.239-.514-2.127-.748-4.137-.748C1.8 4.006.047 5.876.047 8.26c0 2.384 2.103 3.413 4.02 4.581 1.426.865 2.922 1.45 2.922 2.992 0 1.496-1.333 2.571-2.922 2.571-1.566 0-2.594-.35-3.786-1.075L0 19.176c1.215.56 2.454.818 4.16.818 2.385 0 4.885-1.473 4.885-4.395z',
+ 'M11.262 18a20.588 20.588 0 0 0 3.246-1.476 20.954 20.954 0 0 0 2.852-2.064A14.46 14.46 0 0 0 19.82 12c.328.328.622.688.884 1.082.328.394.592.786.788 1.18.262.46.524.886.786 1.28.198.458.394.884.59 1.278a23.172 23.172 0 0 1-2.654 2.46 38.765 38.765 0 0 1-2.952 1.966A29.612 29.612 0 0 1 10.574 24l-.788-1.18c-.26-.46-.524-.886-.786-1.28-.209-.42-.406-.846-.59-1.278l-.59-1.376A20.4 20.4 0 0 0 11.26 18h.002zm2.754-16.918a29.61 29.61 0 0 1 3.246 1.574c.984.59 1.968 1.246 2.952 1.966a47.566 47.566 0 0 1 2.654 2.46c-.196.46-.392.886-.59 1.28-.26.458-.524.884-.786 1.278a6.16 6.16 0 0 1-.788 1.18c-.273.409-.568.803-.884 1.18a18.072 18.072 0 0 0-2.46-2.558 20.936 20.936 0 0 0-2.852-2.064 20.4 20.4 0 0 0-6.688-2.36l.59-1.38c.196-.392.394-.82.59-1.278l.786-1.18.788-1.18c1.18.262 2.328.622 3.442 1.082zm-7.574 18c-.524.066-1.016.1-1.474.1H3.492c-.46 0-.92-.034-1.378-.1a34.28 34.28 0 0 1-.786-3.54 32.942 32.942 0 0 1 0-7.18c.196-1.18.46-2.33.786-3.444l1.378-.196h1.476c.46 0 .95.032 1.474.098l1.378.196-.59 1.77c-.262.984-.46 2-.59 3.05-.066.984-.1 2-.1 3.05.066 1.048.198 2.064.394 3.048.262 1.05.558 2.034.886 2.952-.46.13-.92.196-1.378.196z',
+ 'M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z'];
 $('contactlist').innerHTML=
  row(b('Office','Ofis'),b('Konya Technical University, Faculty of Engineering and Natural Sciences, Department of Electrical-Electronics Engineering, Selçuklu, 42075 Konya, Türkiye','Konya Teknik Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, Elektrik-Elektronik Mühendisliği Bölümü, Selçuklu, 42075 Konya, Türkiye'),'')+
- row(b('Laboratory','Laboratuvar'),b('Founder of RACLAB. Details about the laboratory are on the RACLAB website: <a href="https://raclab.org" target="_blank" rel="noopener">raclab.org</a>','RACLAB’ın kurucusu. Laboratuvarla ilgili ayrıntılı bilgiler RACLAB web sayfasındadır: <a href="https://raclab.org" target="_blank" rel="noopener">raclab.org</a>'),'')+
- row(b('Profiles','Profiller'),PROF.slice(0,5).map(p=>`<a href="${p[1]}" target="_blank" rel="noopener">${p[0]}</a>`).join(', '),'');
+ row(b('CV (PDF)','Özgeçmiş (PDF)'),`<a href="CV/LongTurkce_CV-AkifDurdu.pdf" target="_blank" rel="noopener">${b('Turkish CV (PDF)','Türkçe Özgeçmiş İndir (PDF)')}</a> · <a href="CV/Long_CurriculumVitae-AkifDurdu_2026.pdf" target="_blank" rel="noopener">${b('English CV (PDF)','İngilizce CV İndir (PDF)')}</a>`,'')+
+ row('RACLAB',`<div class="soc named">${[...$('soc').children].map((a,i)=>`<a href="${a.href}" target="_blank" rel="noopener">${a.innerHTML}<span>${['raclab.org','X','YouTube','Instagram','LinkedIn'][i]}</span></a>`).join('')}</div>`,'')+
+ row(b('Profiles','Akademik Profiller'),`<div class="soc named">${PROF.slice(0,6).map((p,i)=>`<a href="${p[1]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PICON[i]||$('soc').lastElementChild.querySelector('path').getAttribute('d')}"/></svg><span>${p[0].replace(' (Akif Durdu)','')}</span></a>`).join('')}</div>`,'');
+
+/* ---------- presentation deck (10 interactive slides) ---------- */
+const SLIDES=[
+  ()=>`<div class="slide">
+    <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+      <img src="assets/akif-durdu.webp" alt="Prof. Dr. Akif Durdu" style="width:136px;height:170px;object-fit:cover;border:1px solid var(--line)">
+      <div style="flex:1;min-width:260px">
+        <h2 style="margin-bottom:8px">Prof. Dr. Akif Durdu</h2>
+        <p style="font-size:1.15rem;margin-bottom:10px">${b('Professor of Electrical & Electronics Engineering, Konya Technical University · Founder & Director of RACLAB','Konya Teknik Üniversitesi Elektrik-Elektronik Mühendisliği Profesörü · RACLAB Kurucusu ve Direktörü')}</p>
+        <p style="color:var(--mute);margin-bottom:0">${b('PhD METU (2012) · Visiting Researcher at Ohio State University PCVLab (2011–2012, 2019–2020) · Bridging autonomous robotics research with industrial R&D and student engineering teams since 2014.','ODTÜ Doktora (2012) · Ohio State University PCVLab Misafir Araştırmacı (2011–2012, 2019–2020) · 2014’ten bu yana akademik otonom sistem araştırmalarını sanayi Ar-Ge projeleri ve öğrenci takımlarıyla buluşturuyor.')}</p>
+      </div>
+    </div>
+    <div class="slide-grid3" style="margin-top:22px">
+      <div class="scard"><h4>${b('Bibliometric Impact','Bilimsel Etki')}</h4><p><b>Google Scholar:</b> h-index 25<br><b>ResearchGate:</b> h-index 24<br><b>Scopus / WoS:</b> h-index 20 / 18</p></div>
+      <div class="scard"><h4>${b('Publications & Theses','Yayınlar & Tezler')}</h4><p><b>181</b> ${b('publications (45 SCI/SCI-E/ESCI/SSCI, 83 conference, 6 chapters)','yayın (45 SCI/SCI-E/ESCI/SSCI, 83 bildiri, 6 kitap bölümü)')}<br><b>26</b> ${b('PhD & MSc theses supervised','tamamlanan doktora & YL tezi')}</p></div>
+      <div class="scard"><h4>${b('R&D & Talent Ecosystem','Ar-Ge & Takım Ekosistemi')}</h4><p><b>18</b> ${b('industry R&D projects','sanayi Ar-Ge projesi')} + <b>2</b> TÜBİTAK 1001<br><b>62</b> ${b('student research projects','öğrenci projesi')} · <b>42</b> ${b('team awards','yarışma ödülü')}</p></div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('Autonomous Systems, GNSS-Denied Navigation & Decision Support','Otonom Sistemler, GPS’siz Seyrüsefer ve Karar Destek')}</h2>
+    <div class="slide-grid">
+      <div class="scard"><h4>${b('Aerial, Ground & Underwater Autonomy','Hava, Kara ve Su Altı Otonomisi')}</h4><ul><li>${b('Fixed-wing, rotary-wing & hybrid VTOL UAVs','Sabit kanat, döner kanat ve hibrit VTOL İHA’lar')}</li><li>${b('Outdoor autonomous shuttles, Robotaxi & industrial AMRs (AKİBA)','Otonom shuttle, Robotaksi ve endüstriyel AMR’ler (AKİBA)')}</li><li>${b('AUV/UUV underwater navigation & vision (RACLAB NOVA)','Su altı otonom araçları ve seyrüsefer (RACLAB NOVA)')}</li></ul></div>
+      <div class="scard"><h4>${b('GNSS-Denied Navigation & Sensor Fusion','GNSS Kısıtlı Konumlama ve Sensör Füzyonu')}</h4><ul><li>${b('Visual-Inertial Odometry, SLAM / VSLAM, LiDAR-Camera-Radar fusion','Görsel-Ataletsel Odometri, SLAM/VSLAM, LiDAR-Kamera-Radar füzyonu')}</li><li>${b('Deep learning-assisted factor graph optimization (TÜBİTAK 1001)','Derin öğrenme destekli faktör grafik optimizasyonu (TÜBİTAK 1001)')}</li><li>${b('GDRRT*, PSO & MPC trajectory planning and obstacle avoidance','GDRRT*, PSO ve MPC tabanlı rota planlama & engel kaçınma')}</li></ul></div>
+      <div class="scard"><h4>${b('Intelligent Transportation Systems','Akıllı Ulaşım Sistemleri')}</h4><ul><li>${b('Multi-intersection adaptive signal control (K-TASK, Deep RL, Fuzzy)','Çoklu kavşak adaptif sinyalizasyon (K-TASK, Derin RL, Bulanık Mantık)')}</li><li>${b('Intersection Digital Twin, V2I & cloud macroscopic analytics','Kavşak Dijital İkizi, V2I haberleşme ve bulut trafik analitiği')}</li></ul></div>
+      <div class="scard"><h4>${b('Multi-Robot Decision Support & HRI','Çoklu Robot Karar Destek & İnsan-Robot Etkileşimi')}</h4><ul><li>${b('Swarm task allocation, fleet management & ROS / ROS 2 architectures','Sürü görev dağıtımı, filo yönetimi ve ROS / ROS 2 mimarileri')}</li><li>${b('Human intention estimation & reshaping (METU PhD foundation)','İnsan niyet kestirimi ve yönlendirme (ODTÜ doktora temeli)')}</li></ul></div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('RACLAB — Founded 2014 at Konya Technical University','RACLAB — 2014’ten Bugüne Proje Tabanlı Ar-Ge Kültürü')}</h2>
+    <div class="slide-grid">
+      <div>
+        <div class="vframe" style="border:1px solid var(--line)"><video controls preload="metadata" playsinline><source src="assets/raclab-intro.mp4" type="video/mp4"></video></div>
+        <p class="note" style="margin-top:8px">${b('Local RACLAB Intro Video · Works offline during presentations','Yerel RACLAB Tanıtım Videosu · İnternet olmadan da oynatılabilir')}</p>
+      </div>
+      <div class="scard">
+        <h4>${b('Interdisciplinary Teams & Industry Partners','Disiplinler Arası Yapı ve Sanayi Paydaşları')}</h4>
+        <p>${b('Electrical-Electronics, Computer, Mechanical & Industrial Engineering students working side-by-side with academics and R&D centers.','Elektrik-Elektronik, Bilgisayar, Makine ve Endüstri Mühendisliği öğrencilerinin akademisyenler ve Ar-Ge merkezleriyle ortak proje üretimi.')}</p>
+        <div class="partner-strip" style="margin:12px 0 0">${PARTNERS.map(p=>`<span class="partner-pill"><img src="${p[1]}" alt="${p[0]}">${p[0]}</span>`).join('')}</div>
+      </div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('MPG Autonomous Shuttle & Elfatek AKİBA Task Robots','MPG Otonom Shuttle & Elfatek AKİBA / REKÜ Videoları')}</h2>
+    <div class="slide-grid">
+      <div class="scard">
+        <h4>MPG — ${b('Autonomous Outdoor Shuttle','Otonom Dış Ortam Shuttle Uygulaması')}</h4>
+        <div class="vframe" style="margin:8px 0">${ytMedia('JLRD-PEVBsE','MPG Autonomous Outdoor Shuttle',false)}</div>
+        <p>${b('Özkaynak R&D (2021–2025): sensor-fusion localization, path planning, active obstacle avoidance.','Özkaynak Ar-Ge (2021–2025): sensör füzyonu konum kestirimi, yol planlama, aktif engel kaçınma.')}</p>
+        <a class="vlink yt" href="https://youtu.be/JLRD-PEVBsE" target="_blank" rel="noopener">https://youtu.be/JLRD-PEVBsE</a>
+      </div>
+      <div class="scard">
+        <h4>Elfatek / AKİBA — ${b('REKÜ (TÜBİTAK 1501 & KOSGEB Ür-Ge)','REKÜ (TÜBİTAK 1501 & KOSGEB Ür-Ge)')}</h4>
+        <div class="vframe" style="margin:8px 0">${ytMedia('JPSzu5VzX4g','Elfatek AKİBA REKÜ',false)}</div>
+        <p>${b('Modular Robot Electronic Control Unit (REKÜ) & AKİBA industrial AMR commercialization.','Endüstriyel otonom görev robotları (AKİBA) için yerli REKÜ donanım/yazılım ve ürünleştirme.')}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="vlink yt" href="https://youtu.be/JPSzu5VzX4g" target="_blank" rel="noopener">Fuar Videosu</a>
+          <a class="vlink yt" href="https://youtu.be/7J_c0fqO7Ug" target="_blank" rel="noopener">KOSGEB Ür-Ge</a>
+        </div>
+      </div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('Otobot Robotics Fleet & MOSAŞ Smart Transportation','Otobot Filo Yönetimi Videoları & MOSAŞ Akıllı Ulaşım')}</h2>
+    <div class="slide-grid">
+      <div class="scard">
+        <h4>Otobot Robotics — ${b('IoT & AI Autonomous Mobile Fleet','IoT & Yapay Zekâ Otonom Robot Filosu')}</h4>
+        <div class="vframe" style="margin:8px 0">${ytMedia('wmqgmLMBlZM','Otobot Robotics IoT AMR Fleet',false)}</div>
+        <p>${b('KOSGEB R&D (2024–2025) + TÜBİTAK 1507 Agricultural Spraying (completed Sep 2026) & Native UAV Ecosystem (UKE).','KOSGEB Ar-Ge (2024–2025), TÜBİTAK 1507 Tarımsal İlaçlama (Eyl 2026 tamamlandı) ve Yerli UKE.')}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="vlink yt" href="https://youtu.be/wmqgmLMBlZM" target="_blank" rel="noopener">Tanıtım</a>
+          <a class="vlink yt" href="https://youtu.be/09rUcqgEEC4" target="_blank" rel="noopener">Uygulama</a>
+        </div>
+      </div>
+      <div class="scard">
+        <h4>MOSAŞ Group — ${b('Smart Intersections & Digital Twin','Akıllı Kavşaklar & Dijital İkiz (6 Ortak Proje)')}</h4>
+        <div class="vframe" style="margin:8px 0"><img src="assets/cizimler/kavsak.svg" alt="MOSAŞ Smart Intersection"></div>
+        <p>${b('K-TASK, IoT Multi-Intersection, V2I Module, Digital Twin (completed Dec 2026), World Bank TÜBİTAK 1832 Cloud Traffic, TÜBİTAK 1501 AI Traffic Analysis.','K-TASK, IoT Çoklu Kavşak, V2I, Dijital İkiz (Ara 2026 tamamlandı), Dünya Bankası TÜBİTAK 1832 ve TÜBİTAK 1501.')}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="vlink" href="https://www.youtube.com/@RacLab" target="_blank" rel="noopener">YouTube @RacLab</a> · <a href="https://x.com/KtunRacLab" target="_blank" rel="noopener">X @KtunRacLab</a>
+          <a class="vlink" href="https://www.mosas.com.tr" target="_blank" rel="noopener">MOSAŞ Web</a>
+        </div>
+      </div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('New Industrial & Academic R&D Collaborations','Yeni Dönem Sanayi ve TÜBİTAK 1001 Projeleri')}</h2>
+    <div class="slide-grid">
+      <div class="scard"><h4>Innomotive · UDHAM R&amp;D</h4><p>${b('Resonance-Based Sensor Module for Detecting Trains Without Cutting or Electrically Isolating Rails (June 2026 – Ongoing).','Rayları Kesmeden ve Elektriksel İzolasyon Gerektirmeden Tren Varlığını Tespit Eden Rezonans Tabanlı Sensör Modülü (Haz 2026 – Devam).')}</p></div>
+      <div class="scard"><h4>Butkon Lift · TÜBİTAK 1707 &amp; 1507</h4><p>${b('IoT Two-Way Communication & Digital Twin Platform for Elevators + BUT-CALL X2E CANopen-Lift Robot Access Platform.','Asansörler için IoT Dijital İkiz Platformu + BUT-CALL X2E CANopen-Lift Robot-Asansör İletişim Platformu.')}</p></div>
+      <div class="scard"><h4>Önallar Tarım &amp; Link Robotics</h4><p>${b('Autonomous Orchard Spraying Machine with Smart Mapping (TÜBİTAK 1501) + Error-State AHRS Navigation (TÜBİTAK 1507, completed Sep 2026).','Akıllı Haritalamalı Otonom Bahçe İlaçlama (TÜBİTAK 1501) + Hata Durumlu AHRS Sistemi (TÜBİTAK 1507, Eyl 2026 tamamlandı).')}</p></div>
+      <div class="scard"><h4>TÜBİTAK 1001 · ${b('Underwater Navigation','Su Altı Seyrüsefer')}</h4><p>${b('Principal Investigator (Nov 2026 – Ongoing): Multi-sensor fusion & deep learning factor-graph optimization for GNSS-denied AUVs.','Yürütücü (Kas 2026 – Devam): GNSS kısıtlı su altı ortamları için çoklu sensör füzyonu ve faktör grafik tabanlı seyrüsefer kiti.')}</p></div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('Global & National Autonomous Competitions (2026)','Uluslararası ve Ulusal Başarılar (RoboSub, SUAS, TEKNOFEST)')}</h2>
+    <div class="slide-grid">
+      <div class="scard">
+        <h4>RACLAB NOVA — RoboSub 2026 &amp; Mavi Vatan</h4>
+        <div class="vframe" style="margin:8px 0">${ytMedia('rg2pnOqNaSc','RACLAB NOVA RoboSub 2026',false)}</div>
+        <p>${b('Semi-Finalist (Top 40 of 58 finalists) in Irvine, California + TEKNOFEST’26 Mavi Vatan Most Original Design + TEKNOFEST’25 Champion.','Irvine/ABD’de 58 finalist arasında Yarı Finalist (ilk 40) + TEKNOFEST’26 Mavi Vatan En Özgün Tasarım + TEKNOFEST’25 Şampiyonu.')}</p>
+        <a class="vlink yt" href="https://youtu.be/61CGSlDh4bA" target="_blank" rel="noopener">Havuz/Deniz Testi</a>
+      </div>
+      <div class="scard">
+        <h4>SUAS 2026 (ABD) &amp; TEKNOFEST’26 Mardin ROVER</h4>
+        <div class="vframe" style="margin:8px 0">${ytMedia('LE7WRvLhvs4','Tulpars UAV',false)}</div>
+        <p>${b('Kapsül RACLAB UAV “ŞAHİ”: 9th in World out of 57 teams (Tulsa, USA) · RACLAB ROVER: 1st Autonomous Track, Best Design, 4th Overall (Mardin).','Kapsül RACLAB İHA “ŞAHİ”: 57 takım arasında Dünya 9.’su (ABD) · RACLAB ROVER: Otonom Parkur 1.’si, En İyi Tasarım, Genel 4.’sü (Mardin).')}</p>
+        <a class="vlink yt" href="https://youtu.be/t7zKGhuQ2LU" target="_blank" rel="noopener">ALP &amp; AKIN İHA</a>
+      </div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('Selected 2026 Journal Articles & Conference Papers','2026 Öne Çıkan Dergi Makaleleri ve Konferans Bildirileri')}</h2>
+    <div class="slide-grid">
+      <div class="scard"><h4>${b('2026 Indexed Journals','2026 İndeksli Dergiler (SCI-E / E-SCI)')}</h4><ul><li><i>Scientific Reports</i> (Q1): Disturbance-tolerant quadrotor hybrid LQR &amp; super-twisting SMC</li><li><i>Actuators</i> (Q2/Scopus Q1): Hybrid LQR–SMC/STSMC with BB–BC optimization</li><li><i>Physica Scripta</i> (Q2): Deep RL control of 1-DOF helicopter</li><li><i>Turk J Elec Eng Comp Sci</i> (Q3): Maximum weighted traffic flow signal control</li><li><i>Int. J. Automation &amp; Control</i>: Hybrid LQR-PID &amp; LQR-FOPID</li></ul></div>
+      <div class="scard"><h4>${b('2026 Conferences','2026 Ulusal & Uluslararası Bildiriler')}</h4><ul><li><b>TOK 2026 (Ankara):</b> SUMO intersection geometry transplantation &amp; 77 GHz automotive radar MPC tracking (2 papers)</li><li><b>ASYU 2026 (İstanbul):</b> Zero-Copy GPU pipeline on Jetson Orin Nano &amp; ML traffic imputation (2 papers)</li><li><b>IHCONCS 2026 (Zagreb):</b> MPC trajectory tracking in ROS 2</li><li><b>ECAI 2026 (Bucharest):</b> Radar-Camera fusion human detection</li></ul></div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('Academic Leadership & Community Outreach','Akademik Liderlik, Keynote ve Seminerler')}</h2>
+    <div class="slide-grid">
+      <div class="scard"><h4>${b('Keynote & Seminars','Keynote ve Seminer Konuşmaları')}</h4><ul><li><b>ROSCon’26 Türkiye (Dec 3–4, 2026):</b> Keynote Speaker — <i>Decision Support in Multi-Robot Systems and Why It Matters</i></li><li><b>BİTEK Bozok Univ. (Dec 22, 2026):</b> <i>TEKNOFEST Tecrübeleri, Otonom Sistemler ve Kariyer Yolculuğu</i></li><li><b>Kapsül &amp; KTÜN (Dec 3, 2024):</b> <i>Robotik ve Otonom Sistemler Tanıtım Semineri</i></li><li><b>TÜBİTAK Bilim Söyleşileri (Nov 2023) &amp; İŞKUR (Oct 2022)</b></li></ul></div>
+      <div class="scard"><h4>${b('Conference Committees & Student Grants','Konferans Görevleri & Öğrenci Destekleri')}</h4><ul><li><b>TOK 2024:</b> General Co-Chair · <b>TOK 2026:</b> Industry &amp; Cooperation Committee + Session 17 Chair</li><li><b>ROSENET 2024:</b> Program Committee · <b>TOK 2022:</b> Session Chair</li><li><b>62 Student Projects:</b> 58 TÜBİTAK 2209-A/B, 2 TUSAŞ LIFT-UP, 1 SAYZEK-ATP, 1 HAVELSAN SUIT</li></ul></div>
+    </div>
+  </div>`,
+
+  ()=>`<div class="slide">
+    <h2>${b('Connect & Collaborations','İletişim ve İş Birliği')}</h2>
+    <div class="slide-grid">
+      <div class="scard"><h4>${b('Academic & Laboratory Address','Akademik & Laboratuvar Adresi')}</h4><p>Prof. Dr. Akif Durdu<br>${b('Konya Technical University, Faculty of Engineering and Natural Sciences, Dept. of Electrical-Electronics Engineering, Selçuklu, 42075 Konya, Türkiye','Konya Teknik Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, Elektrik-Elektronik Mühendisliği Bölümü, Selçuklu, 42075 Konya')}</p><p><a href="https://raclab.org" target="_blank" rel="noopener">raclab.org</a> · <a href="https://www.linkedin.com/company/raclab/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/rac_lab/" target="_blank" rel="noopener">Instagram @rac_lab</a> · <a href="https://www.youtube.com/@RacLab" target="_blank" rel="noopener">YouTube @RacLab</a> · <a href="https://x.com/KtunRacLab" target="_blank" rel="noopener">X @KtunRacLab</a></p></div>
+      <div class="scard"><h4>${b('Download Full CVs & Academic Profiles','Tam Özgeçmişler (PDF) & Akademik Profiller')}</h4><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><a class="btn primary" href="CV/LongTurkce_CV-AkifDurdu.pdf" target="_blank" rel="noopener">Türkçe CV (PDF)</a><a class="btn" href="CV/Long_CurriculumVitae-AkifDurdu_2026.pdf" target="_blank" rel="noopener">English CV (PDF)</a></div><p>${PROF.slice(0,6).map(p=>`<a href="${p[1]}" target="_blank" rel="noopener">${p[0]}</a>`).join(' · ')}</p></div>
+    </div>
+  </div>`
+];
+
+let slideIdx=0;
+function renderSlide(){
+  $('deckStage').innerHTML=SLIDES[slideIdx]();
+  $('slideCounter').textContent=`${slideIdx+1} / ${SLIDES.length}`;
+  $('deckBar').style.width=`${((slideIdx+1)/SLIDES.length)*100}%`;
+  $('deckDots').innerHTML=SLIDES.map((_,i)=>`<button type="button" ${i===slideIdx?'aria-current="step"':''} data-si="${i}">${i+1}</button>`).join('');
+  document.querySelectorAll('#deckDots button').forEach(btn=>btn.addEventListener('click',()=>{slideIdx=+btn.dataset.si;renderSlide();}));
+  $('deckStage').scrollTop=0;
+}
+function openPresentation(idx=0){slideIdx=idx;$('deck').classList.add('open');document.body.style.overflow='hidden';renderSlide();}
+function closePresentation(){$('deck').classList.remove('open');document.body.style.overflow='';}
+$('openDeck').addEventListener('click',()=>openPresentation(0));
+$('openDeckSide').addEventListener('click',()=>openPresentation(0));
+$('closeDeck').addEventListener('click',closePresentation);
+$('prevSlide').addEventListener('click',()=>{slideIdx=(slideIdx-1+SLIDES.length)%SLIDES.length;renderSlide();});
+$('nextSlide').addEventListener('click',()=>{slideIdx=(slideIdx+1)%SLIDES.length;renderSlide();});
+$('deckLangBtn').addEventListener('click',()=>setLang(document.documentElement.lang==='tr'?'en':'tr',true));
+document.addEventListener('keydown',e=>{
+  if(!$('deck').classList.contains('open'))return;
+  if(e.key==='Escape')closePresentation();
+  else if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();slideIdx=(slideIdx+1)%SLIDES.length;renderSlide();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();slideIdx=(slideIdx-1+SLIDES.length)%SLIDES.length;renderSlide();}
+});
 
 /* ---------- language ---------- */
 function setLang(l,save){
   document.documentElement.lang=l;
   document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===l));
   $('pubq').placeholder=l==='tr'?'Yayınlarda ara (başlık, yazar, dergi, yıl)':'Search title, author, venue, year';
-  document.querySelector('meta[name=description]').content=l==='tr'
-    ?'Akif Durdu, Konya Teknik Üniversitesi Elektrik-Elektronik Mühendisliği Profesörü. Otonom sistemler, akıllı ulaşım, robotik ve yapay zekâ.'
-    :'Akif Durdu, Professor of Electrical and Electronics Engineering at Konya Technical University. Autonomous systems, intelligent transportation, robotics and AI.';
   if(save){try{localStorage.setItem('lang',l)}catch(e){}}
 }
 document.querySelectorAll('.lang button').forEach(x=>x.addEventListener('click',()=>setLang(x.dataset.set,true)));
-let stored=null;try{stored=localStorage.getItem('lang')}catch(e){}
-setLang(stored||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en'),false);
+let stLang=null;try{stLang=localStorage.getItem('lang')}catch(e){}
+setLang(stLang||'tr',false);
 
-/* ---------- active section in nav ---------- */
-const links=[...document.querySelectorAll('#nav a')];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
-document.querySelectorAll('main section').forEach(s=>io.observe(s));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));}),{rootMargin:'-15% 0px -80% 0px'});
+document.querySelectorAll('main section').forEach(x=>spy.observe(x));
+addEventListener('scroll',()=>setTimeout(()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#contact'));},80),{passive:true});
 
-/* ---------- route-planning field (RRT) ---------- */
-(function(){
-  const cv=$('field'),ctx=cv.getContext('2d');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W,H,dpr,obs,nodes,start,goal,found,path,reveal,raf,step;
-  const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const rnd=(a,b)=>a+Math.random()*(b-a);
-  const dist=(a,b,c,d)=>Math.hypot(a-c,b-d);
-  function size(){const r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);step=Math.max(10,Math.min(18,W/45));}
-  function hit(a,c){
-    for(const o of obs){
-      const dx=c.x-a.x,dy=c.y-a.y,l2=dx*dx+dy*dy;
-      let t=l2?((o.x-a.x)*dx+(o.y-a.y)*dy)/l2:0;t=Math.max(0,Math.min(1,t));
-      if(dist(a.x+t*dx,a.y+t*dy,o.x,o.y)<o.r+3)return true;
+/* ---------- harita: hava, kara ve su altı araçları için RRT* yol planlama ---------- */
+{
+const cv=$('map'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tr=()=>document.documentElement.lang!=='en';
+const G=2;                       // yükseklik ızgarasının adımı (piksel)
+let W=0,H=0,D=1,gw,gh,hgt,base,raf=0,seen=true,sel='air',last=0,drag=null,ptr=null;
+
+/* Kurgusal arazi: 0 kıyı çizgisi, artı değerler kara, eksi değerler su */
+const HILL=[[.2,.27,.62,.14],[.5,.06,.34,.13],[.07,.92,.3,.13],[.765,.6,.56,.085],[.93,.2,.44,.06],[.56,.93,.36,.055],[.43,.7,-.2,.12],[.62,.33,-.12,.08]];
+function height(u,v){
+  let h=.42*(1-(u*.9+v*.5)/.68)+.022*Math.sin(u*23+v*9)+.018*Math.sin(v*21-u*13)+.012*Math.sin(u*47+v*31);
+  for(const [a,b,k,s] of HILL){const x=(u-a)*1.9,y=v-b;h+=k*Math.exp(-(x*x+y*y)/(2*s*s*1.9));}
+  return h;
+}
+const TOWN=[[.40,.30],[.425,.30],[.45,.31],[.40,.37],[.43,.375],[.375,.33],[.455,.38],[.345,.40],[.10,.60],[.125,.61],[.10,.665],[.14,.67],[.165,.62]];
+let houses=[];
+const at=(x,y)=>{
+  x=Math.max(0,Math.min(gw-1.01,x/G));y=Math.max(0,Math.min(gh-1.01,y/G));
+  const i=x|0,j=y|0,a=x-i,c=y-j,k=j*gw+i;
+  return (hgt[k]*(1-a)+hgt[k+1]*a)*(1-c)+(hgt[k+gw]*(1-a)+hgt[k+gw+1]*a)*c;
+};
+const LAND=[[0,[226,226,190]],[.1,[214,217,170]],[.22,[205,201,146]],[.36,[199,180,122]],[.52,[181,152,103]],[.7,[156,124,88]]];
+const SEA=[[0,[146,199,206]],[.07,[98,168,186]],[.16,[56,133,160]],[.27,[33,103,136]],[.4,[23,80,112]]];
+const tint=(T,h)=>{let c=T[0][1];for(const t of T)if(h>=t[0])c=t[1];return c;};
+
+function paint(){
+  D=Math.min(devicePixelRatio||1,2);
+  gw=Math.ceil(W/G)+2;gh=Math.ceil(H/G)+2;hgt=new Float32Array(gw*gh);
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++)hgt[j*gw+i]=height(i*G/W,j*G/H);
+  base=document.createElement('canvas');const w=base.width=Math.round(W*D),h=base.height=Math.round(H*D);
+  const c=base.getContext('2d'),im=c.createImageData(w,h),p=im.data;
+  for(let y=0,k=0;y<h;y++)for(let x=0;x<w;x++,k+=4){
+    const X=x/D,Y=y/D,z=at(X,Y),gx=at(X+2,Y)-at(X-2,Y),gy=at(X,Y+2)-at(X,Y-2),g=Math.hypot(gx,gy)/4+1e-6;
+    const wet=z<0,col=wet?tint(SEA,-z):tint(LAND,z);
+    let l=1+(wet?3:9)*(gx+gy)*(W/900);l=Math.max(.74,Math.min(1.05,l));
+    const st=wet?.09:.06,q=Math.abs(z/st-Math.round(z/st))*st/g;
+    const line=Math.max(0,1-q/.75)*(wet?.2:.26);
+    const shore=Math.max(0,1.5-Math.abs(z)/g)*.6;
+    const e=Math.min(1,line+shore);
+    p[k]=col[0]*l*(1-e)+40*e;p[k+1]=col[1]*l*(1-e)+52*e;p[k+2]=col[2]*l*(1-e)+52*e;p[k+3]=255;
+  }
+  c.putImageData(im,0,0);c.scale(D,D);
+  const s=Math.max(9,W*.0125);
+  houses=TOWN.map(([u,v],i)=>({x:u*W,y:v*H,w:s*(1+(i*7%5)/6),h:s*(.8+(i*3%4)/6)}));
+  for(const b of houses){c.fillStyle='rgba(30,30,20,.28)';c.fillRect(b.x-b.w/2+3,b.y-b.h/2+3,b.w,b.h);}
+  for(const b of houses){c.fillStyle='#8d3f36';c.fillRect(b.x-b.w/2,b.y-b.h/2,b.w,b.h);c.fillStyle='#b25a4a';c.fillRect(b.x-b.w/2,b.y-b.h/2,b.w,b.h/2);}
+}
+
+/* Sürüklenebilir engeller: her biri yalnızca kendi ortamındaki aracı etkiler */
+const OBS=[{k:'air',u:.56,v:.5,r:.1},{k:'air',u:.3,v:.72,r:.075},{k:'land',u:.31,v:.5,r:.028},{k:'land',u:.52,v:.27,r:.028},{k:'sea',u:.64,v:.78,r:.03},{k:'sea',u:.86,v:.42,r:.03}];
+const R=o=>o.r*Math.min(W,H*1.7);
+const CAR={
+  air:{c:'#a5182b',u:.09,v:.1,sp:62,ok:z=>z<.66,tr:'İHA',en:'UAV'},
+  land:{c:'#2a2622',u:.2,v:.6,sp:30,ok:z=>z>.035&&z<.4,tr:'İKA',en:'UGV'},
+  surf:{c:'#ffffff',u:.72,v:.3,sp:42,ok:z=>z<-.025,tr:'Su üstü aracı',en:'USV'},
+  sea:{c:'#f6c945',u:.94,v:.88,sp:36,ok:z=>z<-.055,tr:'Su altı aracı',en:'AUV'}
+};
+/* Şamandıralar hem su altı hem su üstü aracını ilgilendirir */
+const hits=(o,k)=>o.k===k||(o.k==='sea'&&k==='surf');
+const free=(k,x,y,skip)=>{
+  if(x<14||y<14||x>W-14||y>H-14||!CAR[k].ok(at(x,y)))return false;
+  if(k==='land')for(const b of houses)if(Math.abs(x-b.x)<b.w/2+8&&Math.abs(y-b.y)<b.h/2+8)return false;
+  for(const o of OBS)if(hits(o,k)&&o!==skip&&Math.hypot(x-o.u*W,y-o.v*H)<R(o)+9)return false;
+  return true;
+};
+const clear=(k,a,b,skip)=>{const n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/4);for(let i=1;i<=n;i++)if(!free(k,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,skip))return false;return true;};
+const inside=(k,p)=>OBS.find(o=>hits(o,k)&&Math.hypot(p.x-o.u*W,p.y-o.v*H)<R(o)+10);
+
+/* Aracın bulunduğu noktadan ulaşılabilen bölge */
+function reach(k,p,skip){
+  const s=6,w=Math.ceil(W/s),h=Math.ceil(H/s),m=new Uint8Array(w*h),q=[Math.min(h-1,p.y/s|0)*w+Math.min(w-1,p.x/s|0)];m[q[0]]=1;
+  while(q.length){const n=q.pop(),x=n%w,y=n/w|0;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b,t=Y*w+X;if(X<0||Y<0||X>=w||Y>=h||m[t]||!free(k,X*s+3,Y*s+3,skip))continue;m[t]=1;q.push(t);}}
+  return (x,y)=>!!m[Math.min(h-1,y/s|0)*w+Math.min(w-1,x/s|0)];
+}
+function plan(k,goal){
+  const v=CAR[k],skip=inside(k,v),can=reach(k,v,skip);
+  if(goal){if(!free(k,goal.x,goal.y)||!can(goal.x,goal.y))return false;}
+  else for(let i=0,far=.45;i<600&&!goal;i++){
+    if(i%150===149)far*=.5;
+    const x=Math.random()*W,y=Math.random()*H;
+    if(Math.hypot(x-v.x,y-v.y)>far*W&&free(k,x,y)&&can(x,y))goal={x,y};
+  }
+  if(!goal){v.st='wait';v.t=2;return false;}
+  Object.assign(v,{goal,skip,st:'plan',tree:[{x:v.x,y:v.y,p:-1,c:0}],end:-1,it:0,after:0,path:null,s:0,fade:1});
+  return true;
+}
+/* Bir RRT* adımı: örnekle, en ucuz komşuya bağla, komşuları yeniden bağla */
+function grow(k){
+  const v=CAR[k],T=v.tree,step=Math.max(13,W/52),rad=step*2.3;v.it++;
+  const g=v.goal,s=Math.random()<.08?g:{x:Math.random()*W,y:Math.random()*H};
+  let n=0,bd=1e9;for(let i=0;i<T.length;i++){const d=(T[i].x-s.x)**2+(T[i].y-s.y)**2;if(d<bd){bd=d;n=i;}}
+  bd=Math.sqrt(bd);if(bd<1)return;
+  const f=Math.min(1,step/bd),q={x:T[n].x+(s.x-T[n].x)*f,y:T[n].y+(s.y-T[n].y)*f};
+  if(!clear(k,T[n],q,v.skip))return;
+  q.p=n;q.c=T[n].c+Math.hypot(q.x-T[n].x,q.y-T[n].y);
+  const near=[];for(let i=0;i<T.length;i++){const d=Math.hypot(T[i].x-q.x,T[i].y-q.y);if(d<rad)near.push([i,d]);}
+  for(const [i,d] of near)if(T[i].c+d<q.c-.01&&clear(k,T[i],q,v.skip)){q.p=i;q.c=T[i].c+d;}
+  const id=T.push(q)-1;
+  for(const [i,d] of near)if(i!==q.p&&q.c+d<T[i].c-.01&&clear(k,q,T[i],v.skip)){T[i].p=id;T[i].c=q.c+d;}
+  if(Math.hypot(q.x-g.x,q.y-g.y)<step&&clear(k,q,g,v.skip)&&(v.end<0||q.c<T[v.end].c))v.end=id;
+}
+const trace=v=>{const r=[v.goal];for(let i=v.end,n=0;i>=0&&n++<999;i=v.tree[i].p)r.push(v.tree[i]);return r.reverse();};
+function finish(k){
+  const v=CAR[k];let r=trace(v);
+  for(let i=0;i<r.length-2;)clear(k,r[i],r[i+2],v.skip)?r.splice(i+1,1):i++;
+  for(let n=0;n<3;n++){const o=[r[0]];for(let i=0;i<r.length-1;i++){const a=r[i],b=r[i+1];if(i)o.push({x:a.x*.8+b.x*.2,y:a.y*.8+b.y*.2});if(i<r.length-2)o.push({x:a.x*.2+b.x*.8,y:a.y*.2+b.y*.8});}o.push(r[r.length-1]);
+    if(o.every((p,i)=>!i||clear(k,o[i-1],p,v.skip)))r=o;}
+  let L=0;v.path=r.map((p,i)=>({x:p.x,y:p.y,d:i?L+=Math.hypot(p.x-r[i-1].x,p.y-r[i-1].y):0}));v.len=L;v.s=0;v.st='go';
+}
+function think(k,n){const v=CAR[k];
+  while(n--&&v.st==='plan'){
+    grow(k);if(v.end>=0)v.after++;
+    if(v.after>260||(v.end>=0&&v.tree.length>1100))finish(k);
+    else if(v.end<0&&v.it>5000){v.st='wait';v.t=1;}
+  }
+}
+function tick(k,dt){
+  const v=CAR[k];
+  if(v.st==='plan')think(k,3);
+  else if(v.st==='wait'){if((v.t-=dt)<0)plan(k);}
+  else if(v.st==='go'){
+    v.fade=Math.max(0,v.fade-dt*.5);v.s=Math.min(v.len,v.s+v.sp*dt*Math.max(.6,W/1000));
+    const P=v.path;let i=1;while(i<P.length-1&&P[i].d<v.s)i++;
+    const a=P[i-1],b=P[i],t=(v.s-a.d)/((b.d-a.d)||1);v.x=a.x+(b.x-a.x)*t;v.y=a.y+(b.y-a.y)*t;
+    let w=Math.atan2(b.y-a.y,b.x-a.x)-v.a;w=Math.atan2(Math.sin(w),Math.cos(w));v.a+=w*Math.min(1,dt*5);
+    if(v.s>=v.len){v.st='wait';v.t=1.8;}
+  }
+}
+
+/* ---- çizim ---- */
+const line=P=>{cx.beginPath();P.forEach((p,i)=>i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));cx.stroke();};
+function text(s,x,y,c,a='left'){cx.font='600 13px "Libre Franklin",sans-serif';cx.textAlign=a;cx.lineJoin='round';cx.lineWidth=3.5;cx.strokeStyle='rgba(255,255,255,.88)';cx.strokeText(s,x,y);cx.fillStyle=c;cx.fillText(s,x,y);}
+const DRAW={
+  air(t){ // dört rotorlu araç
+    cx.lineWidth=3.4;cx.strokeStyle='#2b2b2b';
+    for(const s of [1,-1]){cx.beginPath();cx.moveTo(-10,-10*s);cx.lineTo(10,10*s);cx.stroke();}
+    for(const [x,y,s] of [[10,10,1],[-10,-10,1],[10,-10,-1],[-10,10,-1]]){
+      cx.fillStyle='rgba(255,255,255,.55)';cx.beginPath();cx.arc(x,y,7.4,0,7);cx.fill();cx.lineWidth=1;cx.strokeStyle='rgba(30,30,30,.6)';cx.stroke();
+      const a=t*19*s;cx.lineWidth=2;cx.strokeStyle='#222';cx.beginPath();cx.moveTo(x-6.5*Math.cos(a),y-6.5*Math.sin(a));cx.lineTo(x+6.5*Math.cos(a),y+6.5*Math.sin(a));cx.stroke();}
+    cx.fillStyle='#a5182b';cx.beginPath();cx.roundRect(-7,-5,15,10,4);cx.fill();cx.fillStyle='#fff';cx.fillRect(4,-2,2.6,4);
+  },
+  land(){ // tekerlekli kara aracı
+    cx.fillStyle='#1c1b1a';for(const x of [-9,-1,7])for(const y of [-9.5,6])cx.fillRect(x-2.8,y,6,3.6);
+    cx.fillStyle='#e9e6e0';cx.beginPath();cx.roundRect(-13,-7,26,14,3);cx.fill();cx.lineWidth=1.2;cx.strokeStyle='#2a2622';cx.stroke();
+    cx.fillStyle='#2a2622';cx.fillRect(6,-5,4,10);cx.fillStyle='#e07b1f';cx.beginPath();cx.arc(-3,0,3.6,0,7);cx.fill();
+  },
+  surf(t){ // çift gövdeli su üstü aracı ve dümen suyu
+    if(CAR.surf.st==='go'){cx.lineWidth=1.4;for(let i=0;i<3;i++){const q=((t*.9+i/3)%1);cx.strokeStyle=`rgba(255,255,255,${.7*(1-q)})`;cx.beginPath();for(const s of [1,-1]){cx.moveTo(-15-q*20,s*(5+q*9));cx.lineTo(-21-q*20,s*(9+q*11));}cx.stroke();}}
+    cx.lineWidth=1.1;cx.strokeStyle='#17364a';cx.fillStyle='#fff';
+    for(const s of [1,-1]){cx.beginPath();cx.moveTo(-14,s*8.6);cx.lineTo(9,s*8.6);cx.quadraticCurveTo(16,s*7.4,18,s*6);cx.quadraticCurveTo(15,s*4.4,9,s*3.9);cx.lineTo(-14,s*3.9);cx.closePath();cx.fill();cx.stroke();}
+    cx.fillStyle='#d8392b';cx.beginPath();cx.roundRect(-10,-6,17,12,2);cx.fill();cx.stroke();
+    cx.fillStyle='#17364a';cx.beginPath();cx.arc(-2,0,3.2,0,7);cx.fill();cx.strokeStyle='#fff';cx.beginPath();cx.moveTo(-2,0);cx.lineTo(-2+3*Math.cos(t*4),3*Math.sin(t*4));cx.stroke();
+  },
+  sea(t){ // torpido gövdeli su altı aracı
+    cx.fillStyle='#22313a';cx.beginPath();cx.moveTo(-9,0);cx.lineTo(-16,-8);cx.lineTo(-12,0);cx.lineTo(-16,8);cx.fill();cx.fillRect(-2,-9,5,18);
+    cx.fillStyle='#f6c945';cx.beginPath();cx.roundRect(-13,-4.8,29,9.6,4.8);cx.fill();cx.lineWidth=1.1;cx.strokeStyle='#4d3d08';cx.stroke();
+    cx.fillStyle='#22313a';cx.beginPath();cx.arc(11,0,2.5,0,7);cx.fill();
+  }
+};
+function draw(t){
+  cx.setTransform(D,0,0,D,0,0);cx.drawImage(base,0,0,W,H);cx.lineCap='round';cx.lineJoin='round';
+  for(const o of OBS){
+    const x=o.u*W,y=o.v*H,r=R(o);
+    if(o.k==='air'){
+      cx.save();cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle='rgba(165,24,43,.13)';cx.fill();cx.clip();cx.strokeStyle='rgba(165,24,43,.4)';cx.lineWidth=1;
+      for(let i=-r*2;i<r*2;i+=9){cx.beginPath();cx.moveTo(x+i-r,y+r);cx.lineTo(x+i+r,y-r);cx.stroke();}cx.restore();
+      cx.beginPath();cx.arc(x,y,r,0,7);cx.lineWidth=1.8;cx.strokeStyle='#a5182b';cx.stroke();
+      const s=tr()?['uçuşa','yasak']:['no-fly','zone'];text(s[0],x,y-2,'#8a1022','center');text(s[1],x,y+13,'#8a1022','center');
+    }else if(o.k==='land'){
+      cx.fillStyle='rgba(30,25,15,.25)';cx.beginPath();cx.ellipse(x+3,y+4,r,r*.8,0,0,7);cx.fill();
+      for(const [a,b,s,c] of [[-.3,.15,.7,'#6f675c'],[.35,.2,.62,'#857c6f'],[.02,-.3,.66,'#9b9183']]){cx.fillStyle=c;cx.beginPath();for(let i=0;i<7;i++){const w=i/7*6.283,q=r*s*(i%2?1:.84);cx.lineTo(x+a*r+q*Math.cos(w),y+b*r+q*Math.sin(w));}cx.fill();}
+    }else{
+      cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.2;cx.beginPath();cx.arc(x,y,r+3+(still?0:1.6*Math.sin(t*2+o.u*9)),0,7);cx.stroke();
+      cx.fillStyle='#e8622a';cx.beginPath();cx.arc(x,y,r*.62,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,r*.38,0,7);cx.fill();cx.fillStyle='#e8622a';cx.beginPath();cx.arc(x,y,r*.18,0,7);cx.fill();
     }
-    return false;
   }
-  function reset(){
-    cancelAnimationFrame(raf);size();
-    start={x:Math.max(26,W*.04),y:rnd(H*.6,H*.88)};
-    goal={x:W-Math.max(26,W*.04),y:rnd(H*.12,H*.4)};
-    obs=[];let tries=0;const want=Math.round(W/62);
-    while(obs.length<want&&tries<400){
-      tries++;const r=rnd(H*.05,H*.13),x=rnd(W*.14,W*.86),y=rnd(H*.06,H*.94);
-      if(dist(x,y,start.x,start.y)<r+44||dist(x,y,goal.x,goal.y)<r+44)continue;
-      if(obs.some(o=>dist(x,y,o.x,o.y)<o.r+r+16))continue;
-      obs.push({x,y,r});
-    }
-    nodes=[{x:start.x,y:start.y,p:-1}];found=false;path=null;reveal=0;
-    if(reduce){let n=0;while(!found&&n<6000){grow(1);n++;}if(!found){return reset();}reveal=1;draw();}
-    else loop();
+  for(const k of ['sea','surf','land','air']){
+    const v=CAR[k];if(!v.tree)continue;
+    if(v.fade>0){cx.globalAlpha=v.fade*(k==='sea'||k==='surf'?.7:.5);cx.strokeStyle=v.c;cx.lineWidth=1;cx.beginPath();for(const n of v.tree)if(n.p>=0){const p=v.tree[n.p];cx.moveTo(p.x,p.y);cx.lineTo(n.x,n.y);}cx.stroke();cx.globalAlpha=1;}
+    const P=v.path||(v.end>=0?trace(v):null);
+    if(P){cx.strokeStyle=k==='sea'||k==='surf'?'rgba(15,45,62,.75)':'rgba(255,255,255,.85)';cx.lineWidth=5.5;line(P);cx.strokeStyle=v.c;cx.lineWidth=2.6;if(k==='air')cx.setLineDash([9,6]);line(P);cx.setLineDash([]);}
+    if(v.st!=='wait'){const g=v.goal;cx.fillStyle='#fff';cx.strokeStyle=k==='sea'?'#4d3d08':k==='surf'?'#17364a':v.c;cx.lineWidth=2.4;cx.beginPath();cx.arc(g.x,g.y,6.5,0,7);cx.fill();cx.stroke();cx.fillStyle=k==='surf'?'#17364a':v.c;cx.beginPath();cx.arc(g.x,g.y,2.7,0,7);cx.fill();}
   }
-  function grow(k){
-    for(let i=0;i<k&&!found;i++){
-      const s=Math.random()<.1?goal:{x:rnd(0,W),y:rnd(0,H)};
-      let bi=0,bd=1e12;
-      for(let j=0;j<nodes.length;j++){const d=(nodes[j].x-s.x)**2+(nodes[j].y-s.y)**2;if(d<bd){bd=d;bi=j}}
-      const n=nodes[bi],d=Math.sqrt(bd);if(d<1)continue;
-      const t=Math.min(step,d)/d,p={x:n.x+(s.x-n.x)*t,y:n.y+(s.y-n.y)*t,p:bi};
-      if(hit(n,p))continue;
-      nodes.push(p);
-      if(dist(p.x,p.y,goal.x,goal.y)<step*1.2&&!hit(p,goal)){nodes.push({x:goal.x,y:goal.y,p:nodes.length-1});found=true;extract();}
-    }
+  for(const k of ['sea','surf','land','air']){
+    const v=CAR[k];cx.save();cx.translate(v.x,v.y);
+    if(k===sel){cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,25,0,7);cx.stroke();}
+    const z=W<560?.85:1.1;
+    if(k==='air'){cx.save();cx.translate(9,13);cx.rotate(v.a);cx.scale(z,z);cx.fillStyle='rgba(20,20,20,.22)';for(const [x,y] of [[10,10],[-10,-10],[10,-10],[-10,10]]){cx.beginPath();cx.arc(x,y,7,0,7);cx.fill();}cx.fillRect(-8,-6,16,12);cx.restore();}
+    cx.rotate(v.a);cx.scale(z,z);DRAW[k](still?0:t);cx.restore();
+    const right=v.x>W-120;text(tr()?v.tr:v.en,v.x+(right?-24:24),v.y-16,'#1b1a19',right?'right':'left');
   }
-  function extract(){
-    const raw=[];let i=nodes.length-1;while(i>=0){raw.push(nodes[i]);i=nodes[i].p;}raw.reverse();
-    const sm=[raw[0]];let a=0;
-    while(a<raw.length-1){let z=raw.length-1;while(z>a+1&&hit(raw[a],raw[z]))z--;sm.push(raw[z]);a=z;}
-    path=sm;
-    path.len=0;for(let k=1;k<path.length;k++)path.len+=dist(path[k].x,path[k].y,path[k-1].x,path[k-1].y);
+}
+/* ---- durum satırı ---- */
+const said={};
+function status(){for(const k in CAR){const v=CAR[k],n=v.tree?v.tree.length:0;
+  const s=v.st==='plan'?(tr()?`rota arıyor, ${n} düğüm`:`searching, ${n} nodes`):v.st==='go'?(tr()?'yolda':'under way'):(tr()?'hedefe vardı':'arrived');
+  if(said[k]!==s)$('st-'+k).textContent=said[k]=s;}}
+let msgT;const say=(a,b)=>{const m=$('mapmsg');m.textContent=tr()?a:b;m.hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>m.hidden=true,3500);};
+
+function settle(){for(const k in CAR){think(k,9000);}}
+function frame(now){
+  raf=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  for(const k in CAR)tick(k,dt);draw(now/1000);status();
+  if(seen&&!document.hidden)raf=requestAnimationFrame(frame);
+}
+const go=()=>{if(still){settle();draw(0);status();}else if(!raf&&seen&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame);}};
+function init(){
+  const r=cv.getBoundingClientRect();if(!r.width||(Math.round(r.width)===W&&Math.round(r.height)===H))return;
+  W=Math.round(r.width);H=Math.round(r.height);paint();cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+  for(const k in CAR){const v=CAR[k];v.x=v.u*W;v.y=v.v*H;v.a=0;v.path=null;
+    for(let i=0;i<4000&&!free(k,v.x,v.y);i++){const q=i*.06,w=i*2.4;v.x=v.u*W+q*Math.cos(w);v.y=v.v*H+q*Math.sin(w);}
+    plan(k);}
+  go();
+}
+function pick(k){sel=k;document.querySelectorAll('[data-car]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.car===k));if(!raf&&W)draw(0);}
+document.querySelectorAll('[data-car]').forEach(x=>x.addEventListener('click',()=>pick(x.dataset.car)));
+
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+const grab=p=>OBS.find(o=>Math.hypot(p.x-o.u*W,p.y-o.v*H)<Math.max(20,R(o)));
+cv.addEventListener('touchstart',e=>{if(e.touches.length===1&&grab(pos(e.touches[0])))e.preventDefault();},{passive:false});
+cv.addEventListener('pointerdown',e=>{ptr=pos(e);drag=grab(ptr)||null;if(drag){drag.dx=drag.u*W-ptr.x;drag.dy=drag.v*H-ptr.y;cv.setPointerCapture(e.pointerId);}});
+cv.addEventListener('pointermove',e=>{const p=pos(e);
+  if(!drag){cv.style.cursor=grab(p)?'grab':'crosshair';return;}
+  if(Math.hypot(p.x-ptr.x,p.y-ptr.y)<4&&!drag.moved)return;
+  drag.moved=true;cv.style.cursor='grabbing';
+  drag.u=Math.max(.02,Math.min(.98,(p.x+drag.dx)/W));drag.v=Math.max(.02,Math.min(.98,(p.y+drag.dy)/H));if(!raf)draw(0);});
+cv.addEventListener('pointercancel',()=>{if(drag)drag.moved=false;drag=ptr=null;});
+cv.addEventListener('pointerup',e=>{
+  if(!ptr)return;const p=pos(e),o=drag,moved=o&&o.moved;drag=null;
+  if(moved){o.moved=false;for(const k in CAR)if(hits(o,k)){const v=CAR[k];
+    /* Engel rotayı kestiyse ya da arama sürüyorsa yeniden planla */
+    const cut=v.st==='plan'||(v.st==='go'&&!v.path.every((q,i)=>!i||q.d<v.s||clear(k,v.path[i-1].d<v.s?v:v.path[i-1],q,inside(k,v))));
+    if(cut&&!plan(k,v.goal))plan(k);}
+  }else if(Math.hypot(p.x-ptr.x,p.y-ptr.y)<8){
+    const hit=Object.keys(CAR).find(k=>Math.hypot(p.x-CAR[k].x,p.y-CAR[k].y)<24);
+    if(hit)pick(hit);
+    else if(!plan(sel,p)){const z=at(p.x,p.y);
+      if(sel==='land'&&z<.035)say('İKA suya giremez. Karada bir nokta seçin.','The UGV cannot enter water. Pick a point on land.');
+      else if(sel==='sea'&&z>-.055)say('Su altı aracı için burası kara ya da çok sığ.','Too shallow, or dry land, for the AUV.');
+      else if(sel==='surf'&&z>-.025)say('Su üstü aracı karaya çıkamaz. Suda bir nokta seçin.','The USV cannot go ashore. Pick a point on water.');
+      else say('Bu araç için oraya güvenli bir yol yok.','There is no safe route there for this vehicle.');}
   }
-  function draw(){
-    const acc=cssv('--acc'),edge=cssv('--edge'),obsC=cssv('--obs'),ink=cssv('--ink');
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle=obsC;ctx.strokeStyle=edge;ctx.lineWidth=1;
-    obs.forEach(o=>{ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();ctx.globalAlpha=.5;ctx.stroke();ctx.globalAlpha=1;});
-    ctx.strokeStyle=edge;ctx.globalAlpha=found?.55:.9;ctx.beginPath();
-    for(let i=1;i<nodes.length;i++){const n=nodes[i],p=nodes[n.p];ctx.moveTo(p.x,p.y);ctx.lineTo(n.x,n.y);}
-    ctx.stroke();ctx.globalAlpha=1;
-    if(path&&reveal>0){
-      ctx.strokeStyle=acc;ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.lineCap='round';
-      let left=path.len*reveal;ctx.beginPath();ctx.moveTo(path[0].x,path[0].y);
-      for(let k=1;k<path.length;k++){
-        const a=path[k-1],c=path[k],seg=dist(a.x,a.y,c.x,c.y);
-        if(left>=seg){ctx.lineTo(c.x,c.y);left-=seg;}
-        else{const t=left/seg;ctx.lineTo(a.x+(c.x-a.x)*t,a.y+(c.y-a.y)*t);break;}
-      }
-      ctx.stroke();
-    }
-    ctx.fillStyle=ink;ctx.beginPath();ctx.arc(start.x,start.y,4.5,0,7);ctx.fill();
-    ctx.strokeStyle=ink;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(goal.x,goal.y,7,0,7);ctx.stroke();
-    ctx.fillStyle=ink;ctx.beginPath();ctx.arc(goal.x,goal.y,2.4,0,7);ctx.fill();
-  }
-  function loop(){
-    if(!found){grow(4);if(nodes.length>3500){return reset();}}
-    else if(reveal<1){reveal=Math.min(1,reveal+.018);}
-    draw();
-    if(!found||reveal<1)raf=requestAnimationFrame(loop);
-  }
-  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(reset,200)});
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(nodes)draw()});
-  cv.addEventListener('click',reset);$('replan').addEventListener('click',reset);
-  reset();
-})();
+  ptr=null;go();
+});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;go();}).observe(cv);
+document.addEventListener('visibilitychange',go);
+let rz;const ro=new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(init,W?200:0);});ro.observe(cv);
+}
 </script>
 </body>
 </html>
