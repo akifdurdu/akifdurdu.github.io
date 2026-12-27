@@ -388,21 +388,16 @@ const VIDEOS=[
   trT:'RACLAB NOVA: havuz testi',
   enD:'Autonomous underwater navigation, vision, and thruster validation leading to TEKNOFEST Championship & RoboSub 2026.',
   trD:'TEKNOFEST şampiyonluğu ve RoboSub 2026 sürecinde gerçekleştirilen otonom su altı seyrüsefer ve itki sistemi testleri.'},
- {cat:'lab',badge:'İHA · Tulpars',logo:'assets/sponsors/raclab.png',yt:'LE7WRvLhvs4',
-  enT:'Tulpars hexacopter',
-  trT:'Tulpars heksakopter',
-  enD:'Custom hexacopter platform engineered for high maneuverability and autonomous indoor/outdoor missions.',
-  trD:'Yüksek manevra kabiliyeti ve otonom görev icrası için geliştirilen Tulpars heksakopter İHA platformu.'},
- {cat:'lab',badge:'İHA · ALP & AKIN',logo:'assets/sponsors/raclab.png',yt:'t7zKGhuQ2LU',
-  enT:'ALP and AKIN: two UAVs, one target',
-  trT:'ALP ve AKIN: iki İHA, ortak hedef',
-  enD:'Coordinated fixed-wing and quadcopter autonomous tracking and interception tests.',
-  trD:'Sabit kanat ve döner kanatlı iki İHA platformunun gerçek zamanlı yapay zekâ tabanlı ortak hedef takip testleri.'},
- {cat:'lab',badge:'İHA · Stancona',logo:'assets/sponsors/raclab.png',yt:'QSzryxOUvBQ',
-  enT:'Stancona: precision payload drop',
-  trT:'Stancona: hassas yük bırakma',
-  enD:'Jetson Nano real-time YOLOv8 target detection and custom ground control station flight demonstration.',
-  trD:'Jetson Nano üzerinde gerçek zamanlı YOLOv8 hedef tespiti ve özel yer kontrol istasyonu ile otonom yük bırakma uçuşu.'}
+ {cat:'lab',badge:'SUAS 2026 · Kapsül RACLAB İHA',logo:'assets/sponsors/raclab.png',yt:'biid9-2OXyY',
+  enT:'Kapsül RACLAB UAV: SUAS 2026 proof of flight',
+  trT:'Kapsül RACLAB İHA: SUAS 2026 uçuş kanıtı videosu',
+  enD:'Flight video of the team that placed 9th out of 57 teams at SUAS 2026 (Tulsa, Oklahoma, USA).',
+  trD:'SUAS 2026’da (Tulsa, Oklahoma, ABD) 57 takım arasında 9. olan takımın uçuş videosu.'},
+ {cat:'lab',badge:'RACLAB Tanıtım',logo:'assets/sponsors/raclab.png',yt:'qwHzRcp3_Tc',
+  enT:'Introducing RACLAB',
+  trT:'RACLAB tanıtım videosu',
+  enD:'Introduction video from the RACLAB YouTube channel.',
+  trD:'RACLAB YouTube kanalındaki tanıtım videosu.'}
 ];
 
 const IS_FILE_PROTO=window.location.protocol==='file:';
@@ -445,7 +440,7 @@ const vcard=(v,i)=>{
 };
 const pick=ids=>ids.map(k=>VIDEOS.find(v=>v.yt===k||v.mp4&&k==='mp4'||v.img&&k==='img')).map(vcard).join('');
 $('vind').innerHTML=pick(['7J_c0fqO7Ug','JLRD-PEVBsE','09rUcqgEEC4','wmqgmLMBlZM','JPSzu5VzX4g','img']);
-$('vlab').innerHTML=pick(['mp4','rg2pnOqNaSc','61CGSlDh4bA','LE7WRvLhvs4','t7zKGhuQ2LU','QSzryxOUvBQ']);
+$('vlab').innerHTML=pick(['mp4','rg2pnOqNaSc','61CGSlDh4bA','biid9-2OXyY','qwHzRcp3_Tc']);
 
 /* ---------- research ---------- */
 $('indices').innerHTML=b(
